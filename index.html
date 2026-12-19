@@ -2450,7 +2450,10 @@
         if (!ld || ld.style.display === 'none') return;
         setLoadProgress(100, '準備完成');
         const ride = document.getElementById('lsRide');
-        const wait = ride ? Math.max(0, 1300 - performance.now()) : 0;   // 讓 Cooper 至少騎進畫面再走
+        // 開頭動畫：同一次瀏覽只有第一次至少播 5 秒，之後重新整理就直接進站（手機、電腦都一樣；下單時重用載入畫面不受影響）
+        let introDone = false; try { introDone = sessionStorage.getItem('lsIntroShown') === '1'; } catch (e) {}
+        const wait = (ride && !introDone) ? Math.max(0, 5000 - performance.now()) : 0;
+        try { sessionStorage.setItem('lsIntroShown', '1'); } catch (e) {}
         setTimeout(function () {
             if (ride) ride.classList.add('leave');
             setTimeout(function () {
