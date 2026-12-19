@@ -945,8 +945,11 @@
         .ls-qt:is(:hover,.tap) .lbl { letter-spacing:.12em; background:var(--lsred); }
         .ls-qt .bb { position:absolute; z-index:3; left:50%; top:8%; transform:translate(-50%,10px) scale(.5); opacity:0; white-space:nowrap; background:#fff; color:var(--ink); border:2.5px solid var(--ink); border-radius:12px; padding:3px 8px; font-weight:900; font-size:12px; box-shadow:2px 2px 0 var(--ink); transition:.3s cubic-bezier(.3,1.7,.5,1); pointer-events:none; }
         .ls-qt:is(:hover,.tap) .bb { opacity:1; transform:translate(-50%,0) scale(1); }
-        .ls-qt #member-btn-img { position:absolute; z-index:3; right:6px; bottom:6px; width:34%; aspect-ratio:1; height:auto; margin:0; border-radius:50%; border:2.5px solid var(--ink); background:#fff; padding:0; transform:none; object-fit:cover; }
-        .ls-qt #member-btn-img[src*="LINE_logo"] { display:none; }
+        .ls-qt .lbl #member-btn-img { position:static; display:inline-block; width:1.4em; height:1.4em; vertical-align:-.32em; margin:0 5px 0 0; border:2px solid #fff; border-radius:50%; background:#fff; padding:0; transform:none; object-fit:cover; }
+        .ls-qt .lbl #member-btn-img[src*="LINE_logo"] { display:none; }
+        .ls-qt.greet .bb { opacity:1; transform:translate(-50%,0) scale(1); animation:lsHiBob 2.6s ease-in-out infinite; top:5%; font-size:11px; line-height:1.25; padding:3px 7px; text-align:center; max-width:88%; }
+        .ls-qt.greet .bb b { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        @keyframes lsHiBob { 50% { transform:translate(-50%,-4px) scale(1.04); } }
 
         /* 電腦版：主視覺、四格功能鍵與下方分類、商品同一條左右邊線 */
         @media (min-width: 992px) {
@@ -1186,7 +1189,7 @@
         <button type="button" class="ls-qt" style="--i:0" onclick="openCartModal()"><span class="pic2"><span class="bb">買好了嗎？</span><img class="tile" src="img/ls_menu_1.webp" width="300" height="400" alt=""></span><span class="lbl">立即結帳</span></button>
         <button type="button" class="ls-qt" style="--i:1" onclick="openMyOrders()"><span class="pic2"><span class="bb">包裹到哪了？</span><img class="tile" src="img/ls_menu_2.webp" width="300" height="400" alt=""></span><span class="lbl">查詢訂單</span></button>
         <button type="button" class="ls-qt" style="--i:2" onclick="openSupport()"><span class="pic2"><span class="bb">有問題問我！</span><img class="tile" src="img/ls_menu_3.webp" width="300" height="400" alt=""></span><span class="lbl">聯絡客服</span></button>
-        <button type="button" class="ls-qt" style="--i:3" onclick="handleUserBlockClick()"><span class="pic2"><span class="bb">一起當朋友！</span><img class="tile" src="img/ls_menu_4.webp" width="300" height="400" alt=""><img src="https://upload.wikimedia.org/wikipedia/commons/4/41/LINE_logo.svg" id="member-btn-img" alt="" referrerpolicy="no-referrer"></span><span class="lbl" id="member-btn-label">LINE 登入</span></button>
+        <button type="button" class="ls-qt" id="lsMemberTile" style="--i:3" onclick="handleUserBlockClick()"><span class="pic2"><span class="bb" id="lsHiBubble">一起當朋友！</span><img class="tile" src="img/ls_menu_4.webp" width="300" height="400" alt=""></span><span class="lbl"><img src="https://upload.wikimedia.org/wikipedia/commons/4/41/LINE_logo.svg" id="member-btn-img" alt="" referrerpolicy="no-referrer"><span id="member-btn-label">LINE 登入</span></span></button>
       </div>
     </div>
 
@@ -2342,9 +2345,13 @@
             if(userProfile.pictureUrl) { btnImg.src = userProfile.pictureUrl; document.getElementById('center-avatar').src = userProfile.pictureUrl; }
             document.getElementById('center-name').innerText = userProfile.displayName;
             if(btnLabel) btnLabel.innerText = "會員中心"; 
+            var hiTile = document.getElementById('lsMemberTile'), hiBub = document.getElementById('lsHiBubble');
+            if (hiTile && hiBub) { var nm = String(userProfile.displayName || '').trim(); if (nm.length > 10) nm = nm.slice(0, 10); hiBub.innerHTML = '嗨～<b></b>'; hiBub.querySelector('b').textContent = nm || '歡迎回來'; hiTile.classList.add('greet'); }
         } else { 
             btnImg.src = "https://upload.wikimedia.org/wikipedia/commons/4/41/LINE_logo.svg"; 
             if(btnLabel) btnLabel.innerText = "LINE 登入"; 
+            var hiTile2 = document.getElementById('lsMemberTile'), hiBub2 = document.getElementById('lsHiBubble');
+            if (hiTile2 && hiBub2) { hiBub2.textContent = '一起當朋友！'; hiTile2.classList.remove('greet'); }
         }
     }
 
