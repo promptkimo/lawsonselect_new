@@ -886,7 +886,6 @@
         html.ls-skin body { font-family:'Noto Sans TC',system-ui,sans-serif; background:
             linear-gradient(rgba(255,127,168,.10) 2px,transparent 2px) 0 0/28px 28px,
             linear-gradient(90deg,rgba(255,127,168,.10) 2px,transparent 2px) 0 0/28px 28px,#fff3e6; color:var(--ink); }
-        @media (prefers-reduced-motion: reduce) { html.ls-skin *, html.ls-skin *::before, html.ls-skin *::after { animation:none!important; transition:none!important; } }
 
         /* 載入畫面：Cooper 騎機車 */
         html.ls-skin #loader { background:#fff3e6; }
@@ -948,6 +947,15 @@
         .ls-qt #member-btn-img { position:absolute; z-index:3; right:6px; bottom:6px; width:34%; aspect-ratio:1; height:auto; margin:0; border-radius:50%; border:2.5px solid var(--ink); background:#fff; padding:0; transform:none; object-fit:cover; }
         .ls-qt #member-btn-img[src*="LINE_logo"] { display:none; }
 
+        /* 電腦版：主視覺、四格功能鍵與下方分類、商品同一條左右邊線 */
+        @media (min-width: 992px) {
+            .ls-hero .in { max-width:1170px; }
+            .ls-hero { padding-left:0; padding-right:0; }
+            html.ls-skin .quick-menu { max-width:1200px; padding:0 15px; margin-top:18px; }
+            .ls-qt .pic2 { aspect-ratio:1 / 1; }
+            .ls-qt .pic2 > img.tile { object-position:50% 0; }
+            .ls-qt .lbl { font-size:18px; padding:11px 2px; }
+        }
         /* 搜尋與分類列 */
         html.ls-skin .search-bar-container, html.ls-skin .cat-nav-wrapper { background:rgba(255,243,230,.96); border-bottom:0; box-shadow:none; }
         html.ls-skin .search-bar-container .input-group { border:3px solid var(--ink); border-radius:16px; box-shadow:3px 3px 0 var(--ink); }
@@ -1012,12 +1020,25 @@
         .ls-ok-img { width:min(80%,260px); height:auto; margin:0 auto 8px; display:block; animation:lsJump .7s ease-in-out infinite alternate; }
         @keyframes lsJump { to { transform:translateY(-10px); } }
 
+        /* 進站公告 */
+        html.ls-skin #announceModal .modal-content { background:#fff3e6; }
+        html.ls-skin #announceModal .modal-title { display:inline-block; color:var(--ink) !important; font-weight:900; font-size:1.05rem; background:#ffd6e0; border:2.5px solid var(--ink); border-radius:999px; padding:5px 16px; transform:rotate(-2deg); box-shadow:2px 2px 0 var(--ink); }
+        html.ls-skin #announceModal .modal-body { background:linear-gradient(rgba(255,127,168,.10) 2px,transparent 2px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,127,168,.10) 2px,transparent 2px) 0 0/24px 24px,#fff3e6; }
+        html.ls-skin #announce-img-container img { border:3px solid var(--ink); border-radius:16px !important; box-shadow:4px 5px 0 rgba(29,42,68,.2); background:#fff; animation:lsPop .45s cubic-bezier(.3,1.6,.5,1) both; }
+        @keyframes lsPop { from { transform:scale(.85) rotate(-2deg); opacity:0; } }
+        html.ls-skin #announce-content { color:var(--ink) !important; }
+        html.ls-skin #announceModal .modal-footer { background:#fff3e6; }
+        html.ls-skin #announceModal .btn-warning { background:var(--pink); border:3px solid var(--ink); color:var(--ink) !important; font-weight:900; box-shadow:3px 3px 0 var(--ink) !important; }
+        html.ls-skin #announceModal .btn-warning:hover { background:#ff94b7; }
         /* 頁尾 */
         .ls-foot { margin-top:70px; background:var(--pink); color:var(--ink); padding:28px 16px 130px; text-align:center; border-top:3px solid var(--ink); }
         .ls-foot img { width:min(64vw,300px); height:auto; margin:-110px auto 10px; display:block; animation:lsWave 2.4s ease-in-out infinite; transform-origin:50% 100%; }
         @keyframes lsWave { 25% { transform:rotate(-3deg); } 75% { transform:rotate(3deg); } }
         .ls-foot .big { font:900 26px/1.2 'Noto Sans TC',sans-serif; margin:0; }
         .ls-foot p { margin:6px 0 0; font-size:14px; }
+        .ls-foot .big { font-size:clamp(17px,4.8vw,24px); }
+        .ls-foot a { color:var(--ink); text-decoration:none; }
+        .ls-foot .tel a { display:inline-block; margin-top:6px; background:#fff; border:2.5px solid var(--ink); border-radius:999px; padding:6px 18px; font-weight:900; font-size:17px; box-shadow:3px 3px 0 var(--ink); }
 
         /* 右下角探頭小羊 */
         .ls-peek { position:fixed; right:-6px; bottom:96px; z-index:1040; width:112px; border:0; background:none; padding:0; transform:translate(70%,105%) rotate(10deg); transition:transform .55s cubic-bezier(.3,1.5,.5,1); }
@@ -1183,8 +1204,8 @@
     <div class="content-wrapper"><div class="container-fluid px-0"><div id="product-container"></div></div></div>
     <footer class="ls-foot">
       <img src="img/ls_footer.webp" alt="Cooper 和小羊揮手說再見" loading="lazy">
-      <p class="big">冷凍，但很有溫度</p>
-      <p>樂森良選・台南樂森藥局藥師嚴選</p>
+      <p class="big"><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8D%97%E5%B8%82%E5%8C%97%E5%8D%80%E5%92%8C%E7%B7%AF%E8%B7%AF%E4%BA%8C%E6%AE%B5336%E8%99%9F" target="_blank" rel="noopener"><i class="bi bi-geo-alt-fill"></i> 台南市北區和緯路二段336號</a></p>
+      <p class="tel"><a href="tel:062511338"><i class="bi bi-telephone-fill"></i> 06-2511338</a></p>
     </footer>
 </div>
 
@@ -1297,7 +1318,7 @@
 
 <div class="modal fade" id="orderSuccessModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0"><div class="modal-header border-0 bg-success text-white"><h5 class="modal-title fw-bold"><i class="bi bi-check-circle-fill me-2"></i>訂單已傳送至後台！</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body text-center py-4"><img src="img/ls_success.webp" class="ls-ok-img" alt="Cooper 和小羊開心慶祝"><h5 class="fw-bold text-dark">感謝您的購買</h5><p class="text-muted small mb-1">我們已經收到您的訂單資料。</p><p class="small fw-bold mb-4" id="success-order-id" style="color:#2f5d50;"></p><div class="d-grid gap-2"><button class="btn btn-light rounded-pill text-secondary mt-2 border" onclick="window.location.reload();">關閉視窗</button></div></div></div></div></div>
 <div class="modal fade" id="variantModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0"><div class="modal-header border-0 pb-0"><h5 class="modal-title fw-bold" id="variant-title"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="variant-list"></div><div class="modal-footer border-0 pt-0"><button class="btn btn-dark w-100 rounded-pill shadow-sm py-2" onclick="confirmVariantSelection()">確認加入</button></div></div></div></div>
-<div class="modal fade" id="announceModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0"><div class="modal-header border-0"><h5 class="modal-title fw-bold text-danger">📢 優惠活動 / 公告</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div id="announce-img-container" style="display:none;"></div><div id="announce-content" class="mt-2 text-center fw-bold text-dark"></div></div><div class="modal-footer border-0"><button type="button" class="btn btn-warning w-100 rounded-pill fw-bold text-dark shadow-sm py-2" data-bs-dismiss="modal">我知道了</button></div></div></div></div>
+<div class="modal fade" id="announceModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0"><div class="modal-header border-0"><h5 class="modal-title fw-bold text-danger">📣 優惠活動・公告</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div id="announce-img-container" style="display:none;"></div><div id="announce-content" class="mt-2 text-center fw-bold text-dark"></div></div><div class="modal-footer border-0"><button type="button" class="btn btn-warning w-100 rounded-pill fw-bold text-dark shadow-sm py-2" data-bs-dismiss="modal">我知道了</button></div></div></div></div>
 <div class="modal fade" id="myOrdersModal" tabindex="-1"><div class="modal-dialog modal-dialog-scrollable modal-lg"><div class="modal-content border-0"><div class="modal-header bg-light border-0"><h5 class="modal-title fw-bold">🐶 歷史訂單查詢</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body bg-light" id="my-orders-list"></div></div></div></div>
 <div class="modal fade" id="filterModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0" style="border-radius:16px;">
     <div class="modal-header border-0 pb-2">
@@ -3658,7 +3679,8 @@
 // ================= 🐶 新版面互動（日常奶油版）=================
 (function () {
     if (!document.documentElement.classList.contains('ls-skin')) return;
-    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // 不跟著手機的「減少動態／省電」設定關掉動畫（很多手機省電模式會自動打開，整頁會變靜態）
+    var reduce = false;
     function $(id) { return document.getElementById(id); }
     function swapAnim(img, src) { if (!img || reduce) return; var a = new Image(); a.onload = function () { img.src = a.src; img.classList.add('live'); }; a.src = src; }
     // 載入畫面：機車換成會動的版本
