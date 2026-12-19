@@ -1027,6 +1027,12 @@
         html.ls-skin .modal-header { background:#fff3e6 !important; color:var(--ink) !important; border-bottom:2.5px solid var(--ink) !important; }
         html.ls-skin .modal-header .btn-close-white { filter:none; }
         html.ls-skin .btn-confirm { background:var(--lsred); border:3px solid var(--ink); box-shadow:3px 3px 0 var(--ink); }
+        /* 購物清單：整個視窗一起捲動（商品多時不會只剩一小格），標題和「送出訂單」固定在上下 */
+        html.ls-skin #cartModal .modal-content { overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
+        html.ls-skin #cartModal .modal-content > * { flex-shrink:0; }
+        html.ls-skin #cartModal .modal-body { overflow:visible; }
+        html.ls-skin #cartModal .modal-header { position:sticky; top:0; z-index:3; }
+        html.ls-skin #cartModal .modal-footer { position:sticky; bottom:0; z-index:3; background:#fff; border-top:2.5px solid var(--ink) !important; padding-top:10px !important; box-shadow:0 -6px 14px rgba(29,42,68,.08); }
         .ls-ok-img { width:min(80%,260px); height:auto; margin:0 auto 8px; display:block; animation:lsJump .7s ease-in-out infinite alternate; }
         @keyframes lsJump { to { transform:translateY(-10px); } }
 
