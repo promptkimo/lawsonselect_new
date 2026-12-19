@@ -940,6 +940,7 @@
         .ls-qt .pic2 > img.tile { display:block; width:100%; height:100%; object-fit:cover; transition:transform .25s; animation:lsHop 6s ease-in-out infinite; animation-delay:calc(2s + var(--i) * .18s); }
         @keyframes lsHop { 0%,10%,100% { transform:none; } 5% { transform:scale(1.07) rotate(-1.5deg); } }
         .ls-qt.vid:is(:hover,.tap) .pic2 > img.tile { animation:none; transform:scale(1.04); }
+        .ls-qt.live .pic2 > img.tile { animation:none; }
         .ls-qt .lbl { display:block; background:var(--ink); color:#fff; font-weight:900; font-size:clamp(13px,3.4vw,16px); line-height:1; padding:9px 2px; text-align:center; white-space:nowrap; border-top:3px solid var(--ink); transition:letter-spacing .25s,background .25s; }
         .ls-qt:is(:hover,.tap) .lbl { letter-spacing:.12em; background:var(--lsred); }
         .ls-qt .bb { position:absolute; z-index:3; left:50%; top:8%; transform:translate(-50%,10px) scale(.5); opacity:0; white-space:nowrap; background:#fff; color:var(--ink); border:2.5px solid var(--ink); border-radius:12px; padding:3px 8px; font-weight:900; font-size:12px; box-shadow:2px 2px 0 var(--ink); transition:.3s cubic-bezier(.3,1.7,.5,1); pointer-events:none; }
@@ -3707,22 +3708,28 @@
     // 主視覺動畫等頁面載完再抓，不跟商品資料搶網路
     window.addEventListener('load', function () { setTimeout(function () { swapAnim($('lsHeroImg'), 'img/ls_hero_anim.webp'); }, 1200); });
 
-    // 功能鍵：滑鼠移上去／手指點一下就播動畫
+    // 功能鍵：電腦版滑鼠移上去才播動畫；手機（沒有滑鼠）頁面載完後四格一直播動畫
+    var touchOnly = window.matchMedia && matchMedia('(hover: none)').matches;
     document.querySelectorAll('.ls-qt').forEach(function (q, i) {
         var im = q.querySelector('img.tile'); if (!im) return;
         var still = im.getAttribute('src'), an = 'img/ls_menu_' + (i + 1) + '_anim.webp';
         if (reduce) return;
         q.classList.add('vid');
+        if (touchOnly) {
+            window.addEventListener('load', function () {
+                setTimeout(function () {
+                    var pre = new Image();
+                    pre.onload = function () { im.src = an; q.classList.add('live'); };
+                    pre.src = an;
+                }, 1500 + i * 250);
+            });
+            return;
+        }
         function on() { im.src = an; } function off() { im.src = still; }
         q.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') on(); });
         q.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') off(); });
-        q.addEventListener('pointerdown', function (e) {
-            if (e.pointerType === 'mouse') return;
-            q.classList.add('tap'); on(); clearTimeout(q._t);
-            q._t = setTimeout(function () { off(); q.classList.remove('tap'); }, 1800);
-        });
     });
-    window.addEventListener('load', function () { setTimeout(function () { if (!reduce) for (var i = 1; i <= 4; i++) new Image().src = 'img/ls_menu_' + i + '_anim.webp'; }, 3500); });
+    if (!touchOnly) window.addEventListener('load', function () { setTimeout(function () { if (!reduce) for (var i = 1; i <= 4; i++) new Image().src = 'img/ls_menu_' + i + '_anim.webp'; }, 3500); });
 
     // 品牌列／子分類列：右邊還有東西時顯示淡出＋「›」提示，第一次進站自己滑一下
     (function () {
