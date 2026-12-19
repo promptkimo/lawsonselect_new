@@ -966,6 +966,16 @@
         html.ls-skin .subcat-chip.current { background:#ffe3ea; }
         html.ls-skin .sticky-header-group.compact .cat-nav-wrapper { box-shadow:0 3px 0 rgba(29,42,68,.12); }
 
+        /* 手機：品牌列看得出右邊還能滑 */
+        @media (hover: none) { html.ls-skin .cat-nav { padding:10px 14px; } }
+        html.ls-skin .cat-nav-outer, html.ls-skin .subcat-bar-outer { position:relative; }
+        html.ls-skin .cat-nav-outer::after, html.ls-skin .subcat-bar-outer::after { content:""; position:absolute; right:0; top:0; bottom:0; width:64px; z-index:20; pointer-events:none; background:linear-gradient(90deg,rgba(255,243,230,0),#fff3e6 75%); opacity:0; transition:opacity .25s; }
+        html.ls-skin .cat-nav-outer.more::after, html.ls-skin .subcat-bar-outer.more::after { opacity:1; }
+        .ls-more { position:absolute; right:8px; top:50%; z-index:21; width:30px; height:30px; margin-top:-15px; border-radius:50%; border:2.5px solid var(--ink); background:var(--pink); color:var(--ink); font:900 18px/1 sans-serif; display:grid; place-items:center; padding:0 0 2px 2px; box-shadow:2px 2px 0 var(--ink); opacity:0; pointer-events:none; transition:opacity .25s; animation:lsNudge 1.1s ease-in-out infinite; }
+        .subcat-bar-outer .ls-more { width:24px; height:24px; margin-top:-16px; font-size:15px; }
+        .more > .ls-more { opacity:1; pointer-events:auto; }
+        @keyframes lsNudge { 50% { transform:translateX(4px); } }
+        @media (hover: hover) { .ls-more { display:none; } }
         /* 區塊標題 */
         html.ls-skin .section-title { border-left:0; padding-left:2px; font-weight:900; font-size:1.25rem; }
         html.ls-skin .section-title { background:linear-gradient(transparent 62%,#ffd6e0 62%); display:inline-block; }
@@ -3704,6 +3714,35 @@
         });
     });
     window.addEventListener('load', function () { setTimeout(function () { if (!reduce) for (var i = 1; i <= 4; i++) new Image().src = 'img/ls_menu_' + i + '_anim.webp'; }, 3500); });
+
+    // 品牌列／子分類列：右邊還有東西時顯示淡出＋「›」提示，第一次進站自己滑一下
+    (function () {
+        function setup(barId, outerSel, step) {
+            var bar = document.getElementById(barId); if (!bar) return;
+            var outer = bar.closest(outerSel); if (!outer) return;
+            var hint = document.createElement('button'); hint.type = 'button'; hint.className = 'ls-more'; hint.setAttribute('aria-label', '往右看更多'); hint.textContent = '›';
+            hint.addEventListener('click', function () { bar.scrollBy({ left: step, behavior: 'smooth' }); });
+            outer.appendChild(hint);
+            function upd() { outer.classList.toggle('more', bar.scrollWidth - bar.clientWidth - bar.scrollLeft > 8); }
+            bar.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd);
+            new MutationObserver(function () { requestAnimationFrame(upd); }).observe(bar, { childList: true, subtree: true });
+            upd(); return { bar: bar, upd: upd };
+        }
+        var cat = setup('cat-nav', '.cat-nav-outer', 220);
+        setup('subcat-bar', '.subcat-bar-outer', 180);
+        // 第一次看到品牌列時往右滑一點再彈回，讓客人知道可以滑
+        if (cat && window.matchMedia('(hover: none)').matches) {
+            var done = false; try { done = sessionStorage.getItem('lsNudged') === '1'; } catch (e) {}
+            if (!done && 'IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function (es) {
+                    if (!es[0].isIntersecting || cat.bar.scrollWidth <= cat.bar.clientWidth + 8) return;
+                    io.disconnect(); try { sessionStorage.setItem('lsNudged', '1'); } catch (e) {}
+                    setTimeout(function () { cat.bar.scrollBy({ left: 90, behavior: 'smooth' }); setTimeout(function () { cat.bar.scrollBy({ left: -90, behavior: 'smooth' }); }, 650); }, 500);
+                }, { threshold: 0.9 });
+                io.observe(cat.bar);
+            }
+        }
+    })();
 
     // 右下角小羊：每隔一陣子探頭，換不同動作和台詞
     var peek = $('lsPeek'); if (!peek) return;
