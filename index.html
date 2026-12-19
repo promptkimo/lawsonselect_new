@@ -45,6 +45,9 @@
     <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="img/ls_loader_still.webp">
     
     <style>
         :root {
@@ -873,6 +876,174 @@
             .fx-sky-stars, .fx-footer-ghost { animation: none; }
             html.fx-halloween .cart-bar > div::before { animation: none !important; }
         }
+
+        /* =====================================================================
+           🐶 樂森良選 2027 新版面：奶油粉貼紙風（日常版）
+           以下全部用 html.ls-skin 開頭，拿掉 head 裡加 ls-skin 的那行就會回到舊版。
+           ===================================================================== */
+        html.ls-skin { --ink:#1d2a44; --lsred:#e5303a; --pink:#ff7fa8; --gold:#f2b33d; --cream:#fff3e6;
+            --primary:#1d2a44; --primary-soft:#4a5a80; --accent:#ff7fa8; --app-bg:#fff3e6; --line:#efe0d2; --danger:#e5303a; }
+        html.ls-skin body { font-family:'Noto Sans TC',system-ui,sans-serif; background:
+            linear-gradient(rgba(255,127,168,.10) 2px,transparent 2px) 0 0/28px 28px,
+            linear-gradient(90deg,rgba(255,127,168,.10) 2px,transparent 2px) 0 0/28px 28px,#fff3e6; color:var(--ink); }
+        @media (prefers-reduced-motion: reduce) { html.ls-skin *, html.ls-skin *::before, html.ls-skin *::after { animation:none!important; transition:none!important; } }
+
+        /* 載入畫面：Cooper 騎機車 */
+        html.ls-skin #loader { background:#fff3e6; }
+        .ls-scene { position:relative; width:min(92vw,460px); height:min(70vw,330px); overflow:visible; }
+        .ls-road { position:absolute; left:-30vw; right:-30vw; bottom:14px; height:12px; border-top:3px solid var(--ink); border-bottom:3px solid var(--ink); background:#fff repeating-linear-gradient(90deg,var(--pink) 0 26px,transparent 26px 52px); background-size:52px 100%; animation:lsRoll .35s linear infinite; }
+        @keyframes lsRoll { to { background-position:-52px 0; } }
+        .ls-pass { position:absolute; left:110%; animation:lsPass linear infinite; opacity:.9; }
+        @keyframes lsPass { to { left:-40%; } }
+        .ls-ride { position:absolute; left:50%; bottom:20px; width:min(66vw,290px); margin-left:calc(min(66vw,290px) / -2); animation:lsDrive 1s cubic-bezier(.2,.9,.3,1.25) both; }
+        .ls-ride img { display:block; width:100%; height:auto; }
+        @keyframes lsDrive { 0% { transform:translateX(-130vw); } 70% { transform:translateX(14px); } 85% { transform:translateX(-6px); } 100% { transform:none; } }
+        .ls-wl { position:absolute; left:-10%; height:4px; border-radius:4px; background:var(--ink); opacity:.35; animation:lsWind .5s linear infinite; }
+        @keyframes lsWind { from { transform:translateX(40px); opacity:.5; } to { transform:translateX(-60px); opacity:0; } }
+        html.ls-skin .load-bar { width:min(70vw,280px); height:14px; border:3px solid var(--ink); border-radius:99px; background:#fff; margin-top:10px; }
+        html.ls-skin .load-bar-fill { background:repeating-linear-gradient(45deg,var(--pink) 0 10px,#fff 10px 20px); background-size:28px 28px; border-radius:0; animation:lsStripe .6s linear infinite; }
+        @keyframes lsStripe { to { background-position:28px 0; } }
+        html.ls-skin .load-text { color:var(--ink); font-weight:900; font-size:.95rem; letter-spacing:.06em; }
+
+        /* 主視覺 */
+        .ls-hero { position:relative; overflow:hidden; padding:22px 16px 10px; }
+        .ls-hero .in { position:relative; max-width:1100px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+        .ls-ctext { display:grid; gap:14px; justify-items:start; }
+        .ls-title { display:flex; gap:8px; margin:0; font:900 clamp(46px,14vw,92px)/1 'Noto Sans TC',sans-serif; }
+        .ls-title span { display:grid; place-items:center; width:1.25em; height:1.25em; background:var(--c); color:var(--ink); border:4px solid var(--ink); border-radius:.22em; box-shadow:0 0 0 5px #fff,6px 7px 0 5px rgba(29,42,68,.2); animation:lsTin .7s cubic-bezier(.3,1.7,.5,1) both,lsTw 3.6s ease-in-out infinite; animation-delay:calc(var(--i)*120ms),calc(1.2s + var(--i)*.3s); }
+        .ls-title span:nth-child(odd) { --r:-4deg; } .ls-title span:nth-child(even) { --r:4deg; }
+        @keyframes lsTin { from { transform:translateY(-120%) rotate(-25deg); opacity:0; } }
+        @keyframes lsTw { 0%,100% { transform:rotate(var(--r)); } 50% { transform:rotate(calc(var(--r) * -1)) translateY(-5px); } }
+        .ls-pill { margin:6px 0 0; font:18px/1 'Bungee',sans-serif; background:var(--pink); color:var(--ink); border:3px solid var(--ink); border-radius:999px; padding:9px 16px 7px; transform:rotate(-3deg); box-shadow:3px 3px 0 var(--ink); animation:lsWob 2.6s ease-in-out infinite; }
+        @keyframes lsWob { 50% { transform:rotate(2deg) scale(1.04); } }
+        .ls-hl { margin:4px 0 0; font:900 clamp(34px,8.6vw,62px)/1.12 'Noto Sans TC',sans-serif; color:var(--ink);
+            text-shadow:3px 3px 0 #fff,-3px -3px 0 #fff,3px -3px 0 #fff,-3px 3px 0 #fff,0 3px 0 #fff,3px 0 0 #fff,7px 7px 0 var(--pink); }
+        .ls-hl span, .ls-hl b { display:inline-block; animation:lsStamp .5s cubic-bezier(.3,1.8,.5,1) both; animation-delay:calc(.8s + var(--i)*80ms); }
+        .ls-hl b { color:var(--pink); }
+        @keyframes lsStamp { from { transform:scale(2.2) rotate(-12deg); opacity:0; } }
+        .ls-collage { position:relative; margin-top:14px; }
+        .ls-collage .ls-heroimg { position:relative; display:block; width:min(100%,600px); height:auto; margin:0 auto; transform:rotate(-1.5deg); filter:drop-shadow(5px 7px 0 rgba(29,42,68,.16)); animation:lsBob 3s ease-in-out infinite; }
+        .ls-collage .ls-heroimg.live { animation:none; }
+        @keyframes lsBob { 0%,100% { transform:rotate(-1.5deg); } 50% { transform:rotate(-.5deg) translateY(-10px); } }
+        .ls-tape { position:absolute; width:70px; height:22px; background:rgba(255,127,168,.6); z-index:2; }
+        .ls-twk { position:absolute; z-index:2; width:var(--s); animation:lsTwk 2.4s ease-in-out infinite; animation-delay:var(--d); }
+        @keyframes lsTwk { 0%,100% { transform:scale(.3); opacity:0; } 40%,60% { transform:scale(1) rotate(45deg); opacity:1; } }
+        .ls-fx { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+        .ls-fx i { position:absolute; top:-30px; animation:lsFall linear infinite; opacity:.9; }
+        @keyframes lsFall { to { transform:translateY(110vh) rotate(240deg); } }
+        @media (min-width:820px) { .ls-hero .in { grid-template-columns:1fr 1.15fr; align-items:center; } .ls-collage { margin:0; } }
+
+        /* 功能鍵：四格連續長條 */
+        html.ls-skin .quick-menu { display:block; max-width:720px; margin:14px auto 8px; padding:0 12px; background:none; box-shadow:none; border-radius:0; }
+        .ls-strip { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border:3px solid var(--ink); border-radius:20px; overflow:hidden; background:#fff; box-shadow:5px 6px 0 rgba(29,42,68,.25); }
+        .ls-qt { position:relative; display:grid; cursor:pointer; overflow:hidden; }
+        .ls-qt .pic2 { position:relative; aspect-ratio:3/4; overflow:hidden; }
+        .ls-qt .pic2 > img.tile { display:block; width:100%; height:100%; object-fit:cover; transition:transform .25s; animation:lsHop 6s ease-in-out infinite; animation-delay:calc(2s + var(--i) * .18s); }
+        @keyframes lsHop { 0%,10%,100% { transform:none; } 5% { transform:scale(1.07) rotate(-1.5deg); } }
+        .ls-qt.vid:is(:hover,.tap) .pic2 > img.tile { animation:none; transform:scale(1.04); }
+        .ls-qt .lbl { display:block; background:var(--ink); color:#fff; font-weight:900; font-size:clamp(13px,3.4vw,16px); line-height:1; padding:9px 2px; text-align:center; white-space:nowrap; border-top:3px solid var(--ink); transition:letter-spacing .25s,background .25s; }
+        .ls-qt:is(:hover,.tap) .lbl { letter-spacing:.12em; background:var(--lsred); }
+        .ls-qt .bb { position:absolute; z-index:3; left:50%; top:8%; transform:translate(-50%,10px) scale(.5); opacity:0; white-space:nowrap; background:#fff; color:var(--ink); border:2.5px solid var(--ink); border-radius:12px; padding:3px 8px; font-weight:900; font-size:12px; box-shadow:2px 2px 0 var(--ink); transition:.3s cubic-bezier(.3,1.7,.5,1); pointer-events:none; }
+        .ls-qt:is(:hover,.tap) .bb { opacity:1; transform:translate(-50%,0) scale(1); }
+        .ls-qt #member-btn-img { position:absolute; z-index:3; right:6px; bottom:6px; width:34%; aspect-ratio:1; height:auto; margin:0; border-radius:50%; border:2.5px solid var(--ink); background:#fff; padding:0; transform:none; object-fit:cover; }
+        .ls-qt #member-btn-img[src*="LINE_logo"] { display:none; }
+
+        /* 搜尋與分類列 */
+        html.ls-skin .search-bar-container, html.ls-skin .cat-nav-wrapper { background:rgba(255,243,230,.96); border-bottom:0; box-shadow:none; }
+        html.ls-skin .search-bar-container .input-group { border:3px solid var(--ink); border-radius:16px; box-shadow:3px 3px 0 var(--ink); }
+        html.ls-skin .cat-pill { border:2.5px solid var(--ink); background:#fff; color:var(--ink); font-weight:700; border-radius:999px; }
+        html.ls-skin .cat-pill:hover { background:#ffe3ea; }
+        html.ls-skin .cat-pill.active { background:var(--pink); color:var(--ink); border-color:var(--ink); font-weight:900; box-shadow:2px 2px 0 var(--ink); }
+        html.ls-skin .subcat-chip { border:2px solid var(--ink); color:var(--ink); background:#fff; font-weight:700; }
+        html.ls-skin .subcat-chip.current { background:#ffe3ea; }
+        html.ls-skin .sticky-header-group.compact .cat-nav-wrapper { box-shadow:0 3px 0 rgba(29,42,68,.12); }
+
+        /* 區塊標題 */
+        html.ls-skin .section-title { border-left:0; padding-left:2px; font-weight:900; font-size:1.25rem; }
+        html.ls-skin .section-title { background:linear-gradient(transparent 62%,#ffd6e0 62%); display:inline-block; }
+        html.ls-skin .brand-header { border-bottom:2.5px dashed rgba(29,42,68,.35); }
+        html.ls-skin .brand-name { font-weight:900; }
+        html.ls-skin .subcat-name { color:var(--ink); font-weight:900; }
+        html.ls-skin .subcat-dot { background:var(--pink); width:8px; height:8px; }
+
+        /* 商品卡：貼紙相框 */
+        html.ls-skin .product-card { border:2.5px solid var(--ink); border-radius:18px; box-shadow:4px 5px 0 rgba(29,42,68,.2); transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s; }
+        html.ls-skin .product-card:hover { transform:translateY(-5px) rotate(-.6deg); border-color:var(--ink); box-shadow:6px 9px 0 rgba(29,42,68,.22); }
+        html.ls-skin .product-card > .position-relative { --c:#ffd6e0; --rt:-2deg; background:linear-gradient(transparent 84%,rgba(255,246,236,.95) 84%),var(--c); padding:26px 11% 9%; border-bottom:2.5px solid var(--ink); border-radius:16px 16px 0 0 !important; }
+        html.ls-skin .row > div:nth-child(4n+2) .product-card > .position-relative { --c:#d4f2e4; --rt:1.5deg; }
+        html.ls-skin .row > div:nth-child(4n+3) .product-card > .position-relative { --c:#d6ecfb; --rt:-1deg; }
+        html.ls-skin .row > div:nth-child(4n+4) .product-card > .position-relative { --c:#f3f1c4; --rt:2deg; }
+        html.ls-skin .product-card > .position-relative::before { content:""; position:absolute; left:0; right:0; top:2px; height:22px; z-index:1; pointer-events:none; animation:lsSway 3s ease-in-out infinite; transform-origin:50% 0;
+            background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='22'%3E%3Cpath d='M0 3 Q60 9 120 3' stroke='%231d2a44' stroke-width='1.6' fill='none'/%3E%3Cpath d='M4 4l8 14 8-13z' fill='%23ff7fa8'/%3E%3Cpath d='M28 5l8 14 8-13z' fill='%238ecaec'/%3E%3Cpath d='M52 6l8 14 8-13z' fill='%23f2b33d'/%3E%3Cpath d='M76 6l8 14 8-13z' fill='%237cc38a'/%3E%3Cpath d='M100 5l8 14 8-13z' fill='%23a993e6'/%3E%3C/svg%3E") 0 0/120px 22px repeat-x; }
+        @keyframes lsSway { 50% { transform:skewX(-4deg) translateX(3px); } }
+        html.ls-skin .product-card .product-img { position:relative; z-index:1; height:140px; border:2.5px solid var(--ink); border-radius:12px; background:#fff; transform:rotate(var(--rt)); box-shadow:3px 4px 0 rgba(29,42,68,.15); transition:transform .3s cubic-bezier(.3,1.6,.5,1); }
+        html.ls-skin .product-card:hover .product-img { transform:rotate(0) scale(1.04); }
+        @media (min-width:768px) { html.ls-skin .product-card .product-img { height:190px; } }
+        html.ls-skin .fav-btn { top:24px; right:8px; border:2px solid var(--ink); box-shadow:2px 2px 0 var(--ink); width:30px; height:30px; }
+        html.ls-skin .badge-corner { top:24px; left:6px; background:var(--lsred); border:2px solid var(--ink); border-radius:8px; font-weight:900; transform:rotate(-4deg); box-shadow:2px 2px 0 var(--ink); }
+        html.ls-skin .oos-label { background:var(--ink); border:2px solid #fff; font-weight:700; }
+        html.ls-skin .product-name { font-weight:900; color:var(--ink); }
+        html.ls-skin .yq-tag { background:var(--gold); color:var(--ink); border:1.8px solid var(--ink); border-radius:8px; font-weight:900; margin-right:4px; }
+        html.ls-skin .age-tag { background:#fff; color:var(--ink); border:1.8px solid var(--ink); border-radius:99px; font-weight:700; }
+        html.ls-skin .product-price { color:var(--lsred); font-weight:900; }
+        html.ls-skin .product-price .cur { color:var(--lsred); }
+        html.ls-skin .stock-info.low { color:var(--lsred); font-weight:700; }
+        html.ls-skin .btn-add-only { background:var(--pink); color:var(--ink); border:2.5px solid var(--ink); box-shadow:2px 2px 0 var(--ink); font-weight:900; height:36px; }
+        html.ls-skin .btn-add-only.circle { width:36px; }
+        html.ls-skin .btn-add-only:hover { background:#ff94b7; transform:rotate(-6deg) scale(1.06); }
+        html.ls-skin .btn-add-only.oos-btn { background:#fff; color:var(--ink); }
+        html.ls-skin .qty-group { border:2.5px solid var(--ink); box-shadow:2px 2px 0 var(--ink); }
+        html.ls-skin .qty-btn { background:var(--pink); color:var(--ink); }
+        html.ls-skin .h-card { border:2.5px solid var(--ink); border-radius:14px; box-shadow:3px 4px 0 rgba(29,42,68,.18); }
+        html.ls-skin .sk-card { border:2.5px solid rgba(29,42,68,.25); border-radius:18px; }
+        html.ls-skin .empty-state img { width:180px; opacity:1; animation:lsLook 2s ease-in-out infinite; }
+        @keyframes lsLook { 25% { transform:rotate(-4deg); } 75% { transform:rotate(4deg); } }
+
+        /* 購物車列 */
+        html.ls-skin .cart-bar { background:var(--lsred); border:3px solid var(--ink); border-radius:18px; box-shadow:4px 5px 0 rgba(0,0,0,.3); backdrop-filter:none; }
+        html.ls-skin .cart-bar .badge { background:var(--gold) !important; color:var(--ink); }
+        html.ls-skin .cart-bar-total { color:#fff; }
+
+        /* 彈出視窗 */
+        html.ls-skin .modal-content { border:3px solid var(--ink) !important; border-radius:22px; box-shadow:6px 6px 0 rgba(29,42,68,.25); overflow:hidden; }
+        html.ls-skin .modal-header { background:#fff3e6 !important; color:var(--ink) !important; border-bottom:2.5px solid var(--ink) !important; }
+        html.ls-skin .modal-header .btn-close-white { filter:none; }
+        html.ls-skin .btn-confirm { background:var(--lsred); border:3px solid var(--ink); box-shadow:3px 3px 0 var(--ink); }
+        .ls-ok-img { width:min(80%,260px); height:auto; margin:0 auto 8px; display:block; animation:lsJump .7s ease-in-out infinite alternate; }
+        @keyframes lsJump { to { transform:translateY(-10px); } }
+
+        /* 頁尾 */
+        .ls-foot { margin-top:70px; background:var(--pink); color:var(--ink); padding:28px 16px 130px; text-align:center; border-top:3px solid var(--ink); }
+        .ls-foot img { width:min(64vw,300px); height:auto; margin:-110px auto 10px; display:block; animation:lsWave 2.4s ease-in-out infinite; transform-origin:50% 100%; }
+        @keyframes lsWave { 25% { transform:rotate(-3deg); } 75% { transform:rotate(3deg); } }
+        .ls-foot .big { font:900 26px/1.2 'Noto Sans TC',sans-serif; margin:0; }
+        .ls-foot p { margin:6px 0 0; font-size:14px; }
+
+        /* 右下角探頭小羊 */
+        .ls-peek { position:fixed; right:-6px; bottom:96px; z-index:1040; width:112px; border:0; background:none; padding:0; transform:translate(70%,105%) rotate(10deg); transition:transform .55s cubic-bezier(.3,1.5,.5,1); }
+        .ls-peek.up { transform:none; }
+        .ls-peek img { display:block; width:100%; filter:drop-shadow(-3px 3px 0 rgba(0,0,0,.18)); transform-origin:80% 100%; }
+        .ls-peek.up[data-act=wave] img { animation:lsPkWave 3.4s .5s ease-in-out; }
+        .ls-peek.up[data-act=hop] img { animation:lsPkHop 3.4s .5s ease-in-out; }
+        .ls-peek.up[data-act=boo] img { animation:lsPkBoo 3.4s .5s ease-in-out; }
+        @keyframes lsPkWave { 0%,100% { transform:none; } 10%,30%,50% { transform:rotate(-9deg); } 20%,40%,60% { transform:rotate(7deg); } }
+        @keyframes lsPkHop { 0%,100% { transform:none; } 12% { transform:translateY(-22px) rotate(-6deg); } 22% { transform:scale(1.06,.94); } 34% { transform:translateY(-16px) rotate(5deg); } 44% { transform:none; } }
+        @keyframes lsPkBoo { 0%,100% { transform:none; } 15%,30% { transform:translateY(60%); } 40% { transform:translateY(-14px) scale(1.08) rotate(-6deg); } 50% { transform:none; } }
+        .ls-bub { position:absolute; right:78%; top:-6px; white-space:nowrap; background:#fff; border:2.5px solid var(--ink); border-radius:14px; padding:5px 10px; font-weight:900; font-size:13px; color:var(--ink); box-shadow:2px 2px 0 var(--ink); opacity:0; transform:scale(.4) rotate(-6deg); transform-origin:100% 100%; transition:.35s cubic-bezier(.3,1.6,.5,1) .7s; }
+        .ls-peek.up .ls-bub { opacity:1; transform:none; }
+        .ls-pass { top:var(--t); width:var(--w); animation-duration:var(--d); animation-delay:var(--dl); }
+        .ls-wl { top:var(--t); width:var(--w); animation-delay:var(--dl); }
+        .ls-ride.leave { animation:lsLeave .5s cubic-bezier(.5,0,.8,.4) forwards; }
+        @keyframes lsLeave { 0% { transform:none; } 35% { transform:translateX(-8px) rotate(-14deg); } 100% { transform:translateX(120vw) rotate(-8deg) scale(1.25); } }
+        html.ls-skin body { padding-bottom:0; }
+        html.ls-skin #marquee-bar { display:none !important; }
+        html.ls-skin #update-time-banner { background:transparent !important; color:rgba(29,42,68,.7) !important; }
+        .ls-qt { border:0; padding:0; margin:0; background:none; font:inherit; color:inherit; text-align:inherit; }
+        .ls-qt:focus-visible { outline:3px solid var(--pink); outline-offset:-3px; }
+        .ls-peek .ht { position:absolute; left:30%; top:20%; width:16px; opacity:0; pointer-events:none; }
+        .ls-peek.up .ht { animation:lsHt 1.6s ease-out forwards; animation-delay:var(--d); }
+        @keyframes lsHt { 0% { opacity:0; transform:none; } 20% { opacity:1; } 100% { opacity:0; transform:translate(var(--x),-70px) rotate(var(--r)) scale(1.3); } }
+        .ls-hero .ls-collage .ls-heroimg { width:min(88%,600px); }
     </style>
     <script>
     // ================= 🎉 節慶主題開關（通用）=================
@@ -882,16 +1053,13 @@
     //   banner：進站橫幅（null = 不顯示）{ title, sub, notes:[{ text, strong }] }
     //   egg：節慶小遊戲（萬聖節抓幽靈、聖誕節接禮物）
     //   icons：節慶期間換掉上方功能鍵的圖（只有聖誕節使用）
+    // 🐶 2027 新版面（奶油粉貼紙風）。要回到舊版，把下面這行刪掉即可。
+    document.documentElement.classList.add('ls-skin');
+
     var FESTIVALS = [
         { id: 'halloween', name: '萬聖節', start: '2026-10-23', end: '2026-11-02',
           banner: null,
           egg: true },   // 抓幽靈小遊戲；券的金額在後台「節慶小遊戲折價券」設定
-        { id: 'christmas', name: '聖誕節', start: '2026-11-20', end: '2026-12-27',
-          banner: null,
-          egg: true,     // 接禮物小遊戲；券的金額在後台設定（預設 $50）
-          // 聖誕版 Cooper 圖：跟 index.html 放在同一個資料夾的圖檔，也可以改貼雲端硬碟的分享連結
-          // 圖檔讀不到時會自動沿用原本的圖，不會出現破圖
-          icons: { checkout: 'xm_checkout.png', orders: 'xm_orders.png', support: 'xm_support.png' } },
         { id: 'midautumn', name: '中秋節', start: '2026-09-15', end: '2026-09-29',
           banner: { title: '中秋佳節 · 月圓人團圓', sub: '樂森良選祝您闔家團圓、平安喜樂',
                     notes: [ { text: '9/25（五）– 9/27（日）店休', strong: true }, { text: '9/28（一）照常營業' } ] } }
@@ -942,13 +1110,13 @@
 </div>
 
 <div id="loader">
-    <div class="dog-wrapper">
-        <div class="mf-loader-moon"></div>
-        <div class="fx-loader-deco"></div>
-        <svg class="fx-loader-pumpkin l" viewBox="0 0 64 60" aria-hidden="true"><path d="M31 13c-1-6 2-10 7-11 1 3-2 6-3 11z" fill="#5b8a3a"/><ellipse cx="20" cy="36" rx="15" ry="20" fill="#e06a12"/><ellipse cx="44" cy="36" rx="15" ry="20" fill="#e06a12"/><ellipse cx="32" cy="36" rx="16" ry="22" fill="#f7902e"/><path d="M20 30l6-6 3 7zM44 30l-6-6-3 7z" fill="#ffd36b"/><path d="M21 41q11 10 22 0l-3 3-3-2-3 3-3-3-3 2z" fill="#ffd36b"/></svg>
-        <svg class="fx-loader-pumpkin r" viewBox="0 0 64 60" aria-hidden="true"><path d="M31 13c-1-6 2-10 7-11 1 3-2 6-3 11z" fill="#5b8a3a"/><ellipse cx="20" cy="36" rx="15" ry="20" fill="#e06a12"/><ellipse cx="44" cy="36" rx="15" ry="20" fill="#e06a12"/><ellipse cx="32" cy="36" rx="16" ry="22" fill="#f7902e"/><path d="M20 30l6-6 3 7zM44 30l-6-6-3 7z" fill="#ffd36b"/><path d="M21 41q11 10 22 0l-3 3-3-2-3 3-3-3-3 2z" fill="#ffd36b"/></svg>
-        <div class="dog-shadow"></div>
-        <img src="https://drive.google.com/thumbnail?id=1-bdeExYe6cZArJ6G_f3oO3qmu4TfXGK_&sz=w240" class="loader-img" alt="載入中" referrerpolicy="no-referrer" fetchpriority="high">
+    <div class="ls-scene" aria-hidden="true">
+        <div class="ls-road"></div>
+        <svg class="ls-pass" style="--t:6%;--w:78px;--d:3.2s;--dl:-1s" viewBox="0 0 80 40" aria-hidden="true"><path d="M14 34c-10 0-12-12-3-14 1-10 14-14 21-6 5-10 22-9 24 3 10-2 17 6 13 17z" fill="#fff" stroke="#1d2a44" stroke-width="3"/></svg>
+        <svg class="ls-pass" style="--t:26%;--w:54px;--d:2.4s;--dl:-2s" viewBox="0 0 80 40" aria-hidden="true"><path d="M14 34c-10 0-12-12-3-14 1-10 14-14 21-6 5-10 22-9 24 3 10-2 17 6 13 17z" fill="#d6ecfb" stroke="#1d2a44" stroke-width="3"/></svg>
+        <svg class="ls-pass" style="--t:14%;--w:22px;--d:1.8s;--dl:-.4s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M2.5 6.5l19 11M21.5 6.5l-19 11" stroke="#8ecaec" stroke-width="3" stroke-linecap="round"/></svg>
+        <svg class="ls-pass" style="--t:40%;--w:16px;--d:2.1s;--dl:-1.2s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M2.5 6.5l19 11M21.5 6.5l-19 11" stroke="#8ecaec" stroke-width="3" stroke-linecap="round"/></svg>
+        <div class="ls-ride" id="lsRide"><i class="ls-wl" style="--t:38%;--w:26%;--dl:0s"></i><i class="ls-wl" style="--t:52%;--w:18%;--dl:.2s"></i><i class="ls-wl" style="--t:66%;--w:24%;--dl:.35s"></i><img id="lsRideImg" src="img/ls_loader_still.webp" width="400" height="355" alt="" fetchpriority="high"></div>
     </div>
     <div class="load-bar"><div class="load-bar-fill" id="load-bar-fill"></div></div>
     <div class="load-text" id="load-text">樂森良選 為您服務...</div>
@@ -959,11 +1127,29 @@
     <div id="marquee-bar" class="marquee-container" style="display:none;"><div id="marquee-text" class="marquee-content"></div></div>
     <div id="update-time-banner" style="display:none; padding: 5px 15px; font-size:0.8rem; color:#666; background: rgba(255,255,255,0.8); text-align: center;">庫存更新：<span id="stock-time"></span></div>
 
+    <header class="ls-hero">
+      <div class="in">
+        <div class="ls-ctext">
+          <h1 class="ls-title" aria-label="樂森良選"><span style="--i:0;--c:#ffd6e0">樂</span><span style="--i:1;--c:#d4f2e4">森</span><span style="--i:2;--c:#d6ecfb">良</span><span style="--i:3;--c:#f3f1c4">選</span></h1>
+          <p class="ls-pill">KEEP COOL, KEEP WARM</p>
+          <p class="ls-hl" aria-label="冷凍，但很有溫度"><span style="--i:0">冷</span><span style="--i:1">凍</span><span style="--i:2">，</span><br><span style="--i:3">但</span><span style="--i:4">很</span><span style="--i:5">有</span><b style="--i:6">溫</b><b style="--i:7">度</b></p>
+        </div>
+        <div class="ls-collage">
+          <span class="ls-tape" style="left:6%;top:2%;transform:rotate(-14deg)"></span>
+          <span class="ls-twk" style="left:2%;top:18%;--d:0s;--s:26px"><svg viewBox="0 0 24 24"><path d="M12 1c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11 6-1 10-5 11-11z" fill="#f2b33d" stroke="#1d2a44" stroke-width="1.5"/></svg></span><span class="ls-twk" style="left:88%;top:6%;--d:.7s;--s:20px"><svg viewBox="0 0 24 24"><path d="M12 1c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11 6-1 10-5 11-11z" fill="#ff7fa8" stroke="#1d2a44" stroke-width="1.5"/></svg></span><span class="ls-twk" style="left:92%;top:62%;--d:1.4s;--s:24px"><svg viewBox="0 0 24 24"><path d="M12 1c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11 6-1 10-5 11-11z" fill="#8ecaec" stroke="#1d2a44" stroke-width="1.5"/></svg></span><span class="ls-twk" style="left:8%;top:78%;--d:1.9s;--s:18px"><svg viewBox="0 0 24 24"><path d="M12 1c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11 6-1 10-5 11-11z" fill="#7cc38a" stroke="#1d2a44" stroke-width="1.5"/></svg></span>
+          <img id="lsHeroImg" class="ls-heroimg" src="img/ls_hero_still.webp" width="600" height="498" alt="Cooper 提著冷凍食品比讚，小羊推購物車">
+          <span class="ls-tape" style="right:6%;bottom:4%;transform:rotate(-10deg);background:rgba(142,202,236,.7)"></span>
+        </div>
+      </div>
+    </header>
+
     <div class="quick-menu">
-        <div class="menu-item" onclick="openCartModal()"><img src="https://drive.google.com/thumbnail?id=1xM2Zbn4YW06eGcmWPV0DTQG6yQlDgTAd&sz=w200" class="menu-btn-img" referrerpolicy="no-referrer"><div class="menu-label">立即結帳</div></div>
-        <div class="menu-item" onclick="openMyOrders()"><img src="https://drive.google.com/thumbnail?id=1-gXteiqgQi24r2ZuljHT8f5hj1ntk_Rn&sz=w200" class="menu-btn-img" referrerpolicy="no-referrer"><div class="menu-label">查詢訂單</div></div>
-        <div class="menu-item" onclick="openSupport()"><img src="https://drive.google.com/thumbnail?id=1SITi3RtcBJuShqo7kSRCS3JjP-zujbZ0&sz=w200" class="menu-btn-img" referrerpolicy="no-referrer"><div class="menu-label">聯絡客服</div></div>
-        <div class="menu-item" onclick="handleUserBlockClick()"><img src="https://upload.wikimedia.org/wikipedia/commons/4/41/LINE_logo.svg" class="menu-btn-img" id="member-btn-img" referrerpolicy="no-referrer"><div class="menu-label" id="member-btn-label">LINE 登入</div></div>
+      <div class="ls-strip">
+        <button type="button" class="ls-qt" style="--i:0" onclick="openCartModal()"><span class="pic2"><span class="bb">買好了嗎？</span><img class="tile" src="img/ls_menu_1.webp" width="300" height="400" alt=""></span><span class="lbl">立即結帳</span></button>
+        <button type="button" class="ls-qt" style="--i:1" onclick="openMyOrders()"><span class="pic2"><span class="bb">包裹到哪了？</span><img class="tile" src="img/ls_menu_2.webp" width="300" height="400" alt=""></span><span class="lbl">查詢訂單</span></button>
+        <button type="button" class="ls-qt" style="--i:2" onclick="openSupport()"><span class="pic2"><span class="bb">有問題問我！</span><img class="tile" src="img/ls_menu_3.webp" width="300" height="400" alt=""></span><span class="lbl">聯絡客服</span></button>
+        <button type="button" class="ls-qt" style="--i:3" onclick="handleUserBlockClick()"><span class="pic2"><span class="bb">一起當朋友！</span><img class="tile" src="img/ls_menu_4.webp" width="300" height="400" alt=""><img src="https://upload.wikimedia.org/wikipedia/commons/4/41/LINE_logo.svg" id="member-btn-img" alt="" referrerpolicy="no-referrer"></span><span class="lbl" id="member-btn-label">LINE 登入</span></button>
+      </div>
     </div>
 
     <div id="mf-banner-slot"></div>
@@ -995,7 +1181,14 @@
     </div>
 
     <div class="content-wrapper"><div class="container-fluid px-0"><div id="product-container"></div></div></div>
+    <footer class="ls-foot">
+      <img src="img/ls_footer.webp" alt="Cooper 和小羊揮手說再見" loading="lazy">
+      <p class="big">冷凍，但很有溫度</p>
+      <p>樂森良選・台南樂森藥局藥師嚴選</p>
+    </footer>
 </div>
+
+<button type="button" class="ls-peek" id="lsPeek" data-act="wave" onclick="openSupport()" aria-label="加入 LINE 好友"><span class="ls-bub" id="lsBub">加 LINE 好友！</span><span class="ht" style="--d:.9s;--x:-20px;--r:-15deg"><svg viewBox="0 0 24 24"><path d="M12 21C5 16 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 8-10 13z" fill="#ff7fa8" stroke="#1d2a44" stroke-width="1.6"/></svg></span><span class="ht" style="--d:1.3s;--x:6px;--r:10deg"><svg viewBox="0 0 24 24"><path d="M12 21C5 16 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 8-10 13z" fill="#ff7fa8" stroke="#1d2a44" stroke-width="1.6"/></svg></span><span class="ht" style="--d:1.7s;--x:-34px;--r:-25deg"><svg viewBox="0 0 24 24"><path d="M12 21C5 16 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 8-10 13z" fill="#ff7fa8" stroke="#1d2a44" stroke-width="1.6"/></svg></span><img src="img/ls_icon_line_sheep.webp" alt=""></button>
 
 <div class="cart-bar" id="cart-bar" onclick="openCartModal()">
     <div class="d-flex align-items-center"><span class="badge bg-danger rounded-pill me-2 fs-5" id="cart-count">0</span><span class="fw-bold fs-5">去結帳</span><span id="cart-coupon-hint" class="cart-coupon-hint" style="display:none;"></span></div><span class="cart-bar-total" id="cart-total">$0</span>
@@ -1102,7 +1295,7 @@
     </div>
 </div>
 
-<div class="modal fade" id="orderSuccessModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0"><div class="modal-header border-0 bg-success text-white"><h5 class="modal-title fw-bold"><i class="bi bi-check-circle-fill me-2"></i>訂單已傳送至後台！</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body text-center py-4"><div class="fs-1 mb-2">🎉</div><h5 class="fw-bold text-dark">感謝您的購買</h5><p class="text-muted small mb-1">我們已經收到您的訂單資料。</p><p class="small fw-bold mb-4" id="success-order-id" style="color:#2f5d50;"></p><div class="d-grid gap-2"><button class="btn btn-light rounded-pill text-secondary mt-2 border" onclick="window.location.reload();">關閉視窗</button></div></div></div></div></div>
+<div class="modal fade" id="orderSuccessModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0"><div class="modal-header border-0 bg-success text-white"><h5 class="modal-title fw-bold"><i class="bi bi-check-circle-fill me-2"></i>訂單已傳送至後台！</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body text-center py-4"><img src="img/ls_success.webp" class="ls-ok-img" alt="Cooper 和小羊開心慶祝"><h5 class="fw-bold text-dark">感謝您的購買</h5><p class="text-muted small mb-1">我們已經收到您的訂單資料。</p><p class="small fw-bold mb-4" id="success-order-id" style="color:#2f5d50;"></p><div class="d-grid gap-2"><button class="btn btn-light rounded-pill text-secondary mt-2 border" onclick="window.location.reload();">關閉視窗</button></div></div></div></div></div>
 <div class="modal fade" id="variantModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0"><div class="modal-header border-0 pb-0"><h5 class="modal-title fw-bold" id="variant-title"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="variant-list"></div><div class="modal-footer border-0 pt-0"><button class="btn btn-dark w-100 rounded-pill shadow-sm py-2" onclick="confirmVariantSelection()">確認加入</button></div></div></div></div>
 <div class="modal fade" id="announceModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0"><div class="modal-header border-0"><h5 class="modal-title fw-bold text-danger">📢 優惠活動 / 公告</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div id="announce-img-container" style="display:none;"></div><div id="announce-content" class="mt-2 text-center fw-bold text-dark"></div></div><div class="modal-footer border-0"><button type="button" class="btn btn-warning w-100 rounded-pill fw-bold text-dark shadow-sm py-2" data-bs-dismiss="modal">我知道了</button></div></div></div></div>
 <div class="modal fade" id="myOrdersModal" tabindex="-1"><div class="modal-dialog modal-dialog-scrollable modal-lg"><div class="modal-content border-0"><div class="modal-header bg-light border-0"><h5 class="modal-title fw-bold">🐶 歷史訂單查詢</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body bg-light" id="my-orders-list"></div></div></div></div>
@@ -2225,11 +2418,16 @@
         const ld = document.getElementById('loader');
         if (!ld || ld.style.display === 'none') return;
         setLoadProgress(100, '準備完成');
+        const ride = document.getElementById('lsRide');
+        const wait = ride ? Math.max(0, 1300 - performance.now()) : 0;   // 讓 Cooper 至少騎進畫面再走
         setTimeout(function () {
-            ld.style.transition = 'opacity 0.3s'; ld.style.opacity = '0';
-            setTimeout(function () { ld.style.display = 'none'; }, 300);
-            if (typeof festivalReveal === 'function') festivalReveal();
-        }, 220);
+            if (ride) ride.classList.add('leave');
+            setTimeout(function () {
+                ld.style.transition = 'opacity 0.3s'; ld.style.opacity = '0';
+                setTimeout(function () { ld.style.display = 'none'; if (ride) ride.classList.remove('leave'); }, 300);
+                if (typeof festivalReveal === 'function') festivalReveal();
+            }, ride ? 460 : 220);
+        }, wait);
     }
 
     // 連不上後端、但有舊資料時的提示（不擋操作）
@@ -2823,7 +3021,7 @@
 
     // ===== 最近看過 =====
     const RECENT_KEY = 'lawson_recent_v1';
-    const COOPER_IMG = 'https://drive.google.com/thumbnail?id=1-bdeExYe6cZArJ6G_f3oO3qmu4TfXGK_&sz=w240';
+    const COOPER_IMG = document.documentElement.classList.contains('ls-skin') ? 'img/ls_empty.webp' : 'https://drive.google.com/thumbnail?id=1-bdeExYe6cZArJ6G_f3oO3qmu4TfXGK_&sz=w240';
 
     function getRecent() {
         try { const a = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
@@ -2974,7 +3172,7 @@
         if(!p) return;
         if (!isLoggedIn) { alert('⚠️ 請先點擊下方的「LINE 登入」，才能收到專屬的到貨通知喔！'); return; }
         if (!confirm(`確定要訂閱【${p.name}】的到貨通知嗎？\n\n商品補貨完成時，系統會第一時間傳 LINE 給您！`)) return;
-        document.getElementById('loader').style.display = 'flex'; document.querySelector('#loader .fw-bold').innerText = "為您設定通知中...";
+        document.getElementById('loader').style.display = 'flex'; document.getElementById('loader').style.opacity = '1'; setLoadProgress(60, '為您設定通知中...');
         fetch(GAS_URL, { method: 'POST', body: JSON.stringify({ action: 'subscribeRestock', payload: { userId: userProfile.userId, displayName: userProfile.displayName, productName: p.name, cat: p.cat } }), mode: 'no-cors' })
         .then(() => { document.getElementById('loader').style.display = 'none'; alert('✅ 設定成功！商品到貨時會立刻由 LINE 官方帳號通知您。'); })
         .catch(err => { document.getElementById('loader').style.display = 'none'; });
@@ -3455,6 +3653,49 @@
             document.getElementById('my-orders-list').innerHTML = `<div class="text-center text-danger py-5"><i class="bi bi-x-circle fs-1 d-block mb-3"></i>載入失敗<br><small class="text-muted">請確認您的網路連線，或重新整理網頁</small><br><small style="font-size:0.7rem; color:#aaa;">${err.message}</small></div>`; 
         });
     }
+</script>
+<script>
+// ================= 🐶 新版面互動（日常奶油版）=================
+(function () {
+    if (!document.documentElement.classList.contains('ls-skin')) return;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function $(id) { return document.getElementById(id); }
+    function swapAnim(img, src) { if (!img || reduce) return; var a = new Image(); a.onload = function () { img.src = a.src; img.classList.add('live'); }; a.src = src; }
+    // 載入畫面：機車換成會動的版本
+    swapAnim($('lsRideImg'), 'img/ls_loader_anim.webp');
+    // 主視覺動畫等頁面載完再抓，不跟商品資料搶網路
+    window.addEventListener('load', function () { setTimeout(function () { swapAnim($('lsHeroImg'), 'img/ls_hero_anim.webp'); }, 1200); });
+
+    // 功能鍵：滑鼠移上去／手指點一下就播動畫
+    document.querySelectorAll('.ls-qt').forEach(function (q, i) {
+        var im = q.querySelector('img.tile'); if (!im) return;
+        var still = im.getAttribute('src'), an = 'img/ls_menu_' + (i + 1) + '_anim.webp';
+        if (reduce) return;
+        q.classList.add('vid');
+        function on() { im.src = an; } function off() { im.src = still; }
+        q.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') on(); });
+        q.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') off(); });
+        q.addEventListener('pointerdown', function (e) {
+            if (e.pointerType === 'mouse') return;
+            q.classList.add('tap'); on(); clearTimeout(q._t);
+            q._t = setTimeout(function () { off(); q.classList.remove('tap'); }, 1800);
+        });
+    });
+    window.addEventListener('load', function () { setTimeout(function () { if (!reduce) for (var i = 1; i <= 4; i++) new Image().src = 'img/ls_menu_' + i + '_anim.webp'; }, 3500); });
+
+    // 右下角小羊：每隔一陣子探頭，換不同動作和台詞
+    var peek = $('lsPeek'); if (!peek) return;
+    var ACTS = ['wave', 'hop', 'boo'], BUB = ['加 LINE 好友！', '到貨通知不漏接', '有問題問我喔', '嗨～逛逛嗎？'], n = 0;
+    function stripInView() { var s = document.querySelector('.ls-strip'); if (!s) return false; var r = s.getBoundingClientRect(); return r.top < innerHeight && r.bottom > innerHeight - 280; }
+    function busy() { var ld = $('loader'); return document.querySelector('.modal.show') || (ld && ld.style.display !== 'none'); }
+    function cycle() {
+        if (peek.classList.contains('up') || stripInView() || busy()) return;
+        peek.dataset.act = ACTS[n % 3]; $('lsBub').textContent = BUB[n % BUB.length]; n++;
+        peek.classList.add('up'); setTimeout(function () { peek.classList.remove('up'); }, 4300);
+    }
+    setTimeout(cycle, 5000); setInterval(cycle, 9000);
+    window.addEventListener('scroll', function () { if (stripInView()) peek.classList.remove('up'); }, { passive: true });
+})();
 </script>
 </body>
 </html>
