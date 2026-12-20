@@ -988,21 +988,17 @@
         html.ls-skin .subcat-name { color:var(--ink); font-weight:900; }
         html.ls-skin .subcat-dot { background:var(--pink); width:8px; height:8px; }
 
-        /* 商品卡：貼紙相框 */
-        html.ls-skin .product-card { border:2.5px solid var(--ink); border-radius:18px; box-shadow:4px 5px 0 rgba(29,42,68,.2); transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s; }
-        html.ls-skin .product-card:hover { transform:translateY(-5px) rotate(-.6deg); border-color:var(--ink); box-shadow:6px 9px 0 rgba(29,42,68,.22); }
-        html.ls-skin .product-card > .position-relative { --c:#ffd6e0; --rt:-2deg; background:linear-gradient(transparent 84%,rgba(255,246,236,.95) 84%),var(--c); padding:26px 11% 9%; border-bottom:2.5px solid var(--ink); border-radius:16px 16px 0 0 !important; }
-        html.ls-skin .row > div:nth-child(4n+2) .product-card > .position-relative { --c:#d4f2e4; --rt:1.5deg; }
-        html.ls-skin .row > div:nth-child(4n+3) .product-card > .position-relative { --c:#d6ecfb; --rt:-1deg; }
-        html.ls-skin .row > div:nth-child(4n+4) .product-card > .position-relative { --c:#f3f1c4; --rt:2deg; }
-        html.ls-skin .product-card > .position-relative::before { content:""; position:absolute; left:0; right:0; top:2px; height:22px; z-index:1; pointer-events:none; animation:lsSway 3s ease-in-out infinite; transform-origin:50% 0;
-            background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='22'%3E%3Cpath d='M0 3 Q60 9 120 3' stroke='%231d2a44' stroke-width='1.6' fill='none'/%3E%3Cpath d='M4 4l8 14 8-13z' fill='%23ff7fa8'/%3E%3Cpath d='M28 5l8 14 8-13z' fill='%238ecaec'/%3E%3Cpath d='M52 6l8 14 8-13z' fill='%23f2b33d'/%3E%3Cpath d='M76 6l8 14 8-13z' fill='%237cc38a'/%3E%3Cpath d='M100 5l8 14 8-13z' fill='%23a993e6'/%3E%3C/svg%3E") 0 0/120px 22px repeat-x; }
+        /* 商品卡：卡通外框，但不放彩旗、彩色底、歪斜（2026-12-20 Wilson：專心在商品上） */
+        html.ls-skin .product-card { border:2.5px solid var(--ink); border-radius:18px; box-shadow:4px 5px 0 rgba(29,42,68,.2); transition:transform .25s ease,box-shadow .25s; }
+        html.ls-skin .product-card:hover { transform:translateY(-3px); border-color:var(--ink); box-shadow:5px 7px 0 rgba(29,42,68,.22); }
+        html.ls-skin .product-card > .position-relative { background:#fff; padding:10px 10px 0; border-radius:16px 16px 0 0 !important; }
+        html.ls-skin .product-card > .position-relative::before { display:none; }
         @keyframes lsSway { 50% { transform:skewX(-4deg) translateX(3px); } }
-        html.ls-skin .product-card .product-img { position:relative; z-index:1; height:140px; border:2.5px solid var(--ink); border-radius:12px; background:#fff; transform:rotate(var(--rt)); box-shadow:3px 4px 0 rgba(29,42,68,.15); transition:transform .3s cubic-bezier(.3,1.6,.5,1); }
-        html.ls-skin .product-card:hover .product-img { transform:rotate(0) scale(1.04); }
-        @media (min-width:768px) { html.ls-skin .product-card .product-img { height:190px; } }
-        html.ls-skin .fav-btn { top:24px; right:8px; border:2px solid var(--ink); box-shadow:2px 2px 0 var(--ink); width:30px; height:30px; }
-        html.ls-skin .badge-corner { top:24px; left:6px; background:var(--lsred); border:2px solid var(--ink); border-radius:8px; font-weight:900; transform:rotate(-4deg); box-shadow:2px 2px 0 var(--ink); }
+        html.ls-skin .product-card .product-img { position:relative; z-index:1; height:150px; border:2px solid var(--ink); border-radius:12px; background:#fff; transform:none; box-shadow:none; transition:transform .3s ease; }
+        html.ls-skin .product-card:hover .product-img { transform:scale(1.02); }
+        @media (min-width:768px) { html.ls-skin .product-card .product-img { height:200px; } }
+        html.ls-skin .fav-btn { top:16px; right:16px; border:2px solid var(--ink); box-shadow:2px 2px 0 var(--ink); width:30px; height:30px; }
+        html.ls-skin .badge-corner { top:16px; left:16px; background:var(--lsred); border:2px solid var(--ink); border-radius:8px; font-weight:900; transform:none; box-shadow:2px 2px 0 var(--ink); }
         html.ls-skin .oos-label { background:var(--ink); border:2px solid #fff; font-weight:700; }
         html.ls-skin .product-name { font-weight:900; color:var(--ink); }
         html.ls-skin .yq-tag { background:var(--gold); color:var(--ink); border:1.8px solid var(--ink); border-radius:8px; font-weight:900; margin-right:4px; }
@@ -1017,26 +1013,8 @@
         /* 合併賣場：同系列多口味一張卡 */
         .flavor-badge { position:absolute; right:8px; bottom:10px; z-index:3; background:#ffd24d; color:#1d2a44; border:2px solid #1d2a44; border-radius:99px; font-size:.72rem; font-weight:900; padding:2px 9px; box-shadow:2px 2px 0 #1d2a44; transform:rotate(3deg); pointer-events:none; }
         .h-card .flavor-badge { right:6px; bottom:auto; top:6px; font-size:.65rem; padding:1px 7px; }
-        .flavor-strip { position:absolute; left:8px; bottom:9px; z-index:3; display:flex; align-items:center; pointer-events:none; }
-        .flavor-strip .fs-thumb { width:28px; height:28px; border-radius:8px; border:2px solid #1d2a44; background:#fff center/cover no-repeat; box-shadow:1px 1px 0 #1d2a44; margin-right:-7px; }
-        .flavor-strip .fs-more { min-width:28px; height:28px; border-radius:8px; border:2px solid #1d2a44; background:#ffd24d; color:#1d2a44; font-size:.7rem; font-weight:900; display:flex; align-items:center; justify-content:center; padding:0 4px; box-shadow:1px 1px 0 #1d2a44; }
-        @media (min-width:768px) { .flavor-strip .fs-thumb, .flavor-strip .fs-more { width:36px; min-width:36px; height:36px; } }
-        html.ls-skin.cs-plain .product-card { border:1px solid #e6e1da; border-radius:14px; box-shadow:0 2px 8px rgba(0,0,0,.06); }
-        html.ls-skin.cs-plain .product-card:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,.1); }
-        html.ls-skin.cs-plain .product-card > .position-relative { background:#fff; padding:0; border-bottom:1px solid #eee; border-radius:14px 14px 0 0 !important; }
-        html.ls-skin.cs-plain .product-card > .position-relative::before { display:none; }
-        html.ls-skin.cs-plain .product-card .product-img { border:0; border-radius:0; transform:none; box-shadow:none; height:160px; }
-        @media (min-width:768px) { html.ls-skin.cs-plain .product-card .product-img { height:210px; } }
-        html.ls-skin.cs-plain .fav-btn { top:8px; border:0; box-shadow:0 1px 4px rgba(0,0,0,.15); }
-        html.ls-skin.cs-plain .badge-corner { top:8px; transform:none; border:0; box-shadow:none; }
         .flavor-line.fl-plain { background:none; border:0; padding:0; color:#8a8f98; font-weight:600; font-size:.74rem; }
-        .flavor-corner { position:absolute; right:10px; bottom:10px; z-index:3; background:rgba(255,255,255,.93); color:#1d2a44; border:1px solid rgba(29,42,68,.25); border-radius:7px; font-size:.7rem; font-weight:700; padding:1px 7px; pointer-events:none; }
-        .pc-collage { display:grid; gap:2px; overflow:hidden; padding:0; cursor:pointer; }
-        .pc-collage img { width:100%; height:100%; min-height:0; object-fit:cover; display:block; }
-        .pc-collage.n2 { grid-template-columns:1fr 1fr; grid-template-rows:1fr; }
-        .pc-collage.n3, .pc-collage.n4 { grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; }
-        .pc-collage.n3 img:first-child { grid-row:1 / 3; }
-        .h-card .pc-collage { height:104px; }
+        .flavor-corner { position:absolute; right:16px; bottom:6px; z-index:3; background:rgba(255,255,255,.93); color:#1d2a44; border:1px solid rgba(29,42,68,.25); border-radius:7px; font-size:.7rem; font-weight:700; padding:1px 7px; pointer-events:none; }
         .flavor-line { display:inline-flex; align-items:center; gap:4px; margin-top:4px; background:#fff3c4; color:#1d2a44; border:1.5px solid #1d2a44; border-radius:99px; font-size:.72rem; font-weight:800; padding:1px 9px; }
         .flavor-line .fl-sub { font-weight:500; color:#6b7280; }
         .gv-head { font-size:.8rem; color:var(--text-light); margin:-4px 0 6px; }
@@ -3332,48 +3310,13 @@
                                : `<span class="cur">NT$</span>${st.lo}<span class="dash">–</span><span class="to">${st.hi}</span>`;
     }
 
-    // 各口味的不同圖片（有貨的排前面）
-    function groupDistinctImgs(g) {
-        const seen = {}, out = [];
-        g.items.filter(function (p) { return !itemOOS(p); }).concat(g.items.filter(itemOOS))
-            .forEach(function (p) { if (p.img && !seen[p.img]) { seen[p.img] = 1; out.push(p.img); } });
-        return out;
-    }
     // 主圖：有系列主圖就用；沒有就把 2～4 種口味的圖拼起來；只有一張圖就用那張
-    let CARD_STYLE = (new URLSearchParams(location.search).get('cs') || 'collage');   // 預覽用：collage / one / dots / two / plain
-    if (CARD_STYLE === 'plain') { document.documentElement.classList.add('cs-plain'); CARD_STYLE = 'one'; }
+    // 合併卡主圖：有系列主圖就用；沒有就用第一個有貨口味的圖（不拼圖，畫面才不會太花）
     function groupMainImg(g, st, w, cls) {
         const alt = escHTML(g.name), click = `onclick="openGroup('${g.gid}')"`;
-        if (CARD_STYLE !== 'collage' && !g.cover) {
-            const imgs0 = groupDistinctImgs(g);
-            if (CARD_STYLE === 'two' && imgs0.length >= 2) {
-                const cw2 = Math.round(w / 2) + 40;
-                return { html: `<div class="${cls} pc-collage n2" ${click} role="img" aria-label="${alt}">${imgs0.slice(0, 2).map(function (u) { return `<img src="${thumbUrl(u, cw2)}" referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="">`; }).join('')}</div>`, collage: true };
-            }
-            if (st.img) return { html: `<img src="${thumbUrl(st.img, w)}" class="${cls}" ${click} referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="${alt}">`, collage: CARD_STYLE !== 'dots' };
-        }
-        if (g.cover) return { html: `<img src="${thumbUrl(g.cover, w)}" class="${cls}" ${click} referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="${alt}">`, collage: false };
-        const imgs = groupDistinctImgs(g).slice(0, 4);
-        if (imgs.length >= 2) {
-            const cw = Math.round(w / 2) + 40;
-            return { html: `<div class="${cls} pc-collage n${imgs.length}" ${click} role="img" aria-label="${alt}">${imgs.map(function (u) { return `<img src="${thumbUrl(u, cw)}" referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="">`; }).join('')}</div>`, collage: true };
-        }
-        if (st.img) return { html: `<img src="${thumbUrl(st.img, w)}" class="${cls}" ${click} referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="${alt}">`, collage: false };
+        if (g.cover) return `<img src="${thumbUrl(g.cover, w)}" class="${cls}" ${click} referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="${alt}">`;
+        if (st.img) return `<img src="${thumbUrl(st.img, w)}" class="${cls}" ${click} referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="${alt}">`;
         return null;
-    }
-
-    // 主圖下緣：其他口味的小圖（不同圖才放），最多 3 格，多的顯示 +N
-    function flavorStripHtml(g, mainImg) {
-        const seen = {}; if (mainImg) seen[mainImg] = 1;
-        const thumbs = [];
-        const order = g.items.filter(function (p) { return !itemOOS(p); }).concat(g.items.filter(itemOOS));
-        order.forEach(function (p) { if (p.img && !seen[p.img]) { seen[p.img] = 1; thumbs.push(p.img); } });
-        if (!thumbs.length) return '';
-        const n = g.items.length, others = n - (mainImg ? 1 : 0);   // 主圖是系列合照時，每個口味都算「其他」
-        const maxThumb = (others > 3) ? 2 : 3;
-        const shown = thumbs.slice(0, maxThumb);
-        const rest = others - shown.length;
-        return `<div class="flavor-strip">${shown.map(function (u) { return `<span class="fs-thumb" style="background-image:url('${thumbUrl(u, 80)}')"></span>`; }).join('')}${rest > 0 ? `<span class="fs-more">+${rest}</span>` : ''}</div>`;
     }
 
     function createGroupCard(g) {
@@ -3381,8 +3324,7 @@
         const isYQ = isYongqi(g.name, g.cat);
         const heartHtml = `<div class="fav-btn" onclick="toggleFavGroup(event, '${g.gid}')"><i class="bi ${st.fav ? 'bi-heart-fill text-danger' : 'bi-heart text-secondary'} fs-5"></i></div>`;
         const mi = groupMainImg(g, st, 400, 'product-img');
-        const imgHtml = mi ? mi.html : `<div class="product-img d-flex align-items-center justify-content-center text-muted" onclick="openGroup('${g.gid}')"><i class="bi bi-camera fs-1"></i></div>`;
-        const stripHtml = (mi && !mi.collage) ? flavorStripHtml(g, g.cover ? '' : st.img) : '';
+        const imgHtml = mi ? mi : `<div class="product-img d-flex align-items-center justify-content-center text-muted" onclick="openGroup('${g.gid}')"><i class="bi bi-camera fs-1"></i></div>`;
         const lowStock = (st.stock > 0 && st.stock <= 5);
         const stockHtml = st.oos ? '' : `<span class="stock-info${lowStock ? ' low' : ''}">${lowStock ? '僅剩 ' + st.stock + ' 件' : '庫存 ' + st.stock}</span>`;
         const oosOverlay = st.oos ? `<div class="oos-overlay"><span class="oos-label">暫時缺貨</span></div>` : '';
@@ -3390,17 +3332,17 @@
         let tags = isYQ ? `<span class="yq-tag">任兩件 95折</span>` : '';
         const age = groupAgeLabel(g); if (age) tags += `<span class="age-tag">${age}</span>`;
         const n = g.items.length;
-        const flavorLine = `<div class="flavor-line${CARD_STYLE !== 'collage' ? ' fl-plain' : ''}">${n} 種口味可選${(!st.oos && st.avail < n) ? `<span class="fl-sub">・${st.avail} 種有貨</span>` : ''}</div>`;
+        const flavorLine = `<div class="flavor-line fl-plain">${n} 種口味可選${(!st.oos && st.avail < n) ? `<span class="fl-sub">・${st.avail} 種有貨</span>` : ''}</div>`;
         let btnHtml;
         if (st.oos) btnHtml = `<div class="btn-add-only oos-btn" onclick="openGroup('${g.gid}')"><i class="bi bi-bell me-1"></i>到貨通知</div>`;
         else btnHtml = `<div class="btn-add-only" onclick="openGroup('${g.gid}')">${st.inCart > 0 ? '已選 ' + st.inCart : '選口味'}</div>`;
-        return `<div class="col-6 col-md-4 col-lg-3"><div class="product-card group-card ${st.oos ? 'oos-mode' : ''}"><div class="position-relative overflow-hidden" style="border-radius: 13px 13px 0 0;">${heartHtml}${badgeHtml}${imgHtml}${oosOverlay}${stripHtml}${CARD_STYLE === 'one' ? `<span class="flavor-corner">${n} 種口味</span>` : ''}</div><div class="product-body"><div class="product-name">${tags}${g.name}</div>${flavorLine}<div class="product-price">${groupPriceHtml(st)}</div>${stockHtml}${btnHtml}</div></div></div>`;
+        return `<div class="col-6 col-md-4 col-lg-3"><div class="product-card group-card ${st.oos ? 'oos-mode' : ''}"><div class="position-relative overflow-hidden" style="border-radius: 13px 13px 0 0;">${heartHtml}${badgeHtml}${imgHtml}${oosOverlay}<span class="flavor-corner">${n} 種口味</span></div><div class="product-body"><div class="product-name">${tags}${g.name}</div>${flavorLine}<div class="product-price">${groupPriceHtml(st)}</div>${stockHtml}${btnHtml}</div></div></div>`;
     }
 
     function createGroupCompactCard(g, tag) {
         const st = groupStats(g);
         const mi = groupMainImg(g, st, 300, '');
-        const img = mi ? mi.html : `<div class="noimg" onclick="openGroup('${g.gid}')"><i class="bi bi-camera fs-4"></i></div>`;
+        const img = mi ? mi : `<div class="noimg" onclick="openGroup('${g.gid}')"><i class="bi bi-camera fs-4"></i></div>`;
         const btn = st.oos ? `<div class="h-btn oos" onclick="openGroup('${g.gid}')">通知我</div>` : `<div class="h-btn" onclick="openGroup('${g.gid}')">選口味</div>`;
         return `<div class="h-card">${tag ? `<span class="h-tag">${tag}</span>` : ''}<span class="flavor-badge">${g.items.length} 種口味</span>${img}
                     <div class="h-body">
