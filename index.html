@@ -1021,6 +1021,14 @@
         .flavor-strip .fs-thumb { width:28px; height:28px; border-radius:8px; border:2px solid #1d2a44; background:#fff center/cover no-repeat; box-shadow:1px 1px 0 #1d2a44; margin-right:-7px; }
         .flavor-strip .fs-more { min-width:28px; height:28px; border-radius:8px; border:2px solid #1d2a44; background:#ffd24d; color:#1d2a44; font-size:.7rem; font-weight:900; display:flex; align-items:center; justify-content:center; padding:0 4px; box-shadow:1px 1px 0 #1d2a44; }
         @media (min-width:768px) { .flavor-strip .fs-thumb, .flavor-strip .fs-more { width:36px; min-width:36px; height:36px; } }
+        html.ls-skin.cs-plain .product-card { border:1px solid #e6e1da; border-radius:14px; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+        html.ls-skin.cs-plain .product-card:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,.1); }
+        html.ls-skin.cs-plain .product-card > .position-relative { background:#fff; padding:0; border-bottom:1px solid #eee; border-radius:14px 14px 0 0 !important; }
+        html.ls-skin.cs-plain .product-card > .position-relative::before { display:none; }
+        html.ls-skin.cs-plain .product-card .product-img { border:0; border-radius:0; transform:none; box-shadow:none; height:160px; }
+        @media (min-width:768px) { html.ls-skin.cs-plain .product-card .product-img { height:210px; } }
+        html.ls-skin.cs-plain .fav-btn { top:8px; border:0; box-shadow:0 1px 4px rgba(0,0,0,.15); }
+        html.ls-skin.cs-plain .badge-corner { top:8px; transform:none; border:0; box-shadow:none; }
         .flavor-line.fl-plain { background:none; border:0; padding:0; color:#8a8f98; font-weight:600; font-size:.74rem; }
         .flavor-corner { position:absolute; right:10px; bottom:10px; z-index:3; background:rgba(255,255,255,.93); color:#1d2a44; border:1px solid rgba(29,42,68,.25); border-radius:7px; font-size:.7rem; font-weight:700; padding:1px 7px; pointer-events:none; }
         .pc-collage { display:grid; gap:2px; overflow:hidden; padding:0; cursor:pointer; }
@@ -3332,7 +3340,8 @@
         return out;
     }
     // 主圖：有系列主圖就用；沒有就把 2～4 種口味的圖拼起來；只有一張圖就用那張
-    const CARD_STYLE = (new URLSearchParams(location.search).get('cs') || 'collage');   // 預覽用：collage / one / dots / two
+    let CARD_STYLE = (new URLSearchParams(location.search).get('cs') || 'collage');   // 預覽用：collage / one / dots / two / plain
+    if (CARD_STYLE === 'plain') { document.documentElement.classList.add('cs-plain'); CARD_STYLE = 'one'; }
     function groupMainImg(g, st, w, cls) {
         const alt = escHTML(g.name), click = `onclick="openGroup('${g.gid}')"`;
         if (CARD_STYLE !== 'collage' && !g.cover) {
