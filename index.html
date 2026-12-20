@@ -1021,6 +1021,12 @@
         .flavor-strip .fs-thumb { width:28px; height:28px; border-radius:8px; border:2px solid #1d2a44; background:#fff center/cover no-repeat; box-shadow:1px 1px 0 #1d2a44; margin-right:-7px; }
         .flavor-strip .fs-more { min-width:28px; height:28px; border-radius:8px; border:2px solid #1d2a44; background:#ffd24d; color:#1d2a44; font-size:.7rem; font-weight:900; display:flex; align-items:center; justify-content:center; padding:0 4px; box-shadow:1px 1px 0 #1d2a44; }
         @media (min-width:768px) { .flavor-strip .fs-thumb, .flavor-strip .fs-more { width:36px; min-width:36px; height:36px; } }
+        .pc-collage { display:grid; gap:2px; overflow:hidden; padding:0; cursor:pointer; }
+        .pc-collage img { width:100%; height:100%; min-height:0; object-fit:cover; display:block; }
+        .pc-collage.n2 { grid-template-columns:1fr 1fr; grid-template-rows:1fr; }
+        .pc-collage.n3, .pc-collage.n4 { grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; }
+        .pc-collage.n3 img:first-child { grid-row:1 / 3; }
+        .h-card .pc-collage { height:104px; }
         .flavor-line { display:inline-flex; align-items:center; gap:4px; margin-top:4px; background:#fff3c4; color:#1d2a44; border:1.5px solid #1d2a44; border-radius:99px; font-size:.72rem; font-weight:800; padding:1px 9px; }
         .flavor-line .fl-sub { font-weight:500; color:#6b7280; }
         .gv-head { font-size:.8rem; color:var(--text-light); margin:-4px 0 6px; }
@@ -3243,6 +3249,7 @@
             items.forEach(function (p) { const sb = String(p.subCat || '').trim(); if (cnt[sb] > best) { best = cnt[sb]; sub = p.subCat; } });
             const gid = 'g' + n;
             const g = { _isGroup: true, gid: gid, cat: items[0].cat, subCat: sub, name: String(items[0].group).trim(), items: items };
+            g.cover = String(((allData.groupImages || {})[k]) || '').trim();   // 後台上傳的系列主圖
             items.forEach(function (p) { p._gid = gid; });
             groupMap[gid] = g;
         });
@@ -3315,6 +3322,26 @@
                                : `<span class="cur">NT$</span>${st.lo}<span class="dash">–</span><span class="to">${st.hi}</span>`;
     }
 
+    // 各口味的不同圖片（有貨的排前面）
+    function groupDistinctImgs(g) {
+        const seen = {}, out = [];
+        g.items.filter(function (p) { return !itemOOS(p); }).concat(g.items.filter(itemOOS))
+            .forEach(function (p) { if (p.img && !seen[p.img]) { seen[p.img] = 1; out.push(p.img); } });
+        return out;
+    }
+    // 主圖：有系列主圖就用；沒有就把 2～4 種口味的圖拼起來；只有一張圖就用那張
+    function groupMainImg(g, st, w, cls) {
+        const alt = escHTML(g.name), click = `onclick="openGroup('${g.gid}')"`;
+        if (g.cover) return { html: `<img src="${thumbUrl(g.cover, w)}" class="${cls}" ${click} referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="${alt}">`, collage: false };
+        const imgs = groupDistinctImgs(g).slice(0, 4);
+        if (imgs.length >= 2) {
+            const cw = Math.round(w / 2) + 40;
+            return { html: `<div class="${cls} pc-collage n${imgs.length}" ${click} role="img" aria-label="${alt}">${imgs.map(function (u) { return `<img src="${thumbUrl(u, cw)}" referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="">`; }).join('')}</div>`, collage: true };
+        }
+        if (st.img) return { html: `<img src="${thumbUrl(st.img, w)}" class="${cls}" ${click} referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="${alt}">`, collage: false };
+        return null;
+    }
+
     // 主圖下緣：其他口味的小圖（不同圖才放），最多 3 格，多的顯示 +N
     function flavorStripHtml(g, mainImg) {
         const seen = {}; if (mainImg) seen[mainImg] = 1;
@@ -3322,10 +3349,10 @@
         const order = g.items.filter(function (p) { return !itemOOS(p); }).concat(g.items.filter(itemOOS));
         order.forEach(function (p) { if (p.img && !seen[p.img]) { seen[p.img] = 1; thumbs.push(p.img); } });
         if (!thumbs.length) return '';
-        const n = g.items.length;
-        const maxThumb = (n - 1 > 3) ? 2 : 3;
+        const n = g.items.length, others = n - (mainImg ? 1 : 0);   // 主圖是系列合照時，每個口味都算「其他」
+        const maxThumb = (others > 3) ? 2 : 3;
         const shown = thumbs.slice(0, maxThumb);
-        const rest = n - 1 - shown.length;
+        const rest = others - shown.length;
         return `<div class="flavor-strip">${shown.map(function (u) { return `<span class="fs-thumb" style="background-image:url('${thumbUrl(u, 80)}')"></span>`; }).join('')}${rest > 0 ? `<span class="fs-more">+${rest}</span>` : ''}</div>`;
     }
 
@@ -3333,8 +3360,9 @@
         const st = groupStats(g);
         const isYQ = isYongqi(g.name, g.cat);
         const heartHtml = `<div class="fav-btn" onclick="toggleFavGroup(event, '${g.gid}')"><i class="bi ${st.fav ? 'bi-heart-fill text-danger' : 'bi-heart text-secondary'} fs-5"></i></div>`;
-        const imgHtml = st.img ? `<img src="${thumbUrl(st.img, 400)}" class="product-img" onclick="openGroup('${g.gid}')" referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="${escHTML(g.name)}">`
-                               : `<div class="product-img d-flex align-items-center justify-content-center text-muted" onclick="openGroup('${g.gid}')"><i class="bi bi-camera fs-1"></i></div>`;
+        const mi = groupMainImg(g, st, 400, 'product-img');
+        const imgHtml = mi ? mi.html : `<div class="product-img d-flex align-items-center justify-content-center text-muted" onclick="openGroup('${g.gid}')"><i class="bi bi-camera fs-1"></i></div>`;
+        const stripHtml = (mi && !mi.collage) ? flavorStripHtml(g, g.cover ? '' : st.img) : '';
         const lowStock = (st.stock > 0 && st.stock <= 5);
         const stockHtml = st.oos ? '' : `<span class="stock-info${lowStock ? ' low' : ''}">${lowStock ? '僅剩 ' + st.stock + ' 件' : '庫存 ' + st.stock}</span>`;
         const oosOverlay = st.oos ? `<div class="oos-overlay"><span class="oos-label">暫時缺貨</span></div>` : '';
@@ -3346,13 +3374,13 @@
         let btnHtml;
         if (st.oos) btnHtml = `<div class="btn-add-only oos-btn" onclick="openGroup('${g.gid}')"><i class="bi bi-bell me-1"></i>到貨通知</div>`;
         else btnHtml = `<div class="btn-add-only" onclick="openGroup('${g.gid}')">${st.inCart > 0 ? '已選 ' + st.inCart : '選口味'}</div>`;
-        return `<div class="col-6 col-md-4 col-lg-3"><div class="product-card group-card ${st.oos ? 'oos-mode' : ''}"><div class="position-relative overflow-hidden" style="border-radius: 13px 13px 0 0;">${heartHtml}${badgeHtml}${imgHtml}${oosOverlay}${flavorStripHtml(g, st.img)}</div><div class="product-body"><div class="product-name">${tags}${g.name}</div>${flavorLine}<div class="product-price">${groupPriceHtml(st)}</div>${stockHtml}${btnHtml}</div></div></div>`;
+        return `<div class="col-6 col-md-4 col-lg-3"><div class="product-card group-card ${st.oos ? 'oos-mode' : ''}"><div class="position-relative overflow-hidden" style="border-radius: 13px 13px 0 0;">${heartHtml}${badgeHtml}${imgHtml}${oosOverlay}${stripHtml}</div><div class="product-body"><div class="product-name">${tags}${g.name}</div>${flavorLine}<div class="product-price">${groupPriceHtml(st)}</div>${stockHtml}${btnHtml}</div></div></div>`;
     }
 
     function createGroupCompactCard(g, tag) {
         const st = groupStats(g);
-        const img = st.img ? `<img src="${thumbUrl(st.img, 300)}" referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="${escHTML(g.name)}" onclick="openGroup('${g.gid}')">`
-                           : `<div class="noimg" onclick="openGroup('${g.gid}')"><i class="bi bi-camera fs-4"></i></div>`;
+        const mi = groupMainImg(g, st, 300, '');
+        const img = mi ? mi.html : `<div class="noimg" onclick="openGroup('${g.gid}')"><i class="bi bi-camera fs-4"></i></div>`;
         const btn = st.oos ? `<div class="h-btn oos" onclick="openGroup('${g.gid}')">通知我</div>` : `<div class="h-btn" onclick="openGroup('${g.gid}')">選口味</div>`;
         return `<div class="h-card">${tag ? `<span class="h-tag">${tag}</span>` : ''}<span class="flavor-badge">${g.items.length} 種口味</span>${img}
                     <div class="h-body">
