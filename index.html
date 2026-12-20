@@ -1444,6 +1444,7 @@
     <div class="content-wrapper"><div class="container-fluid px-0"><div id="product-container"></div></div></div>
     <footer class="ls-foot">
       <img id="lsFootImg" src="img/ls_footer.webp" alt="Cooper 和小羊揮手說再見" loading="lazy">
+      <script>if (document.documentElement.classList.contains('fx-cny')) { var lf = document.getElementById('lsFootImg'); lf.src = 'img/ls_cny_footer.webp'; lf.alt = '穿唐裝的 Cooper 拿紅包揮手，小羊捧金元寶拜年'; }</script>
       <p class="cny-bless">冷凍庫滿滿，福氣滿滿｜新年快樂</p>
       <p class="big"><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8D%97%E5%B8%82%E5%8C%97%E5%8D%80%E5%92%8C%E7%B7%AF%E8%B7%AF%E4%BA%8C%E6%AE%B5336%E8%99%9F" target="_blank" rel="noopener"><i class="bi bi-geo-alt-fill"></i> 台南市北區和緯路二段336號</a></p>
       <p class="tel"><a href="tel:062511338"><i class="bi bi-telephone-fill"></i> 06-2511338</a></p>
@@ -4511,19 +4512,20 @@
     function $(id) { return document.getElementById(id); }
     function swapAnim(img, src) { if (!img || reduce) return; var a = new Image(); a.onload = function () { img.src = a.src; img.classList.add('live'); }; a.src = src; }
     // 依序試幾個圖檔，第一個載得到的就換上（過年版的新圖還沒放進 img/ 時，自動退回日常版）
-    function firstOk(img, urls, live) {
+    // 檔名以 _anim.webp 結尾的是動畫檔，換上後加 live（不再額外晃動）
+    function firstOk(img, urls) {
         if (!img || !urls.length) return;
         var a = new Image();
-        a.onload = function () { img.src = a.src; if (live) img.classList.add('live'); };
-        a.onerror = function () { firstOk(img, urls.slice(1), live); };
+        a.onload = function () { img.src = a.src; if (/_anim\.webp$/.test(urls[0])) img.classList.add('live'); };
+        a.onerror = function () { firstOk(img, urls.slice(1)); };
         a.src = urls[0];
     }
     // 過年紅色版（html.fx-cny）：開頭動畫、主視覺、四格、頁尾換過年圖
     var CNY = document.documentElement.classList.contains('fx-cny');
     // 載入畫面：機車換成會動的版本（過年版用 img/ls_cny_loader_anim.webp，還沒放就維持過年版靜態圖 ls_cny_loader_still）
-    if (!reduce) firstOk($('lsRideImg'), CNY ? ['img/ls_cny_loader_anim.webp'] : ['img/ls_loader_anim.webp'], true);
-    // 頁尾圖：過年版用 img/ls_cny_footer_anim.webp（會動）或 img/ls_cny_footer.webp（靜態），都還沒放就維持原圖
-    if (CNY) window.addEventListener('load', function () { setTimeout(function () { firstOk($('lsFootImg'), ['img/ls_cny_footer_anim.webp', 'img/ls_cny_footer.webp'], true); }, 2000); });
+    if (!reduce) firstOk($('lsRideImg'), CNY ? ['img/ls_cny_loader_anim.webp'] : ['img/ls_loader_anim.webp']);
+    // 頁尾圖：過年版先用 img/ls_cny_footer.webp（頁尾 HTML 旁邊就換好），放了 img/ls_cny_footer_anim.webp 就再換成會動的
+    if (CNY) window.addEventListener('load', function () { setTimeout(function () { firstOk($('lsFootImg'), ['img/ls_cny_footer_anim.webp']); }, 2000); });
     // 主視覺動畫等頁面載完再抓，不跟商品資料搶網路
     window.addEventListener('load', function () { setTimeout(function () {
         if (CNY) swapAnim($('cnyHeroImg'), 'img/ls_cny_hero_anim.webp');
