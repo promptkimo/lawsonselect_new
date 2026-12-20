@@ -1014,6 +1014,20 @@
         html.ls-skin .btn-add-only.circle { width:36px; }
         html.ls-skin .btn-add-only:hover { background:#ff94b7; transform:rotate(-6deg) scale(1.06); }
         html.ls-skin .btn-add-only.oos-btn { background:#fff; color:var(--ink); }
+        /* 合併賣場：同系列多口味一張卡 */
+        .flavor-badge { position:absolute; right:8px; bottom:10px; z-index:3; background:#ffd24d; color:#1d2a44; border:2px solid #1d2a44; border-radius:99px; font-size:.72rem; font-weight:900; padding:2px 9px; box-shadow:2px 2px 0 #1d2a44; transform:rotate(3deg); pointer-events:none; }
+        .h-card .flavor-badge { right:6px; bottom:auto; top:6px; font-size:.65rem; padding:1px 7px; }
+        .gv-head { font-size:.8rem; color:var(--text-light); margin:-4px 0 6px; }
+        .gv-row { gap:10px; }
+        .gv-thumb { width:52px; height:52px; flex:0 0 52px; object-fit:cover; border-radius:10px; border:2px solid #1d2a44; background:#fff; cursor:zoom-in; }
+        .gv-noimg { width:52px; height:52px; flex:0 0 52px; border-radius:10px; border:2px dashed #ccc; display:flex; align-items:center; justify-content:center; color:#bbb; }
+        .gv-name { font-weight:800; font-size:.92rem; line-height:1.3; color:#1d2a44; }
+        .gv-meta { font-size:.8rem; }
+        .gv-oos .gv-thumb { filter:grayscale(1); opacity:.55; }
+        .gv-oos .gv-name { color:#9a9a9a; }
+        .gv-notify { border:1.5px solid #1d2a44; background:#fff; color:#1d2a44; border-radius:99px; font-size:.75rem; font-weight:700; padding:4px 10px; white-space:nowrap; }
+        .gv-clear { padding:6px 0 10px 62px; }
+        .gv-in-cart { font-size:.72rem; color:#c0392b; font-weight:700; }
         html.ls-skin .qty-group { border:2.5px solid var(--ink); box-shadow:2px 2px 0 var(--ink); }
         html.ls-skin .qty-btn { background:var(--pink); color:var(--ink); }
         html.ls-skin .h-card { border:2.5px solid var(--ink); border-radius:14px; box-shadow:3px 4px 0 rgba(29,42,68,.18); }
@@ -1337,7 +1351,7 @@
 </div>
 
 <div class="modal fade" id="orderSuccessModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0"><div class="modal-header border-0 bg-success text-white"><h5 class="modal-title fw-bold"><i class="bi bi-check-circle-fill me-2"></i>訂單已傳送至後台！</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body text-center py-4"><img src="img/ls_success.webp" class="ls-ok-img" alt="Cooper 和小羊開心慶祝"><h5 class="fw-bold text-dark">感謝您的購買</h5><p class="text-muted small mb-1">我們已經收到您的訂單資料。</p><p class="small fw-bold mb-4" id="success-order-id" style="color:#2f5d50;"></p><div class="d-grid gap-2"><button class="btn btn-light rounded-pill text-secondary mt-2 border" onclick="window.location.reload();">關閉視窗</button></div></div></div></div></div>
-<div class="modal fade" id="variantModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0"><div class="modal-header border-0 pb-0"><h5 class="modal-title fw-bold" id="variant-title"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="variant-list"></div><div class="modal-footer border-0 pt-0"><button class="btn btn-dark w-100 rounded-pill shadow-sm py-2" onclick="confirmVariantSelection()">確認加入</button></div></div></div></div>
+<div class="modal fade" id="variantModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content border-0"><div class="modal-header border-0 pb-0"><h5 class="modal-title fw-bold" id="variant-title"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="variant-list"></div><div class="modal-footer border-0 pt-0"><button id="variant-confirm-btn" class="btn btn-dark w-100 rounded-pill shadow-sm py-2" onclick="confirmVariantSelection()">確認加入</button></div></div></div></div>
 <div class="modal fade" id="announceModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0"><div class="modal-header border-0"><h5 class="modal-title fw-bold text-danger">📣 優惠活動・公告</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div id="announce-img-container" style="display:none;"></div><div id="announce-content" class="mt-2 text-center fw-bold text-dark"></div></div><div class="modal-footer border-0"><button type="button" class="btn btn-warning w-100 rounded-pill fw-bold text-dark shadow-sm py-2" data-bs-dismiss="modal">我知道了</button></div></div></div></div>
 <div class="modal fade" id="myOrdersModal" tabindex="-1"><div class="modal-dialog modal-dialog-scrollable modal-lg"><div class="modal-content border-0"><div class="modal-header bg-light border-0"><h5 class="modal-title fw-bold">🐶 歷史訂單查詢</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body bg-light" id="my-orders-list"></div></div></div></div>
 <div class="modal fade" id="filterModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0" style="border-radius:16px;">
@@ -2274,6 +2288,13 @@
         myOrdersModal = new bootstrap.Modal(document.getElementById('myOrdersModal'));
         announceModal = new bootstrap.Modal(document.getElementById('announceModal'));
         variantModal = new bootstrap.Modal(document.getElementById('variantModal'));
+        // 關掉口味選單時：恢復成一般「正常品／即期品」視窗，並更新卡片上的「已選 N」
+        document.getElementById('variantModal').addEventListener('hidden.bs.modal', function () {
+            if (variantMode !== 'group') return;
+            variantMode = ''; curGroupId = null;
+            const b = document.getElementById('variant-confirm-btn'); if (b) b.innerText = '確認加入';
+            if (groupDirty) { groupDirty = false; refreshCurrentView(); }
+        });
         memberModal = new bootstrap.Modal(document.getElementById('memberModal'));
         myRestockModal = new bootstrap.Modal(document.getElementById('myRestockModal'));
         orderSuccessModal = new bootstrap.Modal(document.getElementById('orderSuccessModal'));
@@ -2450,6 +2471,7 @@
     function applyMenuData(data) {
         allData = data;
         if (allData.products) allData.products.forEach((p, i) => p._uid = i);
+        buildGroups();
         if (data.marqueeText && data.marqueeText.trim() !== "") { document.getElementById('marquee-text').innerText = data.marqueeText; document.getElementById('marquee-bar').style.display = 'block'; }
         if (data.lastUpdateTime) { document.getElementById('stock-time').innerText = data.lastUpdateTime; document.getElementById('update-time-banner').style.display = 'block'; }
         if (data.stickyMsg && data.stickyMsg.trim() !== "") { document.getElementById('sticky-msg-bar').innerText = data.stickyMsg; document.getElementById('sticky-msg-bar').style.display = 'block'; } else { document.getElementById('sticky-msg-bar').style.display = 'none'; }
@@ -2756,7 +2778,7 @@
                 || (p.subCat && String(p.subCat).toLowerCase().includes(keyword))
                 || (p.itemType && String(p.itemType).toLowerCase().includes(keyword)));
         }
-        const items = applyFilter(base);
+        const items = collapseGroups(applyFilter(base));
         if (items.length === 0) {
             const sug = suggestKeywords(keyword);
             const chips = sug.length
@@ -2797,7 +2819,7 @@
         let items = [];
         if (currentCategory === 'top10') {
             var t10 = (allData && Array.isArray(allData.top10)) ? allData.top10 : [];
-            items = applyFilter(allData.products.filter(p => t10.indexOf(p.name) > -1));
+            items = collapseGroups(applyFilter(allData.products.filter(p => t10.indexOf(p.name) > -1)));
             const sections = buildHomeSections();          // 最近看過 + 即期優惠
             if (items.length === 0) {
                 container.innerHTML = sections + emptyState('熱銷排行統計中', '累積一些訂單後，這裡就會出現大家最常買的商品',
@@ -2811,7 +2833,7 @@
         }
         else if (currentCategory === 'expiry') items = applyFilter(allData.products.filter(p => Number(p.clearStock) > 0)); 
         else if (currentCategory === 'favorites') {
-            items = applyFilter(allData.products.filter(p => favorites.includes(p.name)));
+            items = collapseGroups(applyFilter(allData.products.filter(p => favorites.includes(p.name))));
             if (items.length === 0) {
                 container.innerHTML = emptyState('還沒有收藏任何商品', '逛商品時點右上角的愛心，就能收進這裡，下次直接找到它',
                     '<div class="empty-actions"><button class="empty-btn" onclick="setCategory(\'all\')">去逛逛</button></div>');
@@ -2827,7 +2849,7 @@
             let barCount = 0;       // 只在單一品牌時顯示固定子分類列
             allData.categories.forEach(cat => {
                 if (currentCategory !== 'all' && currentCategory !== cat) return;
-                const catItems = applyFilter(allData.products.filter(p => p.cat === cat));
+                const catItems = collapseGroups(applyFilter(allData.products.filter(p => p.cat === cat)));
                 if (catItems.length === 0) return;
 
                 // 依商品在試算表中的原始順序分組，確保每次載入排列一致
@@ -3115,6 +3137,7 @@
 
     // 橫向區塊用的精簡卡片
     function createCompactCard(p, tag) {
+        if (p && p._isGroup) return createGroupCompactCard(p, tag);
         const isOOS = (p.status === 'oos' || (p.stock <= 0 && (!p.clearStock || Number(p.clearStock) <= 0)));
         const hasClearance = Number(p.clearStock) > 0 && Number(p.clearPrice) > 0;
         const img = p.img
@@ -3151,7 +3174,7 @@
         let html = '';
         const recent = getRecent();
         if (recent.length > 0) {
-            const items = recent.map(r => allData.products.find(p => p.name === r.name && p.cat === r.cat)).filter(Boolean);
+            const items = collapseGroups(recent.map(r => allData.products.find(p => p.name === r.name && p.cat === r.cat)).filter(Boolean));
             html += buildSection('最近看過', 'bi-clock-history', items, { limit: 12, moreText: '清除', moreAction: 'clearRecent()' });
         }
         const clearance = allData.products.filter(p => Number(p.clearStock) > 0);
@@ -3162,7 +3185,222 @@
     }
     function clearRecent() { try { localStorage.removeItem(RECENT_KEY); } catch (e) {} renderMenu(); }
 
+
+    // ================= 合併賣場：同品牌、同「合併群組」的口味合成一張卡 =================
+    // 商品表第 15 欄「合併群組」相同的口味，前台只顯示一張卡，點進去再選口味。
+    // 每個口味在購物車、訂單、庫存裡仍是各自一項（用原本的品名），所以扣庫存、POS 同步、集點都不受影響。
+    let groupMap = {};            // gid → 群組
+    let variantMode = '';         // 'group' 時，variantModal 是口味選單
+    let curGroupId = null;
+    let groupDirty = false;       // 口味選單裡改過購物車 → 關掉時更新卡片
+
+    function buildGroups() {
+        groupMap = {};
+        const byKey = {}, order = [];
+        (allData.products || []).forEach(function (p) {
+            p._gid = null;
+            const g = String(p.group || '').trim();
+            if (!g) return;
+            const k = p.cat + '|' + g;
+            if (!byKey[k]) { byKey[k] = []; order.push(k); }
+            byKey[k].push(p);
+        });
+        order.forEach(function (k, n) {
+            const items = byKey[k];
+            if (items.length < 2) return;            // 只有一個口味就照原樣一張卡
+            // 卡片放在「多數口味所在」的子分類
+            const cnt = {};
+            items.forEach(function (p) { const sb = String(p.subCat || '').trim(); cnt[sb] = (cnt[sb] || 0) + 1; });
+            let sub = String(items[0].subCat || ''), best = -1;
+            items.forEach(function (p) { const sb = String(p.subCat || '').trim(); if (cnt[sb] > best) { best = cnt[sb]; sub = p.subCat; } });
+            const gid = 'g' + n;
+            const g = { _isGroup: true, gid: gid, cat: items[0].cat, subCat: sub, name: String(items[0].group).trim(), items: items };
+            items.forEach(function (p) { p._gid = gid; });
+            groupMap[gid] = g;
+        });
+    }
+
+    // 把清單裡同一群組的口味收成一張群組卡（放在第一個口味的位置，優先放在群組所屬的子分類）
+    function collapseGroups(list) {
+        list = list || [];
+        const anchor = {};
+        list.forEach(function (p, i) {
+            if (!p || !p._gid || !groupMap[p._gid]) return;
+            const g = groupMap[p._gid];
+            const inSub = String(p.subCat || '').trim() === String(g.subCat || '').trim();
+            if (anchor[p._gid] === undefined) anchor[p._gid] = i;
+            else if (inSub && String(list[anchor[p._gid]].subCat || '').trim() !== String(g.subCat || '').trim()) anchor[p._gid] = i;
+        });
+        const out = [];
+        list.forEach(function (p, i) {
+            if (!p || !p._gid || !groupMap[p._gid]) { out.push(p); return; }
+            if (anchor[p._gid] === i) out.push(groupMap[p._gid]);
+        });
+        return out;
+    }
+
+    function itemOOS(p) { return (p.status === 'oos' || (Number(p.stock) <= 0 && !(Number(p.clearStock) > 0))); }
+
+    function groupStats(g) {
+        let stock = 0, inCart = 0, fav = false, hasClear = false, avail = 0, img = '';
+        const prices = [];
+        g.items.forEach(function (p) {
+            const cs = Number(p.clearStock) > 0 && Number(p.clearPrice) > 0;
+            if (!itemOOS(p)) {
+                avail++;
+                stock += Number(p.stock || 0) + (cs ? Number(p.clearStock) : 0);
+                if (Number(p.stock) > 0) prices.push(Number(p.price) || 0);
+                if (cs) { hasClear = true; prices.push(Number(p.clearPrice)); }
+                if (!img && p.img) img = p.img;
+            }
+            cart.forEach(function (c) { if (c.cat === p.cat && (c.name === p.name || c.name === p.name + ' (即期品)')) inCart += c.count; });
+            if (favorites.includes(p.name)) fav = true;
+        });
+        if (!prices.length) g.items.forEach(function (p) { prices.push(Number(p.price) || 0); });
+        if (!img) { const f = g.items.find(function (p) { return p.img; }); if (f) img = f.img; }
+        return { stock: stock, inCart: inCart, fav: fav, hasClear: hasClear, avail: avail, oos: avail === 0, img: img,
+                 lo: Math.min.apply(null, prices), hi: Math.max.apply(null, prices) };
+    }
+
+    // 口味名稱：去掉同組共同的開頭（例如「舒肥嫩雞胸-」），去不掉就用完整品名
+    function flavorLabel(g, p) {
+        const names = g.items.map(function (x) { return String(x.name); });
+        let pre = names[0];
+        names.forEach(function (n) { let i = 0; while (i < pre.length && i < n.length && pre[i] === n[i]) i++; pre = pre.slice(0, i); });
+        const m = pre.match(/^(.*[-－＿_\/／\)）】』\s])/);
+        pre = m ? m[1] : '';
+        let lb = String(p.name).slice(pre.length).replace(/^[\s\-－＿_\/／]+/, '').trim();
+        return lb || String(p.name);
+    }
+
+    function groupAgeLabel(g) {
+        let best = null, bestMM = Infinity;
+        g.items.forEach(function (p) {
+            const mm = Number(p.minMonth);
+            if (p.minMonth !== '' && p.minMonth !== null && p.minMonth !== undefined && !isNaN(mm) && mm < bestMM) { bestMM = mm; best = p; }
+        });
+        return ageLabel(best || g.items[0]);
+    }
+
+    function groupPriceHtml(st) {
+        return st.lo === st.hi ? `<span class="cur">NT$</span>${st.lo}`
+                               : `<span class="cur">NT$</span>${st.lo}<span class="dash">–</span><span class="to">${st.hi}</span>`;
+    }
+
+    function createGroupCard(g) {
+        const st = groupStats(g);
+        const isYQ = isYongqi(g.name, g.cat);
+        const heartHtml = `<div class="fav-btn" onclick="toggleFavGroup(event, '${g.gid}')"><i class="bi ${st.fav ? 'bi-heart-fill text-danger' : 'bi-heart text-secondary'} fs-5"></i></div>`;
+        const imgHtml = st.img ? `<img src="${thumbUrl(st.img, 400)}" class="product-img" onclick="openGroup('${g.gid}')" referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="${escHTML(g.name)}">`
+                               : `<div class="product-img d-flex align-items-center justify-content-center text-muted" onclick="openGroup('${g.gid}')"><i class="bi bi-camera fs-1"></i></div>`;
+        const lowStock = (st.stock > 0 && st.stock <= 5);
+        const stockHtml = st.oos ? '' : `<span class="stock-info${lowStock ? ' low' : ''}">${lowStock ? '僅剩 ' + st.stock + ' 件' : '庫存 ' + st.stock}</span>`;
+        const oosOverlay = st.oos ? `<div class="oos-overlay"><span class="oos-label">暫時缺貨</span></div>` : '';
+        const badgeHtml = st.hasClear ? `<div class="badge-corner">即期出清</div>` : '';
+        let tags = isYQ ? `<span class="yq-tag">任兩件 95折</span>` : '';
+        const age = groupAgeLabel(g); if (age) tags += `<span class="age-tag">${age}</span>`;
+        const n = g.items.length;
+        const hint = (!st.oos && st.avail < n) ? `其中 ${st.avail} 種有貨` : '';
+        let btnHtml;
+        if (st.oos) btnHtml = `<div class="btn-add-only oos-btn" onclick="openGroup('${g.gid}')"><i class="bi bi-bell me-1"></i>到貨通知</div>`;
+        else btnHtml = `<div class="btn-add-only" onclick="openGroup('${g.gid}')">${st.inCart > 0 ? '已選 ' + st.inCart : '選口味'}</div>`;
+        return `<div class="col-6 col-md-4 col-lg-3"><div class="product-card group-card ${st.oos ? 'oos-mode' : ''}"><div class="position-relative overflow-hidden" style="border-radius: 13px 13px 0 0;">${heartHtml}${badgeHtml}${imgHtml}${oosOverlay}<span class="flavor-badge">${n} 種口味</span></div><div class="product-body"><div class="product-name">${tags}${g.name}</div><div class="product-price">${groupPriceHtml(st)}</div>${hint ? `<div class="spec-hint">${hint}</div>` : ''}${stockHtml}${btnHtml}</div></div></div>`;
+    }
+
+    function createGroupCompactCard(g, tag) {
+        const st = groupStats(g);
+        const img = st.img ? `<img src="${thumbUrl(st.img, 300)}" referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="${escHTML(g.name)}" onclick="openGroup('${g.gid}')">`
+                           : `<div class="noimg" onclick="openGroup('${g.gid}')"><i class="bi bi-camera fs-4"></i></div>`;
+        const btn = st.oos ? `<div class="h-btn oos" onclick="openGroup('${g.gid}')">通知我</div>` : `<div class="h-btn" onclick="openGroup('${g.gid}')">選口味</div>`;
+        return `<div class="h-card">${tag ? `<span class="h-tag">${tag}</span>` : ''}<span class="flavor-badge">${g.items.length} 種</span>${img}
+                    <div class="h-body">
+                        <div class="h-name">${g.name}</div>
+                        <div class="h-price"><span class="cur">NT$</span>${st.lo}${st.lo !== st.hi ? '起' : ''}</div>
+                        ${btn}
+                    </div>
+                </div>`;
+    }
+
+    function toggleFavGroup(e, gid) {
+        e.stopPropagation();
+        if (!isLoggedIn) { alert('請先點擊下方 LINE 登入，才能使用我的最愛功能喔！'); return; }
+        const g = groupMap[gid]; if (!g) return;
+        const any = g.items.some(function (p) { return favorites.includes(p.name); });
+        if (any) favorites = favorites.filter(function (n) { return !g.items.some(function (p) { return p.name === n; }); });
+        else g.items.forEach(function (p) { if (!favorites.includes(p.name)) favorites.push(p.name); });
+        localStorage.setItem('pos_fav_' + userProfile.userId, JSON.stringify(favorites));
+        refreshCurrentView();
+    }
+
+    // 目前在搜尋就重畫搜尋結果，否則重畫商品列表
+    function refreshCurrentView() {
+        const inp = document.getElementById('search-input');
+        const kw = inp ? inp.value.trim() : '';
+        if (kw) renderSearchResults(kw.toLowerCase()); else renderMenu();
+    }
+
+    function openGroup(gid) {
+        const g = groupMap[gid]; if (!g) return;
+        variantMode = 'group'; curGroupId = gid; groupDirty = false;
+        document.getElementById('variant-title').innerText = g.name;
+        const b = document.getElementById('variant-confirm-btn'); if (b) b.innerText = '完成';
+        renderGroupSheet();
+        variantModal.show();
+    }
+
+    function cartQtyOf(name, cat) { const c = cart.find(function (x) { return x.name === name && x.cat === cat; }); return c ? c.count : 0; }
+
+    function renderGroupSheet() {
+        const g = groupMap[curGroupId]; if (!g) return;
+        const list = document.getElementById('variant-list');
+        const st = groupStats(g);
+        let html = `<div class="gv-head">${g.items.length} 種口味${st.avail < g.items.length ? '，' + st.avail + ' 種有貨' : ''}，按＋加入購物車</div>`;
+        // 有貨的排前面，售完的排後面
+        const sorted = g.items.filter(function (p) { return !itemOOS(p); }).concat(g.items.filter(itemOOS));
+        sorted.forEach(function (p) {
+            const oos = itemOOS(p);
+            const label = flavorLabel(g, p);
+            const thumb = p.img ? `<img class="gv-thumb" src="${thumbUrl(p.img, 160)}" referrerpolicy="no-referrer" loading="lazy" alt="${escHTML(label)}" onclick="zoomGroupItem(event, ${p._uid})">` : `<div class="gv-noimg"><i class="bi bi-camera"></i></div>`;
+            const nq = cartQtyOf(p.name, p.cat);
+            let ctrl;
+            if (Number(p.stock) > 0) ctrl = `<div class="qty-stepper"><button class="step-btn" onclick="groupQty(${p._uid}, 'n', -1)">-</button><div class="step-val">${nq}</div><button class="step-btn" onclick="groupQty(${p._uid}, 'n', 1)">+</button></div>`;
+            else if (oos) ctrl = `<button class="gv-notify" onclick="handleRestockByUid(${p._uid})"><i class="bi bi-bell me-1"></i>到貨通知</button>`;
+            else ctrl = '';
+            const meta = Number(p.stock) > 0 ? `<span class="text-danger fw-bold">$${p.price}</span> <small class="text-muted">剩 ${p.stock}</small>`
+                       : (oos ? `<span class="text-muted">$${p.price}・售完</span>` : `<small class="text-muted">一般品售完</small>`);
+            html += `<div class="variant-row gv-row ${oos ? 'gv-oos' : ''}"${Number(p.clearStock) > 0 ? ' style="border-bottom:none;"' : ''}>${thumb}<div class="flex-grow-1"><div class="gv-name">${label}</div><div class="gv-meta">${meta}</div></div>${ctrl}</div>`;
+            if (Number(p.clearStock) > 0 && Number(p.clearPrice) > 0) {
+                let dateStr = ''; if (p.arrivalDate) { const d = new Date(p.arrivalDate); if (!isNaN(d.getTime())) dateStr = `效期 ${(d.getMonth()+1)}/${d.getDate()}`; }
+                const cq = cartQtyOf(p.name + ' (即期品)', p.cat);
+                html += `<div class="variant-row gv-clear"><div class="flex-grow-1"><span class="fw-bold text-danger">即期品</span>${dateStr ? ` <span class="variant-tag">${dateStr}</span>` : ''}<div class="gv-meta"><span class="text-danger fw-bold">$${p.clearPrice}</span> <small class="text-muted">剩 ${p.clearStock}</small></div></div><div class="qty-stepper"><button class="step-btn" onclick="groupQty(${p._uid}, 'c', -1)">-</button><div class="step-val">${cq}</div><button class="step-btn" onclick="groupQty(${p._uid}, 'c', 1)">+</button></div></div>`;
+            }
+        });
+        list.innerHTML = html;
+    }
+
+    function zoomGroupItem(e, uid) { const p = allData.products.find(function (x) { return x._uid === uid; }); if (p && p.img) { recordRecent(p); zoomImg(e, p.img); } }
+
+    // 口味選單裡直接加減購物車；每個口味用自己的品名，跟原本單一商品完全一樣
+    function groupQty(uid, type, delta) {
+        const p = allData.products.find(function (x) { return x._uid === uid; }); if (!p) return;
+        const clear = type === 'c';
+        const name = clear ? p.name + ' (即期品)' : p.name;
+        const price = clear ? Number(p.clearPrice) : p.price;
+        const max = clear ? Number(p.clearStock) : Number(p.stock);
+        const idx = cart.findIndex(function (c) { return c.name === name && c.cat === p.cat; });
+        const cur = idx > -1 ? cart[idx].count : 0;
+        const next = cur + delta;
+        if (next < 0) return;
+        if (delta > 0 && next > max) { alert(`庫存不足！目前剩餘 ${max} 個`); return; }
+        if (idx > -1) { if (next === 0) cart.splice(idx, 1); else cart[idx].count = next; }
+        else if (next > 0) cart.push({ name: name, price: price, cat: p.cat, count: next });
+        if (delta > 0) { cartFeedback(1, (typeof event !== 'undefined' && event) ? event.currentTarget : null); recordRecent(p); }
+        groupDirty = true;
+        updateCartUI(); saveCartToLocal(); renderGroupSheet();
+    }
+
     function createProductCard(p) {
+        if (p && p._isGroup) return createGroupCard(p);
         const inCart = cart.find(c => c.name === p.name && c.cat === p.cat); const count = inCart ? inCart.count : 0; 
         const isYQ = isYongqi(p.name, p.cat);
         
@@ -3249,7 +3487,7 @@
         } 
         renderVariantModal(); 
     }
-    function confirmVariantSelection() { if (tempNormalQty > 0) addToCart(tempProduct.name, tempProduct.cat, tempProduct.price, tempNormalQty); if (tempClearanceQty > 0) addToCart(tempProduct.name + " (即期品)", tempProduct.cat, tempProduct.clearPrice, tempClearanceQty); variantModal.hide(); }
+    function confirmVariantSelection() { if (variantMode === 'group') { variantModal.hide(); return; } if (tempNormalQty > 0) addToCart(tempProduct.name, tempProduct.cat, tempProduct.price, tempNormalQty); if (tempClearanceQty > 0) addToCart(tempProduct.name + " (即期品)", tempProduct.cat, tempProduct.clearPrice, tempClearanceQty); variantModal.hide(); }
 
     function addToCart(name, cat, price, qty) { const idx = cart.findIndex(c => c.name === name && c.cat === cat); if (idx > -1) cart[idx].count += qty; else cart.push({ name: name, price: price, cat: cat, count: qty }); updateCartUI(); saveCartToLocal(); cartFeedback(qty); }
 
