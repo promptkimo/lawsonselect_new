@@ -1149,7 +1149,7 @@
         .cny-play img { width:30px; height:auto; }
         .cny-play:active { transform:translate(3px,3px); box-shadow:none; }
         @keyframes cnyNudge { 0%,80%,100% { transform:none; } 85% { transform:rotate(-4deg) scale(1.05); } 90% { transform:rotate(4deg) scale(1.05); } 95% { transform:rotate(-2deg); } }
-        .cny-art { position:relative; justify-self:center; width:min(100%,560px); margin-top:8px; }
+        .cny-art { position:relative; justify-self:center; width:min(82%,560px); margin-top:4px; }
         .cny-art .cny-heroimg { position:relative; z-index:1; display:block; width:100%; height:auto; filter:drop-shadow(6px 8px 0 rgba(80,0,10,.35)); animation:cnyBob 3s ease-in-out infinite; }
         .cny-art .cny-heroimg.live { animation:none; }
         @keyframes cnyBob { 50% { transform:translateY(-10px) rotate(.8deg); } }
@@ -1211,7 +1211,7 @@
             background:radial-gradient(circle at 1px 1px,rgba(200,16,46,.18) 1.4px,transparent 1.7px) 0 0/16px 16px,#fff3e6; }
         .cg.on { display:block; }
         .cg [hidden] { display:none !important; }
-        .cg-top { position:absolute; left:0; right:0; top:0; z-index:3; display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 14px; background:#c8102e; color:#fff; border-bottom:3px solid var(--ink); }
+        .cg-top { position:absolute; left:0; right:0; top:0; z-index:6; display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 14px; background:#c8102e; color:#fff; border-bottom:3px solid var(--ink); }
         .cg-top b { font-size:18px; }
         .cg-pips { display:flex; gap:4px; }
         .cg-pips i { width:16px; height:16px; border-radius:50%; border:2px solid #fff; background:transparent; transition:.25s; }
@@ -1230,7 +1230,7 @@
         .cg-flash { position:absolute; inset:0; z-index:3; background:radial-gradient(circle,rgba(255,215,80,.55),transparent 70%); opacity:0; pointer-events:none; }
         .cg-flash.on { animation:cgFl .5s; }
         @keyframes cgFl { 30% { opacity:1; } }
-        .cg-panel { position:absolute; inset:0; z-index:5; display:grid; place-items:center; padding:16px; background:rgba(255,243,230,.93); overflow-y:auto; touch-action:pan-y; }
+        .cg-panel { position:absolute; inset:64px 0 0; z-index:5; display:grid; place-items:center; padding:16px; background:rgba(255,243,230,.93); overflow-y:auto; touch-action:pan-y; }
         .cg-card { width:min(100%,380px); background:#fff; border:3px solid var(--ink); border-radius:24px; padding:20px; text-align:center; box-shadow:6px 6px 0 #c8102e; }
         .cg-card h3 { font:900 25px/1.25 'Noto Sans TC',sans-serif; margin:6px 0; }
         .cg-card p { margin:0 0 14px; color:#555c70; }
@@ -2580,6 +2580,7 @@
 
     function cnyStart_() {
         cnyEl_('cgIntro').hidden = true;
+        if (FX_GAME.preview && /[?&]cgwin=1/.test(location.search)) { cnyG = { score: CNY_GOAL, items: [], raf: 0, bx: 0 }; cnyFinish_(); return; }   // 預覽測試用：直接跳到搖籤
         try { cnyActx = cnyActx || new (window.AudioContext || window.webkitAudioContext)(); if (cnyActx.resume) cnyActx.resume(); } catch (e) {}
         cnyG = { score: 0, items: [], last: 0, spawnAt: 0, raf: 0, bx: window.innerWidth / 2 };
         function loop(t) {
