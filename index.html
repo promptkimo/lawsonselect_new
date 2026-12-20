@@ -1126,6 +1126,8 @@
         html.ls-skin.fx-cny .load-bar-fill { background:repeating-linear-gradient(45deg,#f2b33d 0 10px,#fff 10px 20px); background-size:28px 28px; }
         html.ls-skin.fx-cny .load-text, html.ls-skin.fx-cny .load-pct { color:#fff6ec; }
         html.ls-skin.fx-cny .ls-wl { background:#fff6ec; }
+        /* 過年版機車是紅色的，加一圈白邊才不會跟紅底混在一起 */
+        .ls-ride img.cny-ride { filter:drop-shadow(3px 0 0 #fff6ec) drop-shadow(-3px 0 0 #fff6ec) drop-shadow(0 3px 0 #fff6ec) drop-shadow(0 -3px 0 #fff6ec) drop-shadow(4px 6px 0 rgba(80,0,10,.35)); }
 
         /* 主視覺：紅色雜誌封面 */
         .cny-hero { position:relative; overflow:hidden; color:#fff6ec; padding:18px 16px 26px; border-bottom:4px solid var(--ink);
@@ -1354,6 +1356,7 @@
         <svg class="ls-pass" style="--t:14%;--w:22px;--d:1.8s;--dl:-.4s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M2.5 6.5l19 11M21.5 6.5l-19 11" stroke="#8ecaec" stroke-width="3" stroke-linecap="round"/></svg>
         <svg class="ls-pass" style="--t:40%;--w:16px;--d:2.1s;--dl:-1.2s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M2.5 6.5l19 11M21.5 6.5l-19 11" stroke="#8ecaec" stroke-width="3" stroke-linecap="round"/></svg>
         <div class="ls-ride" id="lsRide"><i class="ls-wl" style="--t:38%;--w:26%;--dl:0s"></i><i class="ls-wl" style="--t:52%;--w:18%;--dl:.2s"></i><i class="ls-wl" style="--t:66%;--w:24%;--dl:.35s"></i><img id="lsRideImg" src="img/ls_loader_still.webp" width="400" height="355" alt="" fetchpriority="high"></div>
+        <script>if (document.documentElement.classList.contains('fx-cny')) { var lr = document.getElementById('lsRideImg'); lr.src = 'img/ls_cny_loader_still.webp'; lr.width = 420; lr.height = 369; lr.className = 'cny-ride'; }</script>
     </div>
     <div class="load-bar"><div class="load-bar-fill" id="load-bar-fill"></div></div>
     <div class="load-text" id="load-text">樂森良選 為您服務...</div>
@@ -4517,8 +4520,8 @@
     }
     // 過年紅色版（html.fx-cny）：開頭動畫、主視覺、四格、頁尾換過年圖
     var CNY = document.documentElement.classList.contains('fx-cny');
-    // 載入畫面：機車換成會動的版本（過年版用 img/ls_cny_loader_anim.webp，還沒放就用日常版）
-    if (!reduce) firstOk($('lsRideImg'), CNY ? ['img/ls_cny_loader_anim.webp', 'img/ls_loader_anim.webp'] : ['img/ls_loader_anim.webp'], true);
+    // 載入畫面：機車換成會動的版本（過年版用 img/ls_cny_loader_anim.webp，還沒放就維持過年版靜態圖 ls_cny_loader_still）
+    if (!reduce) firstOk($('lsRideImg'), CNY ? ['img/ls_cny_loader_anim.webp'] : ['img/ls_loader_anim.webp'], true);
     // 頁尾圖：過年版用 img/ls_cny_footer_anim.webp（會動）或 img/ls_cny_footer.webp（靜態），都還沒放就維持原圖
     if (CNY) window.addEventListener('load', function () { setTimeout(function () { firstOk($('lsFootImg'), ['img/ls_cny_footer_anim.webp', 'img/ls_cny_footer.webp'], true); }, 2000); });
     // 主視覺動畫等頁面載完再抓，不跟商品資料搶網路
