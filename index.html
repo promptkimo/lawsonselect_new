@@ -1422,7 +1422,7 @@
         const grp = document.querySelector('.sticky-header-group');
         const offset = (grp ? grp.getBoundingClientRect().height : 0) + 20;
         let currentKey = null;
-        document.querySelectorAll('.subcat-header').forEach(function(h) {
+        document.querySelectorAll('.subcat-header, .sub-anchor').forEach(function(h) {
             if (h.getBoundingClientRect().top <= offset) {
                 const id = h.id.replace(/^sub-/, '');
                 const i = id.indexOf('-');
@@ -2878,7 +2878,9 @@
                 }
 
                 // 第二層：產品類型 + 第三層：商品
-                groupOrder.forEach(sub => {
+                // 合併口味後很多子分類只剩 1～2 張卡：連續的小子分類放在同一排，不各自佔一整段（避免一行只有一張卡）
+                let smallRun = [];
+                const renderSub = (sub) => {
                     const subItems = grouped[sub];
                     if (groupOrder.length > 1 || sub !== '其他') {
                         out += `<div id="sub-${escHTML(cat)}-${escHTML(sub)}" class="subcat-header w-100">`
@@ -2890,7 +2892,27 @@
                     out += `<div class="row g-3 g-md-4 mb-2">`;
                     subItems.forEach(p => out += createProductCard(p));
                     out += `</div>`;
+                };
+                const flushSmall = () => {
+                    if (smallRun.length === 1) renderSub(smallRun[0]);
+                    else if (smallRun.length > 1) {
+                        out += `<div class="row g-3 g-md-4 mb-2 mt-1">`;
+                        smallRun.forEach(sb => grouped[sb].forEach((p, k) => {
+                            let h = createProductCard(p);
+                            // 子分類標籤跳轉用的錨點掛在該子分類第一張卡上
+                            if (k === 0) h = h.replace('<div class="col-6', `<div id="sub-${escHTML(cat)}-${escHTML(sb)}" class="sub-anchor col-6`);
+                            out += h;
+                        }));
+                        out += `</div>`;
+                    }
+                    smallRun = [];
+                };
+                groupOrder.forEach(sub => {
+                    if (groupOrder.length > 1 && grouped[sub].length <= 2) { smallRun.push(sub); return; }
+                    flushSmall();
+                    renderSub(sub);
                 });
+                flushSmall();
             });
             container.innerHTML = (out ? out + unlabeledNoticeHtml() : '') || emptyState('這個分類目前沒有商品', '可以看看其他品牌，或用上方搜尋找找看',
                 '<div class="empty-actions"><button class="empty-btn" onclick="setCategory(\'all\')">看全部商品</button></div>');
