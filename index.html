@@ -1245,6 +1245,7 @@
         .cg-btns { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
         .cg-tube { width:130px; margin:6px auto 0; transform-origin:50% 90%; touch-action:none; cursor:grab; user-select:none; transition:transform .35s cubic-bezier(.3,1.6,.5,1); }
         .cg-tube.grab { cursor:grabbing; transition:none; }
+        .cg-tube:focus { outline:none; }
         .cg-tube svg { display:block; width:100%; }
         .cg-tube .sk { transform-box:fill-box; transition:translate .12s; }
         .cg-tube.jolt svg { animation:cgJolt .16s; }
