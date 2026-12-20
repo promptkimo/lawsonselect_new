@@ -1021,6 +1021,8 @@
         .flavor-strip .fs-thumb { width:28px; height:28px; border-radius:8px; border:2px solid #1d2a44; background:#fff center/cover no-repeat; box-shadow:1px 1px 0 #1d2a44; margin-right:-7px; }
         .flavor-strip .fs-more { min-width:28px; height:28px; border-radius:8px; border:2px solid #1d2a44; background:#ffd24d; color:#1d2a44; font-size:.7rem; font-weight:900; display:flex; align-items:center; justify-content:center; padding:0 4px; box-shadow:1px 1px 0 #1d2a44; }
         @media (min-width:768px) { .flavor-strip .fs-thumb, .flavor-strip .fs-more { width:36px; min-width:36px; height:36px; } }
+        .flavor-line.fl-plain { background:none; border:0; padding:0; color:#8a8f98; font-weight:600; font-size:.74rem; }
+        .flavor-corner { position:absolute; right:10px; bottom:10px; z-index:3; background:rgba(255,255,255,.93); color:#1d2a44; border:1px solid rgba(29,42,68,.25); border-radius:7px; font-size:.7rem; font-weight:700; padding:1px 7px; pointer-events:none; }
         .pc-collage { display:grid; gap:2px; overflow:hidden; padding:0; cursor:pointer; }
         .pc-collage img { width:100%; height:100%; min-height:0; object-fit:cover; display:block; }
         .pc-collage.n2 { grid-template-columns:1fr 1fr; grid-template-rows:1fr; }
@@ -3330,8 +3332,17 @@
         return out;
     }
     // 主圖：有系列主圖就用；沒有就把 2～4 種口味的圖拼起來；只有一張圖就用那張
+    const CARD_STYLE = (new URLSearchParams(location.search).get('cs') || 'collage');   // 預覽用：collage / one / dots / two
     function groupMainImg(g, st, w, cls) {
         const alt = escHTML(g.name), click = `onclick="openGroup('${g.gid}')"`;
+        if (CARD_STYLE !== 'collage' && !g.cover) {
+            const imgs0 = groupDistinctImgs(g);
+            if (CARD_STYLE === 'two' && imgs0.length >= 2) {
+                const cw2 = Math.round(w / 2) + 40;
+                return { html: `<div class="${cls} pc-collage n2" ${click} role="img" aria-label="${alt}">${imgs0.slice(0, 2).map(function (u) { return `<img src="${thumbUrl(u, cw2)}" referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="">`; }).join('')}</div>`, collage: true };
+            }
+            if (st.img) return { html: `<img src="${thumbUrl(st.img, w)}" class="${cls}" ${click} referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="${alt}">`, collage: CARD_STYLE !== 'dots' };
+        }
         if (g.cover) return { html: `<img src="${thumbUrl(g.cover, w)}" class="${cls}" ${click} referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="${alt}">`, collage: false };
         const imgs = groupDistinctImgs(g).slice(0, 4);
         if (imgs.length >= 2) {
@@ -3370,11 +3381,11 @@
         let tags = isYQ ? `<span class="yq-tag">任兩件 95折</span>` : '';
         const age = groupAgeLabel(g); if (age) tags += `<span class="age-tag">${age}</span>`;
         const n = g.items.length;
-        const flavorLine = `<div class="flavor-line">${n} 種口味可選${(!st.oos && st.avail < n) ? `<span class="fl-sub">・${st.avail} 種有貨</span>` : ''}</div>`;
+        const flavorLine = `<div class="flavor-line${CARD_STYLE !== 'collage' ? ' fl-plain' : ''}">${n} 種口味可選${(!st.oos && st.avail < n) ? `<span class="fl-sub">・${st.avail} 種有貨</span>` : ''}</div>`;
         let btnHtml;
         if (st.oos) btnHtml = `<div class="btn-add-only oos-btn" onclick="openGroup('${g.gid}')"><i class="bi bi-bell me-1"></i>到貨通知</div>`;
         else btnHtml = `<div class="btn-add-only" onclick="openGroup('${g.gid}')">${st.inCart > 0 ? '已選 ' + st.inCart : '選口味'}</div>`;
-        return `<div class="col-6 col-md-4 col-lg-3"><div class="product-card group-card ${st.oos ? 'oos-mode' : ''}"><div class="position-relative overflow-hidden" style="border-radius: 13px 13px 0 0;">${heartHtml}${badgeHtml}${imgHtml}${oosOverlay}${stripHtml}</div><div class="product-body"><div class="product-name">${tags}${g.name}</div>${flavorLine}<div class="product-price">${groupPriceHtml(st)}</div>${stockHtml}${btnHtml}</div></div></div>`;
+        return `<div class="col-6 col-md-4 col-lg-3"><div class="product-card group-card ${st.oos ? 'oos-mode' : ''}"><div class="position-relative overflow-hidden" style="border-radius: 13px 13px 0 0;">${heartHtml}${badgeHtml}${imgHtml}${oosOverlay}${stripHtml}${CARD_STYLE === 'one' ? `<span class="flavor-corner">${n} 種口味</span>` : ''}</div><div class="product-body"><div class="product-name">${tags}${g.name}</div>${flavorLine}<div class="product-price">${groupPriceHtml(st)}</div>${stockHtml}${btnHtml}</div></div></div>`;
     }
 
     function createGroupCompactCard(g, tag) {
