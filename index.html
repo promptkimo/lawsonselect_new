@@ -1075,6 +1075,7 @@
         /* 頁尾 */
         .ls-foot { margin-top:70px; background:var(--pink); color:var(--ink); padding:28px 16px 130px; text-align:center; border-top:3px solid var(--ink); }
         .ls-foot img { width:min(64vw,300px); height:auto; margin:-110px auto 10px; display:block; animation:lsWave 2.4s ease-in-out infinite; transform-origin:50% 100%; }
+        .ls-foot img.live { animation:none; }
         @keyframes lsWave { 25% { transform:rotate(-3deg); } 75% { transform:rotate(3deg); } }
         .ls-foot .big { font:900 26px/1.2 'Noto Sans TC',sans-serif; margin:0; }
         .ls-foot p { margin:6px 0 0; font-size:14px; }
@@ -4027,6 +4028,17 @@
         q.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') off(); });
     });
     if (!touchOnly) window.addEventListener('load', function () { setTimeout(function () { if (!reduce) for (var i = 1; i <= 4; i++) new Image().src = 'img/ls_menu_' + i + '_anim.webp'; }, 3500); });
+
+    // 頁尾：快捲到頁尾時才下載揮手動畫，載好就換上（不跟商品資料搶網路）
+    (function () {
+        var fi = document.querySelector('.ls-foot img'); if (!fi || reduce) return;
+        var src = 'img/ls_footer_anim.webp', started = false;
+        function go() { if (started) return; started = true; var a = new Image(); a.onload = function () { fi.src = src; fi.classList.add('live'); }; a.src = src; }
+        if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { go(); io.disconnect(); } }); }, { rootMargin: '600px 0px' });
+            io.observe(fi);
+        } else { window.addEventListener('load', function () { setTimeout(go, 4000); }); }
+    })();
 
     // 訂單成功：打開購物清單時先在背景下載慶祝動畫，送出訂單後直接播；還沒載好就維持原本的靜態圖跳動
     (function () {
