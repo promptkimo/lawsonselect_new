@@ -1059,6 +1059,7 @@
         html.ls-skin #cartModal .modal-header { position:sticky; top:0; z-index:3; }
         html.ls-skin #cartModal .modal-footer { position:sticky; bottom:0; z-index:3; background:#fff; border-top:2.5px solid var(--ink) !important; padding-top:10px !important; box-shadow:0 -6px 14px rgba(29,42,68,.08); }
         .ls-ok-img { width:min(80%,260px); height:auto; margin:0 auto 8px; display:block; animation:lsJump .7s ease-in-out infinite alternate; }
+        .ls-ok-img.live { width:min(88%,300px); animation:none; }
         @keyframes lsJump { to { transform:translateY(-10px); } }
 
         /* 進站公告 */
@@ -4026,6 +4027,19 @@
         q.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') off(); });
     });
     if (!touchOnly) window.addEventListener('load', function () { setTimeout(function () { if (!reduce) for (var i = 1; i <= 4; i++) new Image().src = 'img/ls_menu_' + i + '_anim.webp'; }, 3500); });
+
+    // 訂單成功：打開購物清單時先在背景下載慶祝動畫，送出訂單後直接播；還沒載好就維持原本的靜態圖跳動
+    (function () {
+        var ok = document.querySelector('#orderSuccessModal .ls-ok-img'); if (!ok || reduce) return;
+        var src = 'img/ls_success_anim.webp', pre = null, ready = false;
+        function load() { if (pre) return; pre = new Image(); pre.onload = function () { ready = true; }; pre.src = src; }
+        var cm = document.getElementById('cartModal'); if (cm) cm.addEventListener('show.bs.modal', load);
+        var sm = document.getElementById('orderSuccessModal');
+        if (sm) sm.addEventListener('show.bs.modal', function () {
+            if (ready) { ok.src = src; ok.classList.add('live'); return; }
+            load(); pre.onload = function () { ready = true; ok.src = src; ok.classList.add('live'); };
+        });
+    })();
 
     // 品牌列／子分類列：右邊還有東西時顯示淡出＋「›」提示，第一次進站自己滑一下
     (function () {
