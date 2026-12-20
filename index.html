@@ -1036,9 +1036,10 @@
         @keyframes lsLook { 25% { transform:rotate(-4deg); } 75% { transform:rotate(4deg); } }
 
         /* 購物車列 */
-        html.ls-skin .cart-bar { background:var(--lsred); border:3px solid var(--ink); border-radius:18px; box-shadow:4px 5px 0 rgba(0,0,0,.3); backdrop-filter:none; }
+        /* 去結帳橫條：深藍底（2026-12-20 Wilson：大紅跟粉色背景太接近）；之後過年版可另外覆蓋 */
+        html.ls-skin .cart-bar { background:var(--ink); border:3px solid var(--ink); border-radius:18px; box-shadow:4px 5px 0 rgba(0,0,0,.25); backdrop-filter:none; }
         html.ls-skin .cart-bar .badge { background:var(--gold) !important; color:var(--ink); }
-        html.ls-skin .cart-bar-total { color:#fff; }
+        html.ls-skin .cart-bar-total { color:var(--gold); }
 
         /* 彈出視窗 */
         html.ls-skin .modal-content { border:3px solid var(--ink) !important; border-radius:22px; box-shadow:6px 6px 0 rgba(29,42,68,.25); overflow:hidden; }
