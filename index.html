@@ -1108,6 +1108,167 @@
         .ls-peek.up .ht { animation:lsHt 1.6s ease-out forwards; animation-delay:var(--d); }
         @keyframes lsHt { 0% { opacity:0; transform:none; } 20% { opacity:1; } 100% { opacity:0; transform:translate(var(--x),-70px) rotate(var(--r)) scale(1.3); } }
         .ls-hero .ls-collage .ls-heroimg { width:min(88%,600px); }
+
+        /* =====================================================================
+           🧧 過年紅色雜誌版（html.fx-cny 才生效；2027/1/20–2/21 自動開，網址加 ?fx=cny 可預覽）
+           主視覺換成紅色雜誌封面、四格換過年圖、商品區保留奶油底讓商品照片看得清楚
+           ===================================================================== */
+        html.ls-skin.fx-cny { --lsred:#c8102e; --cnyred:#c8102e; --wine:#7a0a1c; --cgold:#ffd25a; }
+        html.ls-skin.fx-cny body { background:
+            linear-gradient(rgba(200,16,46,.07) 2px,transparent 2px) 0 0/28px 28px,
+            linear-gradient(90deg,rgba(200,16,46,.07) 2px,transparent 2px) 0 0/28px 28px,#fff6ec; }
+        html.fx-cny .ls-hero { display:none; }
+        .cny-hero { display:none; }
+        html.fx-cny .cny-hero { display:block; }
+        /* 載入畫面：紅底、金色馬路 */
+        html.ls-skin.fx-cny #loader { background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.13) 1.3px,transparent 1.6px) 0 0/14px 14px,#c8102e; }
+        html.ls-skin.fx-cny .ls-road { background:#fff6ec repeating-linear-gradient(90deg,#f2b33d 0 26px,transparent 26px 52px); background-size:52px 100%; }
+        html.ls-skin.fx-cny .load-bar-fill { background:repeating-linear-gradient(45deg,#f2b33d 0 10px,#fff 10px 20px); background-size:28px 28px; }
+        html.ls-skin.fx-cny .load-text, html.ls-skin.fx-cny .load-pct { color:#fff6ec; }
+        html.ls-skin.fx-cny .ls-wl { background:#fff6ec; }
+
+        /* 主視覺：紅色雜誌封面 */
+        .cny-hero { position:relative; overflow:hidden; color:#fff6ec; padding:18px 16px 26px; border-bottom:4px solid var(--ink);
+            background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.13) 1.3px,transparent 1.6px) 0 0/14px 14px,#c8102e; }
+        .cny-hero::after { content:""; position:absolute; left:0; right:0; bottom:0; height:12px; background:repeating-linear-gradient(90deg,#f2b33d 0 18px,#ffd25a 18px 36px); border-top:3px solid var(--ink); }
+        .cny-hero .in { position:relative; max-width:1100px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr); }
+        .cny-mast { display:flex; justify-content:space-between; margin:4px 0 0; font:900 clamp(72px,20vw,160px)/1 'Noto Serif TC','Noto Sans TC',serif; color:#fff6ec; }
+        .cny-mast span { display:inline-block; text-shadow:5px 5px 0 #a30d25; animation:cnyDrop .8s cubic-bezier(.3,1.6,.5,1) both,cnyTilt 4s ease-in-out infinite; animation-delay:calc(var(--i)*110ms),calc(1.2s + var(--i)*.25s); }
+        .cny-mast span:nth-child(odd) { --r:-3deg; } .cny-mast span:nth-child(even) { --r:3deg; }
+        @keyframes cnyDrop { from { transform:translateY(-70%) rotate(-8deg); opacity:0; } }
+        @keyframes cnyTilt { 0%,100% { transform:rotate(0); } 50% { transform:rotate(var(--r)) translateY(-4px); } }
+        .cny-rule { display:flex; justify-content:space-between; gap:8px; border-top:3px solid #fff6ec; border-bottom:1px solid #fff6ec; padding:6px 2px; margin-top:10px; font-weight:700; font-size:14px; }
+        .cny-eng { font:18px/1 'Bungee',sans-serif; letter-spacing:.08em; margin:20px 0 8px; color:#ffd25a; }
+        .cny-hl { font:900 clamp(40px,10vw,72px)/1.08 'Noto Serif TC','Noto Sans TC',serif; margin:0 0 6px; }
+        .cny-hl span { display:inline-block; animation:cnyPop .6s cubic-bezier(.3,1.7,.5,1) both; animation-delay:calc(.5s + var(--i)*70ms); }
+        .cny-hl .w { color:#ffd25a; animation:cnyPop .6s cubic-bezier(.3,1.7,.5,1) both,cnyGlow 2.4s 2s ease-in-out infinite; animation-delay:calc(.5s + var(--i)*70ms),2s; }
+        @keyframes cnyPop { from { transform:translateY(40%) scale(.4); opacity:0; } }
+        @keyframes cnyGlow { 50% { text-shadow:0 0 18px rgba(255,210,90,.9); } }
+        .cny-sub { display:inline-block; margin:10px 0 0; background:#f2b33d; color:var(--ink); font-weight:900; font-size:clamp(17px,4.4vw,22px); padding:7px 16px; border:3px solid var(--ink); border-radius:10px; transform:rotate(-1.5deg); box-shadow:4px 4px 0 #a30d25; animation:cnyPop .6s 1.3s cubic-bezier(.3,1.7,.5,1) both; }
+        .cny-play { display:flex; align-items:center; gap:6px; margin:14px 0 0; border:3px solid var(--ink); background:#fff6ec; color:#c8102e; border-radius:999px; padding:5px 14px 5px 6px; font-weight:900; font-size:15px; box-shadow:3px 3px 0 #7a0a1c; animation:cnyPop .6s 1.6s cubic-bezier(.3,1.7,.5,1) both,cnyNudge 3s 3s ease-in-out infinite; }
+        .cny-play img { width:30px; height:auto; }
+        .cny-play:active { transform:translate(3px,3px); box-shadow:none; }
+        @keyframes cnyNudge { 0%,80%,100% { transform:none; } 85% { transform:rotate(-4deg) scale(1.05); } 90% { transform:rotate(4deg) scale(1.05); } 95% { transform:rotate(-2deg); } }
+        .cny-art { position:relative; justify-self:center; width:min(100%,560px); margin-top:8px; }
+        .cny-art .cny-heroimg { position:relative; z-index:1; display:block; width:100%; height:auto; filter:drop-shadow(6px 8px 0 rgba(80,0,10,.35)); animation:cnyBob 3s ease-in-out infinite; }
+        .cny-art .cny-heroimg.live { animation:none; }
+        @keyframes cnyBob { 50% { transform:translateY(-10px) rotate(.8deg); } }
+        .cny-fw { position:absolute; z-index:0; width:84px; opacity:0; animation:cnyBoom 2.8s ease-out infinite; animation-delay:var(--dl); }
+        @keyframes cnyBoom { 0% { transform:scale(.2); opacity:0; } 15% { opacity:1; } 60% { transform:scale(1); opacity:.85; } 100% { transform:scale(1.25); opacity:0; } }
+        .cny-lan { position:absolute; z-index:2; top:-8px; width:clamp(38px,10vw,58px); transform-origin:50% 0; animation:cnySwing 2.6s ease-in-out infinite; }
+        .cny-lan.l { left:0; } .cny-lan.r { right:0; animation-delay:-1.3s; }
+        @keyframes cnySwing { 0%,100% { transform:rotate(7deg); } 50% { transform:rotate(-7deg); } }
+        .cny-fx { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+        .cny-fx i { position:absolute; top:-30px; width:var(--s); animation:cnyFall var(--d) linear infinite; animation-delay:var(--dl); opacity:.9; }
+        .cny-fx i svg { display:block; width:100%; }
+        @keyframes cnyFall { to { transform:translateY(calc(100vh + 60px)) rotate(240deg); } }
+        @media (min-width:820px) { .cny-hero .in { grid-template-columns:1.05fr 1fr; column-gap:24px; } .cny-mast, .cny-rule { grid-column:1/-1; } .cny-mast { justify-content:flex-start; gap:.06em; } .cny-ctext { align-self:center; padding-bottom:30px; } .cny-art { margin-top:-30px; } }
+
+        /* 四格功能鍵：過年圖＋酒紅金字標籤（動畫檔 img/ls_menu_cny_N_anim.webp 放上來就會自動用） */
+        html.fx-cny .ls-strip { box-shadow:5px 6px 0 rgba(122,10,28,.35); }
+        html.fx-cny .ls-qt .lbl { background:#7a0a1c; color:#ffd25a; }
+        html.fx-cny .ls-qt:is(:hover,.tap) .lbl { background:#a30d25; }
+
+        /* 搜尋、分類、商品 */
+        html.ls-skin.fx-cny .search-bar-container, html.ls-skin.fx-cny .cat-nav-wrapper { background:rgba(255,246,236,.97); }
+        html.ls-skin.fx-cny .cat-pill:hover { background:#ffe7d1; }
+        html.ls-skin.fx-cny .cat-pill.active { background:#c8102e; color:#fff6ec; }
+        html.ls-skin.fx-cny .subcat-chip.current { background:#ffe7b0; }
+        html.ls-skin.fx-cny .subcat-dot { background:#c8102e; }
+        html.ls-skin.fx-cny .section-title { background:linear-gradient(transparent 62%,#ffd98a 62%); }
+        html.ls-skin.fx-cny .ls-more { background:#f2b33d; }
+        html.ls-skin.fx-cny .product-card { box-shadow:4px 5px 0 rgba(122,10,28,.22); }
+        html.ls-skin.fx-cny .product-card:hover { box-shadow:5px 7px 0 rgba(122,10,28,.28); }
+        html.ls-skin.fx-cny .btn-add-only, html.ls-skin.fx-cny .qty-btn { background:#f2b33d; }
+        html.ls-skin.fx-cny .btn-add-only:hover { background:#ffc94d; }
+        html.ls-skin.fx-cny .btn-add-only.oos-btn { background:#fff; }
+        html.ls-skin.fx-cny .modal-header, html.ls-skin.fx-cny #announceModal .modal-content, html.ls-skin.fx-cny #announceModal .modal-footer { background:#fff6ec !important; }
+        html.ls-skin.fx-cny #announceModal .modal-title { background:#ffd98a; }
+        html.ls-skin.fx-cny #announceModal .btn-warning { background:#f2b33d; }
+        /* 去結帳橫條：過年版改酒紅底、金框金字 */
+        html.ls-skin.fx-cny .cart-bar { background:#7a0a1c; border-color:#f2b33d; box-shadow:4px 5px 0 rgba(29,42,68,.35); }
+        html.ls-skin.fx-cny .cart-bar .badge { background:#ffd25a !important; color:#7a0a1c; }
+        html.ls-skin.fx-cny .cart-bar-total { color:#ffd25a; }
+        /* 頁尾：紅底 */
+        html.ls-skin.fx-cny .ls-foot { background:#c8102e; color:#fff6ec; }
+        html.ls-skin.fx-cny .ls-foot a { color:#fff6ec; }
+        html.ls-skin.fx-cny .ls-foot .tel a { color:var(--ink); background:#ffd25a; }
+        .ls-foot .cny-bless { display:none; }
+        html.fx-cny .ls-foot .cny-bless { display:block; font-weight:900; letter-spacing:.08em; color:#ffd25a; margin:0 0 6px; }
+
+        /* 財神 Cooper 飛過、掉下發光紅包 */
+        .cny-flyer { position:fixed; top:110px; left:0; z-index:1035; width:150px; pointer-events:none; transform:translateX(-200px); opacity:0; }
+        .cny-flyer.go { animation:cnyFly 5.5s linear forwards; }
+        @keyframes cnyFly { 0% { transform:translateX(-200px) translateY(0); opacity:1; } 25% { transform:translateX(25vw) translateY(-14px); } 50% { transform:translateX(50vw) translateY(6px); } 75% { transform:translateX(75vw) translateY(-10px); } 100% { transform:translateX(110vw) translateY(0); opacity:1; } }
+        .cny-genv { position:fixed; left:18px; bottom:110px; z-index:1036; width:74px; border:0; background:none; padding:0; display:none; }
+        .cny-genv.on { display:block; }
+        .cny-genv img { display:block; width:100%; animation:cnyGl 1.2s ease-in-out infinite alternate; }
+        .cny-genv::after { content:"點我"; position:absolute; left:50%; bottom:-22px; transform:translateX(-50%); background:var(--ink); color:#fff; font-weight:900; font-size:13px; padding:2px 10px; border-radius:99px; white-space:nowrap; }
+        @keyframes cnyGl { from { filter:drop-shadow(0 0 4px #ffd24a) drop-shadow(0 0 2px #fff); } to { filter:drop-shadow(0 0 18px #ffbf1f) drop-shadow(0 0 8px #fff); transform:translateY(-6px) rotate(-6deg); } }
+
+        /* 小遊戲：小羊捧聚寶盆接福氣 */
+        .cg { position:fixed; inset:0; z-index:3500; display:none; touch-action:none; user-select:none; -webkit-user-select:none; overflow:hidden; color:var(--ink);
+            background:radial-gradient(circle at 1px 1px,rgba(200,16,46,.18) 1.4px,transparent 1.7px) 0 0/16px 16px,#fff3e6; }
+        .cg.on { display:block; }
+        .cg [hidden] { display:none !important; }
+        .cg-top { position:absolute; left:0; right:0; top:0; z-index:3; display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 14px; background:#c8102e; color:#fff; border-bottom:3px solid var(--ink); }
+        .cg-top b { font-size:18px; }
+        .cg-pips { display:flex; gap:4px; }
+        .cg-pips i { width:16px; height:16px; border-radius:50%; border:2px solid #fff; background:transparent; transition:.25s; }
+        .cg-pips i.f { background:#f2b33d; transform:scale(1.15); }
+        .cg-x { border:2px solid #fff; background:none; color:#fff; border-radius:10px; min-width:40px; min-height:40px; font-weight:900; }
+        .cg-cloud { position:absolute; top:64px; z-index:1; width:140px; opacity:.85; animation:cgCl 9s linear infinite; }
+        @keyframes cgCl { from { transform:translateX(-160px); } to { transform:translateX(110vw); } }
+        .cg-basin { position:absolute; bottom:14px; left:50%; z-index:2; width:min(34vw,170px); transform:translateX(-50%); will-change:left; }
+        .cg-basin img { display:block; width:100%; pointer-events:none; }
+        .cg-basin.gold img { animation:cgGold .5s; }
+        @keyframes cgGold { 50% { filter:drop-shadow(0 0 22px #ffd24a) brightness(1.2); } }
+        .cg-item { position:absolute; top:0; left:0; z-index:2; width:54px; will-change:transform; pointer-events:none; }
+        .cg-item svg, .cg-item img { display:block; width:100%; }
+        .cg-say { position:absolute; z-index:4; font-weight:900; font-size:20px; color:#c8102e; text-shadow:2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff; pointer-events:none; animation:cgSay 1s ease-out forwards; white-space:nowrap; }
+        @keyframes cgSay { from { transform:translate(-50%,0) scale(.6); opacity:1; } to { transform:translate(-50%,-60px) scale(1.15); opacity:0; } }
+        .cg-flash { position:absolute; inset:0; z-index:3; background:radial-gradient(circle,rgba(255,215,80,.55),transparent 70%); opacity:0; pointer-events:none; }
+        .cg-flash.on { animation:cgFl .5s; }
+        @keyframes cgFl { 30% { opacity:1; } }
+        .cg-panel { position:absolute; inset:0; z-index:5; display:grid; place-items:center; padding:16px; background:rgba(255,243,230,.93); overflow-y:auto; touch-action:pan-y; }
+        .cg-card { width:min(100%,380px); background:#fff; border:3px solid var(--ink); border-radius:24px; padding:20px; text-align:center; box-shadow:6px 6px 0 #c8102e; }
+        .cg-card h3 { font:900 25px/1.25 'Noto Sans TC',sans-serif; margin:6px 0; }
+        .cg-card p { margin:0 0 14px; color:#555c70; }
+        .cg-tag { display:inline-block; margin:0 0 6px; font:15px/1 'Bungee',sans-serif; background:#c8102e; color:#ffd25a; border:3px solid var(--ink); border-radius:999px; padding:7px 13px 5px; transform:rotate(-3deg); }
+        .cg-legend { display:flex; justify-content:center; gap:16px; margin:0 0 16px; font-weight:700; font-size:14px; }
+        .cg-legend span { display:grid; justify-items:center; gap:2px; }
+        .cg-legend svg, .cg-legend img { width:40px; height:40px; object-fit:contain; }
+        .cg-btn { border:3px solid var(--ink); background:#f2b33d; color:var(--ink); border-radius:14px; padding:10px 20px; font-weight:900; font-size:17px; min-height:48px; box-shadow:3px 3px 0 var(--ink); }
+        .cg-btn:active { transform:translate(3px,3px); box-shadow:none; }
+        .cg-btn.ghost { background:#fff; }
+        .cg-btn.line { background:#06c755; color:#fff; }
+        .cg-btns { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+        .cg-tube { width:130px; margin:6px auto 0; transform-origin:50% 90%; touch-action:none; cursor:grab; user-select:none; transition:transform .35s cubic-bezier(.3,1.6,.5,1); }
+        .cg-tube.grab { cursor:grabbing; transition:none; }
+        .cg-tube svg { display:block; width:100%; }
+        .cg-tube .sk { transform-box:fill-box; transition:translate .12s; }
+        .cg-tube.jolt svg { animation:cgJolt .16s; }
+        @keyframes cgJolt { 50% { transform:translate(var(--jx),-5px) rotate(var(--jr)); } }
+        .cg-meter { width:min(100%,240px); height:16px; margin:12px auto 4px; border:3px solid var(--ink); border-radius:99px; background:#fff; overflow:hidden; }
+        .cg-meter i { display:block; height:100%; width:0; background:repeating-linear-gradient(45deg,#f2b33d 0 10px,#ffcf5a 10px 20px); transition:width .15s; }
+        .cg-mlab { font-weight:900; font-size:14px; color:#c8102e; }
+        .cg-hint { font-size:13px; color:#6b7187; margin:8px 0 0 !important; }
+        .cg-flystick { position:fixed; z-index:3600; width:16px; height:70px; background:#ffcf5a; border:3px solid var(--ink); border-radius:4px; pointer-events:none; }
+        .cg-stick { display:inline-block; margin:4px auto 0; background:#fff8e6; border:3px solid var(--ink); border-radius:12px; padding:14px 16px; writing-mode:vertical-rl; font-weight:900; letter-spacing:.12em; box-shadow:4px 4px 0 #c8102e; animation:cgRise .7s cubic-bezier(.3,1.6,.5,1) both; }
+        .cg-stick span { display:block; }
+        .cg-stick .top { color:#c8102e; font-size:26px; margin-left:10px; }
+        .cg-stick .w { font-size:19px; color:var(--ink); }
+        @keyframes cgRise { from { transform:translateY(60px) scale(.5); opacity:0; } }
+        .cg-coupon { position:relative; display:flex; align-items:stretch; margin:14px 0 12px; border:3px solid var(--ink); border-radius:16px; overflow:hidden; background:#c8102e; color:#fff; text-align:left; animation:cgRise .6s .3s both; }
+        .cg-coupon .amt { display:grid; place-items:center; padding:10px 14px; background:#f2b33d; color:var(--ink); font:30px/1 'Bungee',sans-serif; border-right:3px dashed var(--ink); }
+        .cg-coupon .inf { padding:10px 12px; display:grid; gap:2px; }
+        .cg-coupon .inf b { font-size:18px; }
+        .cg-coupon .inf small { font-size:13px; opacity:.92; }
+        .cg-coupon .stamp { position:absolute; right:10px; top:50%; transform:translateY(-50%) rotate(-14deg); border:3px solid #fff; color:#fff; border-radius:8px; padding:2px 8px; font-weight:900; font-size:18px; background:rgba(29,42,68,.55); }
+        .cg-note { font-size:13px; color:#6b7187; margin:0 0 12px !important; }
+        .cg-pv { display:inline-block; margin:0 0 10px; background:#1d2a44; color:#fff; font-size:12px; font-weight:700; border-radius:99px; padding:3px 10px; }
+        .cg-conf { position:fixed; top:-20px; z-index:3600; width:10px; height:16px; pointer-events:none; animation:cgCf var(--d) cubic-bezier(.2,.6,.4,1) forwards; }
+        @keyframes cgCf { to { transform:translate(var(--x),105vh) rotate(var(--r)); } }
     </style>
     <script>
     // ================= 🎉 節慶主題開關（通用）=================
@@ -1121,6 +1282,10 @@
     document.documentElement.classList.add('ls-skin');
 
     var FESTIVALS = [
+        // 🧧 過年紅色雜誌版：1/20 起，2/21 當天還是過年版，2/22 00:00 自動換回奶油版
+        { id: 'cny', name: '新春', start: '2027-01-20', end: '2027-02-22',
+          banner: null,
+          egg: true },   // 財神 Cooper 撒紅包 × 小羊捧聚寶盆；券的金額在後台「節慶小遊戲折價券」設定
         { id: 'halloween', name: '萬聖節', start: '2026-10-23', end: '2026-11-02',
           banner: null,
           egg: true },   // 抓幽靈小遊戲；券的金額在後台「節慶小遊戲折價券」設定
@@ -1147,8 +1312,15 @@
             if (want ? f.id === want : (now >= d(f.start) && now < d(f.end))) { ACTIVE_FESTIVAL = f; break; }
         }
         if (!ACTIVE_FESTIVAL) return;
+        // 預覽：用網址指定、但今天不在活動期間 → 小遊戲不會真的發券，只顯示示意
+        ACTIVE_FESTIVAL.preview = !!want && !(now >= d(ACTIVE_FESTIVAL.start) && now < d(ACTIVE_FESTIVAL.end));
         var root = document.documentElement;
         root.classList.add('fx-on', 'fx-' + ACTIVE_FESTIVAL.id);
+        if (ACTIVE_FESTIVAL.id === 'cny') {   // 紅色雜誌版的明體大標，只有過年期間才載入這個字型
+            var fl = document.createElement('link'); fl.rel = 'stylesheet';
+            fl.href = 'https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&display=swap';
+            document.head.appendChild(fl);
+        }
         if (ACTIVE_FESTIVAL.id === 'midautumn') root.classList.add('mf-on');   // 沿用中秋原本的樣式
     })();
     </script>
@@ -1191,6 +1363,27 @@
     <div id="marquee-bar" class="marquee-container" style="display:none;"><div id="marquee-text" class="marquee-content"></div></div>
     <div id="update-time-banner" style="display:none; padding: 5px 15px; font-size:0.8rem; color:#666; background: rgba(255,255,255,0.8); text-align: center;">庫存更新：<span id="stock-time"></span></div>
 
+    <header class="cny-hero" aria-label="樂森良選 新春特刊">
+      <div class="cny-fx" id="cnyFx"></div>
+      <div class="in">
+        <h1 class="cny-mast" aria-label="樂森良選"><span style="--i:0">樂</span><span style="--i:1">森</span><span style="--i:2">良</span><span style="--i:3">選</span></h1>
+        <div class="cny-rule"><span>LAWSON SELECT</span><span>新春限定 1/20 – 2/21</span></div>
+        <div class="cny-ctext">
+          <p class="cny-eng">THE GOOD DAYS ISSUE</p>
+          <p class="cny-hl" aria-label="冰箱裡的好日子。"><span style="--i:0">冰</span><span style="--i:1">箱</span><span style="--i:2">裡</span><span style="--i:3">的</span><br><span class="w" style="--i:4">好</span><span class="w" style="--i:5">日</span><span class="w" style="--i:6">子</span><span style="--i:7">。</span></p>
+          <p class="cny-sub">年菜、點心，都幫您備好了</p>
+          <button type="button" class="cny-play" onclick="cnyOpenGame_()"><img src="img/ls_cny_envelope.webp" width="30" height="38" alt="">接福氣，領新春紅包券</button>
+        </div>
+        <div class="cny-art">
+          <svg class="cny-fw" style="left:4%;top:4%;--dl:0s" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#ffd25a" stroke-width="5" stroke-linecap="round"><path d="M50 8v18M50 74v18M8 50h18M74 50h18M20 20l13 13M67 67l13 13M80 20 67 33M33 67 20 80"/></g><circle cx="50" cy="50" r="6" fill="#fff6ec"/></svg>
+          <svg class="cny-fw" style="right:6%;top:0;--dl:.9s;width:70px" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#f7a6bd" stroke-width="6" stroke-linecap="round"><path d="M50 8v18M50 74v18M8 50h18M74 50h18M20 20l13 13M67 67l13 13M80 20 67 33M33 67 20 80"/></g></svg>
+          <svg class="cny-fw" style="left:44%;top:-6%;--dl:1.7s;width:60px" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#fff6ec" stroke-width="6" stroke-linecap="round"><path d="M50 8v18M50 74v18M8 50h18M74 50h18M20 20l13 13M67 67l13 13M80 20 67 33M33 67 20 80"/></g></svg>
+          <svg class="cny-lan l" viewBox="0 0 60 120" aria-hidden="true"><path d="M30 0v22" stroke="#ffd25a" stroke-width="3"/><rect x="20" y="20" width="20" height="8" rx="2" fill="#ffd25a" stroke="#1d2a44" stroke-width="3"/><ellipse cx="30" cy="56" rx="27" ry="30" fill="#e5303a" stroke="#1d2a44" stroke-width="4"/><path d="M30 26c-14 8-14 52 0 60M30 26c14 8 14 52 0 60" fill="none" stroke="#a30d25" stroke-width="3"/><rect x="20" y="84" width="20" height="8" rx="2" fill="#ffd25a" stroke="#1d2a44" stroke-width="3"/><path d="M24 92v22M30 92v26M36 92v22" stroke="#ffd25a" stroke-width="3" stroke-linecap="round"/><text x="30" y="63" text-anchor="middle" font-size="20" font-weight="900" fill="#ffd25a" font-family="Noto Serif TC,serif">福</text></svg>
+          <svg class="cny-lan r" viewBox="0 0 60 120" aria-hidden="true"><path d="M30 0v22" stroke="#ffd25a" stroke-width="3"/><rect x="20" y="20" width="20" height="8" rx="2" fill="#ffd25a" stroke="#1d2a44" stroke-width="3"/><ellipse cx="30" cy="56" rx="27" ry="30" fill="#e5303a" stroke="#1d2a44" stroke-width="4"/><path d="M30 26c-14 8-14 52 0 60M30 26c14 8 14 52 0 60" fill="none" stroke="#a30d25" stroke-width="3"/><rect x="20" y="84" width="20" height="8" rx="2" fill="#ffd25a" stroke="#1d2a44" stroke-width="3"/><path d="M24 92v22M30 92v26M36 92v22" stroke="#ffd25a" stroke-width="3" stroke-linecap="round"/><text x="30" y="63" text-anchor="middle" font-size="20" font-weight="900" fill="#ffd25a" font-family="Noto Serif TC,serif">春</text></svg>
+          <img id="cnyHeroImg" class="cny-heroimg" src="img/ls_cny_hero_still.webp" width="600" height="474" alt="財神 Cooper 坐祥雲撒紅包，小羊捧聚寶盆接" loading="lazy">
+        </div>
+      </div>
+    </header>
     <header class="ls-hero">
       <div class="in">
         <div class="ls-ctext">
@@ -1247,12 +1440,34 @@
     <div class="content-wrapper"><div class="container-fluid px-0"><div id="product-container"></div></div></div>
     <footer class="ls-foot">
       <img src="img/ls_footer.webp" alt="Cooper 和小羊揮手說再見" loading="lazy">
+      <p class="cny-bless">冷凍庫滿滿，福氣滿滿｜新年快樂</p>
       <p class="big"><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8D%97%E5%B8%82%E5%8C%97%E5%8D%80%E5%92%8C%E7%B7%AF%E8%B7%AF%E4%BA%8C%E6%AE%B5336%E8%99%9F" target="_blank" rel="noopener"><i class="bi bi-geo-alt-fill"></i> 台南市北區和緯路二段336號</a></p>
       <p class="tel"><a href="tel:062511338"><i class="bi bi-telephone-fill"></i> 06-2511338</a></p>
     </footer>
 </div>
 
 <button type="button" class="ls-peek" id="lsPeek" data-act="wave" onclick="openSupport()" aria-label="加入 LINE 好友"><span class="ls-bub" id="lsBub">加 LINE 好友！</span><span class="ht" style="--d:.9s;--x:-20px;--r:-15deg"><svg viewBox="0 0 24 24"><path d="M12 21C5 16 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 8-10 13z" fill="#ff7fa8" stroke="#1d2a44" stroke-width="1.6"/></svg></span><span class="ht" style="--d:1.3s;--x:6px;--r:10deg"><svg viewBox="0 0 24 24"><path d="M12 21C5 16 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 8-10 13z" fill="#ff7fa8" stroke="#1d2a44" stroke-width="1.6"/></svg></span><span class="ht" style="--d:1.7s;--x:-34px;--r:-25deg"><svg viewBox="0 0 24 24"><path d="M12 21C5 16 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 8-10 13z" fill="#ff7fa8" stroke="#1d2a44" stroke-width="1.6"/></svg></span><img src="img/ls_icon_line_sheep.webp" alt=""></button>
+
+<!-- 🧧 過年：財神 Cooper 飛過、發光紅包、聚寶盆小遊戲（只有 html.fx-cny 時由 initCny_ 啟用） -->
+<img class="cny-flyer" id="cnyFlyer" src="img/ls_cny_caishen.webp" alt="" aria-hidden="true" loading="lazy">
+<button type="button" class="cny-genv" id="cnyGenv" aria-label="發光紅包，點我玩接福氣小遊戲" onclick="cnyOpenGame_()"><img src="img/ls_cny_envelope.webp" alt="" loading="lazy"></button>
+<div class="cg" id="cnyGame" role="dialog" aria-modal="true" aria-label="財神撒紅包小遊戲">
+  <div class="cg-top"><b>接福氣</b><div class="cg-pips" id="cgPips"></div><button type="button" class="cg-x" onclick="cnyCloseGame_()" aria-label="關閉遊戲">✕</button></div>
+  <svg class="cg-cloud" viewBox="0 0 160 70" aria-hidden="true"><path d="M20 55c-12 0-16-14-6-19 0-14 18-20 27-9 5-15 30-16 34 2 12-6 26 2 22 15 12 0 15 13 5 15z" fill="#fff" stroke="#e8c07a" stroke-width="4"/><path d="M48 40c4-6 12-6 14 0M88 42c4-5 11-5 13 1" fill="none" stroke="#e8c07a" stroke-width="3"/></svg>
+  <div class="cg-flash" id="cgFlash"></div>
+  <div id="cgItems"></div>
+  <div class="cg-basin" id="cgBasin"><img src="img/ls_cny_basin.webp" alt="小羊捧聚寶盆" loading="lazy"></div>
+  <div class="cg-panel" id="cgIntro">
+    <div class="cg-card">
+      <p class="cg-tag">NEW YEAR GAME</p>
+      <h3>財神 Cooper 撒紅包！</h3>
+      <p>左右拖曳小羊的聚寶盆，<br>接滿 8 個福氣就能抽一支新春好籤。</p>
+      <div class="cg-legend" id="cgLegend"></div>
+      <button type="button" class="cg-btn" id="cgStart" onclick="cnyStart_()">開始接福氣</button>
+    </div>
+  </div>
+  <div class="cg-panel" id="cgEnd" hidden><div class="cg-card" id="cgEndCard"></div></div>
+</div>
 
 <div class="cart-bar" id="cart-bar" onclick="openCartModal()">
     <div class="d-flex align-items-center"><span class="badge bg-danger rounded-pill me-2 fs-5" id="cart-count">0</span><span class="fw-bold fs-5">去結帳</span><span id="cart-coupon-hint" class="cart-coupon-hint" style="display:none;"></span></div><span class="cart-bar-total" id="cart-total">$0</span>
@@ -1489,6 +1704,7 @@
             if (ACTIVE_FESTIVAL.id === 'midautumn') initMidAutumn_(ACTIVE_FESTIVAL);
             else if (ACTIVE_FESTIVAL.id === 'halloween') initHalloween_(ACTIVE_FESTIVAL);
             else if (ACTIVE_FESTIVAL.id === 'christmas') initChristmas_(ACTIVE_FESTIVAL);
+            else if (ACTIVE_FESTIVAL.id === 'cny') initCny_(ACTIVE_FESTIVAL);
         } catch (e) { console.warn('節慶裝飾載入失敗（不影響購物）:', e); }
     }
 
@@ -2133,6 +2349,7 @@
         if (typeof allData === 'undefined' || !allData) return 0;
         var fc = allData.festivalCoupons || {};
         var v = (fc[FX_GAME.fx] !== undefined) ? fc[FX_GAME.fx] : (FX_GAME.fx === 'halloween' ? allData.hwCouponAmount : 0);
+        if (!(Number(v) > 0) && FX_GAME.preview && FX_GAME.previewAmount) v = FX_GAME.previewAmount;   // 預覽：後台還沒設定時先用預設金額示意
         return Number(v) > 0 ? Number(v) : 0;
     }
 
@@ -2145,6 +2362,10 @@
     }
 
     function hwClaim_() {
+        if (FX_GAME.preview) {   // 預覽（不在活動期間）：不真的發券，只示意領到的樣子
+            setTimeout(function () { hwShowCard_('success', { amount: hwCouponAmount_(), name: FX_GAME.couponName, expiry: FX_GAME.expiry, preview: true }); }, 600);
+            return;
+        }
         var token = '';
         try { token = liff.getAccessToken() || ''; } catch (e) {}
         if (!token) { hwShowCard_('error', { message: '登入資訊過期了，請重新登入 LINE 再領一次', relogin: true }); return; }
@@ -2175,6 +2396,7 @@
 
     function hwShowCard_(type, info) {
         info = info || {};
+        if (FX_GAME.fx === 'cny') { cnyShowCard_(type, info); return; }   // 過年版有自己的結果畫面
         var g = hwGame;
         if (!g) {   // 從「登入後自動領券」進來時，沒有遊戲畫面，開一個新的
             hwStartGameShell_();
@@ -2264,6 +2486,288 @@
     function hwStore_(k, v) {
         try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {}
         return null;
+    }
+
+    // ---------- 🧧 新春：財神 Cooper 撒紅包 × 小羊捧聚寶盆 ----------
+    // 過年期間財神 Cooper 不定時從畫面飛過、掉下發光紅包 → 點了開遊戲；主視覺上也有「接福氣」按鈕。
+    // 接滿 8 個福氣 → 搖籤筒抽好籤「冷凍庫滿滿，福氣滿滿」→ 領 $50 新春紅包券（每個 LINE 帳號一張，後台可改金額）
+    var CNY_GOAL = 8, CNY_WORDS = ['大吉大利', '心想事成', '年年有餘', '吉祥如意', '萬事如意', '招財進寶'];
+    var CNY_KINDS = [{ k: 'env', v: 1, w: 5 }, { k: 'ingot', v: 2, w: 2 }, { k: 'orange', v: 1, w: 3 }];
+    var CNY_SVG = {
+        ingot: '<svg viewBox="0 0 80 56"><path d="M6 22c10 4 20 4 34 4s24 0 34-4c2 16-10 30-34 30S4 38 6 22z" fill="#f6c23e" stroke="#1d2a44" stroke-width="4" stroke-linejoin="round"/><ellipse cx="40" cy="22" rx="18" ry="12" fill="#ffd96a" stroke="#1d2a44" stroke-width="4"/><path d="M28 18c4-3 9-4 12-4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 34c6 6 16 9 26 9" stroke="#fff3b0" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+        orange: '<svg viewBox="0 0 64 64"><circle cx="32" cy="36" r="24" fill="#ff9b26" stroke="#1d2a44" stroke-width="4"/><path d="M32 13c0-5 3-8 6-9" stroke="#1d2a44" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M34 14c6-8 16-8 20-4-6 6-14 7-20 4z" fill="#5cb85c" stroke="#1d2a44" stroke-width="3.5" stroke-linejoin="round"/><circle cx="23" cy="29" r="5" fill="#ffd08a"/><circle cx="40" cy="45" r="1.6" fill="#d9741a"/><circle cx="26" cy="47" r="1.6" fill="#d9741a"/></svg>',
+        env: '<img src="img/ls_cny_envelope.webp" alt="">',
+        tube: '<svg viewBox="0 0 120 160" aria-hidden="true"><g stroke="#1d2a44" stroke-width="4" stroke-linejoin="round"><g class="sk" transform="rotate(-12 34 54)"><rect x="30" y="12" width="8" height="42" rx="2" fill="#efd7a2"/><rect x="30" y="12" width="8" height="9" rx="2" fill="#e5303a"/></g><g class="sk" transform="rotate(-4 47 54)"><rect x="43" y="4" width="8" height="50" rx="2" fill="#efd7a2"/><rect x="43" y="4" width="8" height="9" rx="2" fill="#e5303a"/></g><g class="sk"><rect x="56" y="0" width="8" height="54" rx="2" fill="#efd7a2"/><rect x="56" y="0" width="8" height="9" rx="2" fill="#e5303a"/></g><g class="sk" transform="rotate(5 73 54)"><rect x="69" y="6" width="8" height="48" rx="2" fill="#efd7a2"/><rect x="69" y="6" width="8" height="9" rx="2" fill="#e5303a"/></g><g class="sk" transform="rotate(14 86 54)"><rect x="82" y="14" width="8" height="40" rx="2" fill="#efd7a2"/><rect x="82" y="14" width="8" height="9" rx="2" fill="#e5303a"/></g><path d="M18 46h84l-9 108H27z" fill="#e5303a"/><path d="M22 66h76M26 132h68" fill="none" stroke-width="3"/></g><circle cx="60" cy="99" r="18" fill="#f2b33d" stroke="#1d2a44" stroke-width="3.5"/><text x="60" y="106" text-anchor="middle" font-size="20" font-weight="900" fill="#c8102e" font-family="Noto Sans TC,sans-serif">籤</text></svg>',
+        coin: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f2b33d" stroke="#1d2a44" stroke-width="2"/><rect x="9" y="9" width="6" height="6" fill="#fff3e6" stroke="#1d2a44" stroke-width="1.6"/></svg>',
+        miniEnv: '<svg viewBox="0 0 20 26"><rect x="1" y="1" width="18" height="24" rx="2" fill="#e5303a" stroke="#1d2a44" stroke-width="2"/><path d="M1 7l9 5 9-5" fill="none" stroke="#f2b33d" stroke-width="2"/></svg>'
+    };
+    var cnyG = null, cnyActx = null, cnyFlyTimer = null, cnyEnvTimer = null, cnyShake = null;
+    function cnyEl_(id) { return document.getElementById(id); }
+
+    function initCny_(f) {
+        FX_GAME = {
+            fx: 'cny', couponName: '新春紅包券', icon: '🧧', expiry: '2027/02/21',
+            claimedKey: 'cny_claimed', pendingKey: 'cny_pending_claim',
+            preview: !!f.preview, previewAmount: 50
+        };
+        // 預先載入遊戲用的圖（不在畫面上的 lazy 圖片不會自己載）
+        ['img/ls_cny_caishen.webp', 'img/ls_cny_envelope.webp', 'img/ls_cny_basin.webp'].forEach(function (u) { new Image().src = u; });
+        // 主視覺：飄落金幣和小紅包
+        var fxBox = cnyEl_('cnyFx');
+        if (fxBox && !fxBox.firstChild) {
+            var html = '', kinds = ['coin', 'miniEnv', 'coin'], n = window.innerWidth < 576 ? 12 : 18;
+            for (var i = 0; i < n; i++) {
+                html += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;--s:' + (12 + Math.random() * 16).toFixed(0) + 'px;--d:' + (7 + Math.random() * 7).toFixed(1) +
+                        's;--dl:' + (-Math.random() * 12).toFixed(1) + 's">' + CNY_SVG[kinds[i % 3]] + '</i>';
+            }
+            fxBox.innerHTML = html;
+        }
+        var lg = cnyEl_('cgLegend');
+        if (lg) lg.innerHTML = '<span>' + CNY_SVG.env + '紅包 +1</span><span>' + CNY_SVG.ingot + '元寶 +2</span><span>' + CNY_SVG.orange + '橘子 +1</span>';
+        // 拖曳聚寶盆
+        var game = cnyEl_('cnyGame');
+        game.addEventListener('pointerdown', function (e) { cnyMoveBasin_(e.clientX); });
+        game.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' || e.buttons || e.pressure > 0) cnyMoveBasin_(e.clientX); });
+        window.addEventListener('keydown', function (e) {
+            if (!cnyEl_('cnyGame').classList.contains('on')) return;
+            if (e.key === 'Escape') { cnyCloseGame_(); return; }
+            if (!cnyG) return;
+            if (e.key === 'ArrowLeft') cnyMoveBasin_(cnyG.bx - 40);
+            if (e.key === 'ArrowRight') cnyMoveBasin_(cnyG.bx + 40);
+        });
+        // 財神 Cooper：開頭動畫結束後飛第一次；領過券的人比較少出現
+        cnyScheduleFly_(9000);
+        // 訪客過關後去登入 → 回來時自動領券
+        hwCheckPendingClaim_();
+    }
+
+    function cnyScheduleFly_(ms) { clearTimeout(cnyFlyTimer); cnyFlyTimer = setTimeout(cnyFlyBy_, ms); }
+    function cnyBusy_() {
+        var ld = document.getElementById('loader');
+        return document.querySelector('.modal.show') || cnyEl_('cnyGame').classList.contains('on') || (ld && ld.style.display !== 'none' && getComputedStyle(ld).display !== 'none');
+    }
+    function cnyFlyBy_() {
+        var claimed = hwStore_(FX_GAME.claimedKey) === '1';
+        cnyScheduleFly_((claimed ? 90000 : 35000) + Math.random() * 15000);
+        if (cnyBusy_() || cnyEl_('cnyGenv').classList.contains('on')) return;
+        var fl = cnyEl_('cnyFlyer');
+        fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go');
+        setTimeout(cnyDropEnv_, 2600);
+    }
+    function cnyDropEnv_() {
+        if (cnyBusy_()) return;
+        var g = cnyEl_('cnyGenv');
+        g.classList.add('on');
+        try { g.animate([{ transform: 'translateY(-60vh) rotate(-30deg)', opacity: 0 }, { transform: 'translateY(0) rotate(0)', opacity: 1 }], { duration: 1100, easing: 'cubic-bezier(.3,1.4,.5,1)' }); } catch (e) {}
+        clearTimeout(cnyEnvTimer);
+        cnyEnvTimer = setTimeout(function () { g.classList.remove('on'); }, 14000);   // 沒點就自己消失，下次再來
+    }
+
+    function cnyOpenGame_() {
+        cnyEl_('cnyGenv').classList.remove('on'); clearTimeout(cnyEnvTimer);
+        var game = cnyEl_('cnyGame');
+        game.classList.add('on'); document.body.style.overflow = 'hidden';
+        cnyEl_('cgIntro').hidden = false; cnyEl_('cgEnd').hidden = true; cnyEl_('cgItems').innerHTML = '';
+        var p = ''; for (var i = 0; i < CNY_GOAL; i++) p += '<i></i>';
+        cnyEl_('cgPips').innerHTML = p; cnyEl_('cgBasin').style.left = '50%';
+        try { cnyEl_('cgStart').focus(); } catch (e) {}
+    }
+    function cnyCloseGame_() {
+        if (cnyG) { cancelAnimationFrame(cnyG.raf); cnyG = null; }
+        if (cnyShake) { cnyShake(); cnyShake = null; }
+        cnyEl_('cnyGame').classList.remove('on'); document.body.style.overflow = '';
+    }
+
+    function cnyStart_() {
+        cnyEl_('cgIntro').hidden = true;
+        try { cnyActx = cnyActx || new (window.AudioContext || window.webkitAudioContext)(); if (cnyActx.resume) cnyActx.resume(); } catch (e) {}
+        cnyG = { score: 0, items: [], last: 0, spawnAt: 0, raf: 0, bx: window.innerWidth / 2 };
+        function loop(t) {
+            var G = cnyG; if (!G) return;
+            if (!G.last) G.last = t;
+            var dt = Math.min(50, t - G.last); G.last = t;
+            if (t > G.spawnAt) { cnySpawn_(); G.spawnAt = t + 560 + Math.random() * 320; }
+            var basin = cnyEl_('cgBasin'), bw = basin.offsetWidth, by = window.innerHeight - 14 - basin.offsetHeight;
+            var catchTop = by + 4, catchL = G.bx - bw * 0.42, catchR = G.bx + bw * 0.42;
+            for (var i = 0; i < G.items.length; i++) {
+                var it = G.items[i];
+                it.y += it.vy * dt; it.rot += it.vr * dt;
+                it.el.style.transform = 'translate(' + it.x + 'px,' + it.y + 'px) rotate(' + it.rot + 'deg)';
+                var cx = it.x + 27, cy = it.y + 40;
+                if (!it.done && cy > catchTop && cy < catchTop + 60 && cx > catchL && cx < catchR) { it.done = 1; cnyGot_(it); }
+                else if (!it.done && it.y > window.innerHeight + 20) { it.done = 1; it.el.remove(); }
+            }
+            if (!cnyG) return;
+            G.items = G.items.filter(function (x) { return !x.done; });
+            G.raf = requestAnimationFrame(loop);
+        }
+        cnyG.raf = requestAnimationFrame(loop);
+    }
+    function cnySpawn_() {
+        var tot = 0, k; for (k = 0; k < CNY_KINDS.length; k++) tot += CNY_KINDS[k].w;
+        var r = Math.random() * tot, kd = CNY_KINDS[0];
+        for (k = 0; k < CNY_KINDS.length; k++) { if ((r -= CNY_KINDS[k].w) < 0) { kd = CNY_KINDS[k]; break; } }
+        var el = document.createElement('div'); el.className = 'cg-item'; el.innerHTML = CNY_SVG[kd.k];
+        cnyEl_('cgItems').appendChild(el);
+        cnyG.items.push({ el: el, kd: kd, x: 20 + Math.random() * (window.innerWidth - 94), y: 60, vy: (0.16 + Math.random() * 0.09) * (window.innerHeight / 700), rot: Math.random() * 40 - 20, vr: (Math.random() - 0.5) * 0.12 });
+    }
+    function cnyGot_(it) {
+        var G = cnyG; it.el.remove(); cnySfx_('ding');
+        var prev = G.score; G.score = Math.min(CNY_GOAL, G.score + it.kd.v);
+        var pips = cnyEl_('cgPips').children;
+        for (var i = 0; i < pips.length; i++) pips[i].classList.toggle('f', i < G.score);
+        var s = document.createElement('div'); s.className = 'cg-say';
+        s.style.left = G.bx + 'px'; s.style.top = (window.innerHeight - cnyEl_('cgBasin').offsetHeight - 40) + 'px';
+        s.textContent = it.kd.k === 'orange' ? CNY_WORDS[Math.floor(Math.random() * CNY_WORDS.length)] : (it.kd.k === 'ingot' ? '+2 招財進寶' : '+1');
+        cnyEl_('cnyGame').appendChild(s); setTimeout(function () { s.remove(); }, 1000);
+        if (it.kd.k === 'ingot') {
+            var b = cnyEl_('cgBasin'); b.classList.remove('gold'); void b.offsetWidth; b.classList.add('gold');
+            var f = cnyEl_('cgFlash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
+        }
+        if (G.score >= CNY_GOAL && prev < CNY_GOAL) setTimeout(cnyFinish_, 500);
+    }
+    function cnyMoveBasin_(x) {
+        if (!cnyG) return;
+        var bw = cnyEl_('cgBasin').offsetWidth;
+        cnyG.bx = Math.max(bw / 2, Math.min(window.innerWidth - bw / 2, x));
+        cnyEl_('cgBasin').style.left = cnyG.bx + 'px';
+    }
+    function cnySfx_(type) {
+        if (!cnyActx) return;
+        try {
+            var t = cnyActx.currentTime, o = cnyActx.createOscillator(), g = cnyActx.createGain();
+            if (type === 'clack') { o.type = 'triangle'; o.frequency.setValueAtTime(700 + Math.random() * 500, t); g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.07); }
+            else if (type === 'ding') { o.type = 'sine'; o.frequency.setValueAtTime(880, t); o.frequency.setValueAtTime(1320, t + 0.06); g.gain.setValueAtTime(0.06, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.25); }
+            else { o.type = 'sine'; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(1560, t + 0.35); g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.45); }
+            o.connect(g); g.connect(cnyActx.destination); o.start(t); o.stop(t + 0.5);
+        } catch (e) {}
+    }
+    function cnyConfetti_() {
+        var cols = ['#f7a6bd', '#ffd25a', '#c8102e', '#f2b33d', '#fff'];
+        for (var i = 0; i < 60; i++) {
+            var c = document.createElement('i'); c.className = 'cg-conf';
+            c.style.left = Math.random() * 100 + 'vw'; c.style.background = cols[i % 5];
+            c.style.setProperty('--x', (Math.random() * 160 - 80) + 'px'); c.style.setProperty('--r', (Math.random() * 900) + 'deg');
+            c.style.setProperty('--d', (1.6 + Math.random() * 1.4) + 's'); c.style.animationDelay = Math.random() * 0.4 + 's';
+            document.body.appendChild(c);
+            (function (el) { setTimeout(function () { el.remove(); }, 3600); })(c);
+        }
+    }
+
+    // 接滿福氣 → 搖籤筒（手機搖一搖，或手指／滑鼠抓住籤筒左右甩、空白鍵連按）
+    function cnyFinish_() {
+        var G = cnyG; if (!G) return;
+        cancelAnimationFrame(G.raf); G.items.forEach(function (x) { x.el.remove(); }); cnyG = null;
+        var touchy = window.matchMedia && matchMedia('(pointer:coarse)').matches;
+        var needPerm = touchy && typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function';
+        var c = cnyEl_('cgEndCard');
+        c.innerHTML = '<h3>福氣接滿了！</h3><p id="cgShTip">' + (touchy ? '拿起手機用力搖一搖，搖出今年的好籤！' : '抓住籤筒左右用力甩，甩出今年的好籤！') + '</p>' +
+            '<div class="cg-tube" id="cgTube" tabindex="0" aria-label="籤筒">' + CNY_SVG.tube + '</div>' +
+            '<div class="cg-meter"><i id="cgMFill"></i></div><div class="cg-mlab" id="cgMLab">福氣值 0%</div>' +
+            (needPerm ? '<button type="button" class="cg-btn" id="cgMotion" style="margin-top:10px">開始搖手機</button>' : '') +
+            '<p class="cg-hint">' + (touchy ? '搖不動？用手指按住籤筒左右甩也可以' : '也可以連按空白鍵搖籤筒') + '</p>';
+        cnyEl_('cgEnd').hidden = false;
+        var tube = cnyEl_('cgTube'), sks = Array.prototype.slice.call(tube.querySelectorAll('.sk'));
+        var power = 0, done = false, lastImp = 0;
+        function impulse(k) {
+            if (done) return; var now = performance.now(); if (now - lastImp < 90) return; lastImp = now;
+            power = Math.min(100, power + 8 * k);
+            cnyEl_('cgMFill').style.width = power + '%'; cnyEl_('cgMLab').textContent = '福氣值 ' + Math.round(power) + '%';
+            tube.style.setProperty('--jx', (Math.random() < 0.5 ? -1 : 1) * (4 + Math.random() * 5) + 'px'); tube.style.setProperty('--jr', (Math.random() * 10 - 5) + 'deg');
+            tube.classList.remove('jolt'); void tube.offsetWidth; tube.classList.add('jolt');
+            var sk = sks[Math.floor(Math.random() * sks.length)]; sk.style.translate = '0 ' + (-4 - Math.random() * 12) + 'px'; setTimeout(function () { sk.style.translate = ''; }, 130);
+            cnySfx_('clack'); try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) {}
+            if (power >= 100) { done = true; cleanup(); setTimeout(reveal, 250); }
+        }
+        var lastA = null, gotMotion = false;
+        function onMotion(e) {
+            var a = e.accelerationIncludingGravity || e.acceleration; if (!a || a.x == null) return; gotMotion = true;
+            if (lastA) { var d = Math.abs(a.x - lastA.x) + Math.abs(a.y - lastA.y) + Math.abs(a.z - lastA.z); if (d > 14) impulse(Math.min(2, d / 16)); }
+            lastA = { x: a.x, y: a.y, z: a.z };
+        }
+        function listenMotion() {
+            window.addEventListener('devicemotion', onMotion);
+            setTimeout(function () { var tp = cnyEl_('cgShTip'); if (!gotMotion && !done && tp) tp.textContent = '這個瀏覽器讀不到搖晃，用手指按住籤筒左右甩吧！'; }, 2500);
+        }
+        if (touchy) {
+            if (needPerm) {
+                cnyEl_('cgMotion').onclick = function () {
+                    DeviceMotionEvent.requestPermission().then(function (st) {
+                        if (st === 'granted') { listenMotion(); var b = cnyEl_('cgMotion'); if (b) b.remove(); }
+                        else cnyEl_('cgShTip').textContent = '沒有開啟感應，用手指甩籤筒也可以！';
+                    }).catch(function () { cnyEl_('cgShTip').textContent = '用手指按住籤筒左右甩吧！'; });
+                };
+            } else listenMotion();
+        }
+        var drag = null;
+        tube.addEventListener('pointerdown', function (e) { e.stopPropagation(); drag = { x0: e.clientX, last: e.clientX, dir: 0, travel: 0, off: 0 }; try { tube.setPointerCapture(e.pointerId); } catch (er) {} tube.classList.add('grab'); });
+        tube.addEventListener('pointermove', function (e) {
+            if (!drag) return; e.stopPropagation(); var dx = e.clientX - drag.last; drag.last = e.clientX; if (!dx) return;
+            var d = dx > 0 ? 1 : -1;
+            if (d !== drag.dir) { if (drag.travel > 22) impulse(1.2); if (!drag) return; drag.dir = d; drag.travel = 0; }
+            drag.travel += Math.abs(dx);
+            drag.off = Math.max(-90, Math.min(90, e.clientX - drag.x0));
+            tube.style.transform = 'translateX(' + drag.off + 'px) rotate(' + (drag.off / 5 + d * 6) + 'deg)';
+        });
+        function up() { if (!drag) return; drag = null; tube.classList.remove('grab'); tube.style.transform = ''; }
+        tube.addEventListener('pointerup', up); tube.addEventListener('pointercancel', up);
+        function onKey(e) { if (e.code === 'Space' || e.key === 'Enter') { e.preventDefault(); impulse(0.9); } }
+        window.addEventListener('keydown', onKey);
+        try { tube.focus(); } catch (e) {}
+        function cleanup() { window.removeEventListener('devicemotion', onMotion); window.removeEventListener('keydown', onKey); drag = null; tube.classList.remove('grab'); tube.style.transform = ''; }
+        cnyShake = cleanup;
+        function reveal() {
+            cnyShake = null;
+            var r = tube.getBoundingClientRect(), f = document.createElement('div');
+            f.className = 'cg-flystick'; f.style.left = (r.left + r.width / 2 - 8) + 'px'; f.style.top = (r.top + 10) + 'px';
+            document.body.appendChild(f);
+            cnySfx_('win'); try { if (navigator.vibrate) navigator.vibrate([40, 40, 80]); } catch (e) {}
+            function go() { f.remove(); hwStore_('cny_played', '1'); cnyConfetti_(); hwReward_(); }
+            try {
+                f.animate([{ transform: 'translateY(0) rotate(0)' }, { transform: 'translateY(-160px) rotate(200deg)', offset: 0.6 }, { transform: 'translateY(-120px) rotate(360deg) scale(1.6)', opacity: 0 }], { duration: 800, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = go;
+            } catch (e) { go(); }
+        }
+    }
+
+    // 好籤＋紅包券結果畫面（hwShowCard_ 在過年版會轉到這裡；登入回來自動領券時也會用）
+    function cnyShowCard_(type, info) {
+        info = info || {};
+        var game = cnyEl_('cnyGame');
+        if (!game.classList.contains('on')) { game.classList.add('on'); document.body.style.overflow = 'hidden'; cnyEl_('cgPips').innerHTML = ''; }
+        cnyEl_('cgIntro').hidden = true; cnyEl_('cgEnd').hidden = false;
+        var stick = '<div class="cg-stick"><span class="top">上上籤</span><span class="w">冷凍庫滿滿，福氣滿滿</span></div>';
+        function ticket(c, stamp) {
+            return '<div class="cg-coupon"><div class="amt">$' + (Number(c.amount) || 0) + '</div><div class="inf"><b>🧧 ' + (c.name || FX_GAME.couponName) + '</b>' +
+                   '<small>結帳自動折抵．用到 ' + (c.expiry || FX_GAME.expiry) + '</small><small>每個 LINE 帳號限領一張</small></div>' +
+                   (stamp ? '<span class="stamp">' + stamp + '</span>' : '') + '</div>';
+        }
+        var hasCart = (typeof cart !== 'undefined' && cart && cart.length > 0);
+        var goBtn = hasCart ? '<button type="button" class="cg-btn" onclick="cnyCloseGame_(); setTimeout(openCartModal, 200);">去結帳使用</button>'
+                            : '<button type="button" class="cg-btn" onclick="cnyCloseGame_()">繼續逛逛</button>';
+        var pv = (FX_GAME.preview || info.preview) ? '<div class="cg-pv">預覽：正式期間 1/20 起才會真的發券</div>' : '';
+        var html = '';
+        if (type === 'candy') {
+            html = stick + '<h3>新年快樂！</h3><p>財神 Cooper 祝你今年福氣滿滿、天天好心情！</p><div class="cg-btns"><button type="button" class="cg-btn" onclick="cnyCloseGame_()">謝謝財神</button></div>';
+        } else if (type === 'login') {
+            html = stick + pv + ticket({ amount: info.amount }) +
+                   '<p class="cg-note">登入 LINE 就能把紅包券收進你的券夾，結帳時自動折抵</p>' +
+                   '<div class="cg-btns"><button type="button" class="cg-btn ghost" onclick="cnyCloseGame_()">先不要</button><button type="button" class="cg-btn line" onclick="hwLoginClaim_()">LINE 登入領券</button></div>';
+        } else if (type === 'loading') {
+            html = stick + '<p style="margin-top:12px"><span class="spinner-border spinner-border-sm me-2"></span>正在把紅包券放進你的券夾…</p>';
+        } else if (type === 'success') {
+            html = stick + pv + ticket(info) + '<p class="cg-note">🎉 已經放進你的券夾，下次結帳自動折抵，不用記代碼</p><div class="cg-btns">' + goBtn + '</div>';
+        } else if (type === 'already') {
+            var st = info.state;
+            html = stick + '<h3 style="font-size:20px;margin-top:12px">你已經領過囉</h3>' +
+                   '<p>' + (st === 'used' ? '你的新春紅包券已經用掉囉，謝謝支持！' : (st === 'available' ? '紅包券還在你的券夾裡，結帳時會自動折抵' : '這張紅包券已經失效了')) + '</p>' +
+                   ticket(info, st === 'used' ? '已使用' : (st === 'available' ? '' : '已失效')) +
+                   '<div class="cg-btns">' + (st === 'available' ? goBtn : '<button type="button" class="cg-btn" onclick="cnyCloseGame_()">好的</button>') + '</div>';
+        } else {
+            html = '<h3>😵 紅包券還沒領到</h3><p>' + (info.message || '請稍後再試') + '</p><div class="cg-btns"><button type="button" class="cg-btn ghost" onclick="cnyCloseGame_()">關閉</button>' +
+                   (info.relogin ? '<button type="button" class="cg-btn line" onclick="hwLoginClaim_()">重新登入領券</button>'
+                                 : (info.retry ? '<button type="button" class="cg-btn" onclick="hwShowCard_(\'loading\'); hwClaim_();">再試一次</button>' : '')) + '</div>';
+        }
+        cnyEl_('cgEndCard').innerHTML = html;
     }
 
     // 分類列左右捲動（電腦版）
@@ -4003,31 +4507,39 @@
     function swapAnim(img, src) { if (!img || reduce) return; var a = new Image(); a.onload = function () { img.src = a.src; img.classList.add('live'); }; a.src = src; }
     // 載入畫面：機車換成會動的版本
     swapAnim($('lsRideImg'), 'img/ls_loader_anim.webp');
+    // 過年紅色版（html.fx-cny）：主視覺、四格換過年圖
+    var CNY = document.documentElement.classList.contains('fx-cny');
     // 主視覺動畫等頁面載完再抓，不跟商品資料搶網路
-    window.addEventListener('load', function () { setTimeout(function () { swapAnim($('lsHeroImg'), 'img/ls_hero_anim.webp'); }, 1200); });
+    window.addEventListener('load', function () { setTimeout(function () {
+        if (CNY) swapAnim($('cnyHeroImg'), 'img/ls_cny_hero_anim.webp');
+        else swapAnim($('lsHeroImg'), 'img/ls_hero_anim.webp');
+    }, 1200); });
 
     // 功能鍵：電腦版滑鼠移上去才播動畫；手機（沒有滑鼠）頁面載完後四格一直播動畫
     var touchOnly = window.matchMedia && matchMedia('(hover: none)').matches;
+    // 過年版：圖用 img/ls_menu_cny_N.webp；動畫檔 img/ls_menu_cny_N_anim.webp 放進 img/ 就會自動用，還沒放的那格維持靜態圖
+    var MENU = CNY ? 'img/ls_menu_cny_' : 'img/ls_menu_';
     document.querySelectorAll('.ls-qt').forEach(function (q, i) {
         var im = q.querySelector('img.tile'); if (!im) return;
-        var still = im.getAttribute('src'), an = 'img/ls_menu_' + (i + 1) + '_anim.webp';
+        if (CNY) im.src = MENU + (i + 1) + '.webp';
+        var still = im.getAttribute('src'), an = MENU + (i + 1) + '_anim.webp', ok = false;
         if (reduce) return;
-        q.classList.add('vid');
         if (touchOnly) {
             window.addEventListener('load', function () {
                 setTimeout(function () {
                     var pre = new Image();
-                    pre.onload = function () { im.src = an; q.classList.add('live'); };
+                    pre.onload = function () { im.src = an; q.classList.add('vid', 'live'); };
                     pre.src = an;
                 }, 1500 + i * 250);
             });
             return;
         }
-        function on() { im.src = an; } function off() { im.src = still; }
+        // 電腦版：動畫檔載得到才在滑鼠移上去時播
+        window.addEventListener('load', function () { setTimeout(function () { var pre = new Image(); pre.onload = function () { ok = true; q.classList.add('vid'); }; pre.src = an; }, 3500); });
+        function on() { if (ok) im.src = an; } function off() { im.src = still; }
         q.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') on(); });
         q.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') off(); });
     });
-    if (!touchOnly) window.addEventListener('load', function () { setTimeout(function () { if (!reduce) for (var i = 1; i <= 4; i++) new Image().src = 'img/ls_menu_' + i + '_anim.webp'; }, 3500); });
 
     // 頁尾：快捲到頁尾時才下載揮手動畫，載好就換上（不跟商品資料搶網路）
     (function () {
