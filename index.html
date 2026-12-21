@@ -4524,8 +4524,7 @@
     var CNY = document.documentElement.classList.contains('fx-cny');
     // 載入畫面：機車換成會動的版本（過年版用 img/ls_cny_loader_anim.webp，還沒放就維持過年版靜態圖 ls_cny_loader_still）
     if (!reduce) firstOk($('lsRideImg'), CNY ? ['img/ls_cny_loader_anim.webp'] : ['img/ls_loader_anim.webp']);
-    // 頁尾圖：過年版先用 img/ls_cny_footer.webp（頁尾 HTML 旁邊就換好），放了 img/ls_cny_footer_anim.webp 就再換成會動的
-    if (CNY) window.addEventListener('load', function () { setTimeout(function () { firstOk($('lsFootImg'), ['img/ls_cny_footer_anim.webp']); }, 2000); });
+    // 頁尾圖：過年版先用 img/ls_cny_footer.webp（頁尾 HTML 旁邊就換好），捲到頁尾附近再換成 img/ls_cny_footer_anim.webp（見下方頁尾動畫）
     // 主視覺動畫等頁面載完再抓，不跟商品資料搶網路
     window.addEventListener('load', function () { setTimeout(function () {
         if (CNY) swapAnim($('cnyHeroImg'), 'img/ls_cny_hero_anim.webp');
@@ -4561,7 +4560,7 @@
     // 頁尾：快捲到頁尾時才下載揮手動畫，載好就換上（不跟商品資料搶網路）
     (function () {
         var fi = document.querySelector('.ls-foot img'); if (!fi || reduce) return;
-        var src = 'img/ls_footer_anim.webp', started = false;
+        var src = CNY ? 'img/ls_cny_footer_anim.webp' : 'img/ls_footer_anim.webp', started = false;   // 過年版用過年頁尾動畫
         function go() { if (started) return; started = true; var a = new Image(); a.onload = function () { fi.src = src; fi.classList.add('live'); }; a.src = src; }
         if ('IntersectionObserver' in window) {
             var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { go(); io.disconnect(); } }); }, { rootMargin: '600px 0px' });
