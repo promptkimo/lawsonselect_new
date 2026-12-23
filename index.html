@@ -19,9 +19,14 @@
     <meta property="og:description" content="藥師嚴選寶寶副食品、無調味手指食物、健康麵包。線上選購、LINE 快速下單、到店取貨。">
     <meta property="og:url" content="https://promptkimo.github.io/lawsonselect_new/">
     <meta property="og:locale" content="zh_TW">
+    <meta property="og:image" content="https://promptkimo.github.io/lawsonselect_new/img/og_share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="樂森良選：Cooper 和小羊推著冷凍食品購物車">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="樂森良選｜台南藥師嚴選寶寶副食品">
     <meta name="twitter:description" content="藥師嚴選寶寶副食品、無調味手指食物、健康麵包。線上選購、到店取貨。">
+    <meta name="twitter:image" content="https://promptkimo.github.io/lawsonselect_new/img/og_share.jpg">
 
     <!-- ===== 結構化資料：讓 Google 認識這是一家在地商店 ===== -->
     <script type="application/ld+json">
@@ -42,11 +47,14 @@
     }
     </script>
 
-    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <!-- defer：FB／IG 內建瀏覽器連 LINE 伺服器較慢時，不會卡住整個畫面 -->
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js" defer></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- 字型非同步載入：字型伺服器慢時先用系統字，不會卡住整頁 -->
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Bungee&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet"></noscript>
     <link rel="preload" as="image" href="img/ls_loader_still.webp">
     
     <style>
@@ -2291,7 +2299,8 @@
         window.addEventListener('resize', function () { updateSubArrows(); });
     }
 
-    window.onload = function() { 
+    // 網頁一讀完就開始載商品，不用等所有圖片下載完（FB／IG 內建瀏覽器有圖片卡住時才不會一直停在開頭畫面）
+    function lsStartApp() { 
         cartModal = new bootstrap.Modal(document.getElementById('cartModal'));
         filterModal = new bootstrap.Modal(document.getElementById('filterModal'));
         myOrdersModal = new bootstrap.Modal(document.getElementById('myOrdersModal'));
@@ -2315,7 +2324,8 @@
             if (e.target.closest('#search-panel') || e.target.closest('.search-bar-container')) return;
             closeSearchPanel();
         });
-    };
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lsStartApp); else lsStartApp();
 
     function isYongqi(name, cat) { return (cat && cat.includes('永圻')) || (name && name.includes('永圻')); }
     function isTongxin(name, cat) { return (cat && cat.includes('童心')) || (name && name.includes('童心')); }
