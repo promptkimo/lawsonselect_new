@@ -2609,6 +2609,35 @@
         giveUpTimer = setTimeout(function () { giveUp(); }, 30000);
     }
 
+    // 網頁開著時每 10 分鐘在背景重抓一次庫存：畫面停在原處、搜尋結果和購物車都不動，資料有變才重畫
+    const LS_REFRESH_MS = 10 * 60 * 1000;
+    let lsLastRefresh = Date.now(), lsRefreshing = false;
+    function silentRefreshMenu() {
+        if (lsRefreshing || document.hidden) return;
+        lsRefreshing = true;
+        fetch(GAS_URL + "?page=json&t=" + Date.now())
+            .then(function (res) { return res.json(); })
+            .then(function (data) {
+                if (!data || data.error || !data.products) return;
+                lsLastRefresh = Date.now();
+                let freshStr = null, oldStr = null;
+                try { freshStr = JSON.stringify(data); } catch (e) {}
+                try { const o = JSON.parse(localStorage.getItem(MENU_CACHE_KEY) || 'null'); oldStr = o && o.data ? JSON.stringify(o.data) : null; } catch (e) {}
+                writeMenuCache(data);
+                if (data.lastUpdateTime) { const t = document.getElementById('stock-time'); if (t) t.innerText = data.lastUpdateTime; }
+                if (freshStr && freshStr === oldStr) return;       // 庫存沒變就不重畫
+                const y = window.scrollY;
+                allData = data;
+                if (allData.products) allData.products.forEach(function (p, i) { p._uid = i; });
+                try { buildGroups(); refreshCurrentView(); } catch (e) { console.error('背景更新失敗:', e); }
+                window.scrollTo(0, y);
+            })
+            .catch(function () {})
+            .finally(function () { lsRefreshing = false; });
+    }
+    setInterval(function () { if (!document.hidden && Date.now() - lsLastRefresh >= LS_REFRESH_MS) silentRefreshMenu(); }, 60 * 1000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - lsLastRefresh >= LS_REFRESH_MS) silentRefreshMenu(); });
+
     function showLoadError(title, msg) {
         const ld = document.getElementById('loader');
         if (!ld) return;
