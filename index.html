@@ -3696,13 +3696,19 @@
         }
         const input = document.getElementById('promo-code-input').value.trim().toUpperCase(); const msgBox = document.getElementById('promo-msg');
         if(!input) return;
-        if (allData.promoCodes && allData.promoCodes[input]) {
-            appliedPromo = { code: input, discount: Number(allData.promoCodes[input]) };
-            if (selectedCoupon) { selectedCoupon = null; couponOptOut = true; renderCouponSection(); }   // 優惠碼與優惠券擇一
-            msgBox.innerHTML = `✅ 套用成功！已為您折抵 <span class="fw-bold">$${appliedPromo.discount}</span>`; msgBox.className = "text-success d-block mt-1"; updateCartUI();
-        } else {
-            appliedPromo = null; msgBox.innerText = `❌ 無效的優惠碼`; msgBox.className = "text-danger d-block mt-1"; updateCartUI();
-        }
+        // 優惠碼由後台驗證（網頁裡看不到有哪些碼）
+        appliedPromo = null; updateCartUI();
+        msgBox.innerText = '確認中…'; msgBox.className = 'text-muted d-block mt-1';
+        memberApi('checkPromo', { code: input }).then(function (r) {
+            if (document.getElementById('promo-code-input').value.trim().toUpperCase() !== input) return;   // 客人已改打別的碼
+            if (Number(r.discount) > 0) {
+                appliedPromo = { code: input, discount: Number(r.discount) };
+                if (selectedCoupon) { selectedCoupon = null; couponOptOut = true; renderCouponSection(); }   // 優惠碼與優惠券擇一
+                msgBox.innerHTML = `✅ 套用成功！已為您折抵 <span class="fw-bold">$${appliedPromo.discount}</span>`; msgBox.className = "text-success d-block mt-1"; updateCartUI();
+            } else { msgBox.innerText = '❌ ' + (r.message || '無效的優惠碼'); msgBox.className = "text-danger d-block mt-1"; }
+        }).catch(function (e) {
+            msgBox.innerText = e && e.relogin ? 'LINE 登入過期了，請重新登入後再套用' : '網路不太穩，請再按一次'; msgBox.className = "text-danger d-block mt-1";
+        });
     }
 
     // ================= 🎟️ 券夾：會員的專屬券／節慶券，結帳時自動帶出 =================
