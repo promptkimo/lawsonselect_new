@@ -44,6 +44,8 @@ function toItems(data) {
     const a = it.list[0];
     if (it.key && it.list.length === 1) { it.name = a.name.trim(); }
     it.brand = String(a.cat || '').trim().replace(/[\/\\]/g, '／'); it.sub = String(a.subCat || '').trim();
+    // 品名開頭重複寫品牌的（例如「童心好食館-鮮奶貓爪…」）拿掉，標題才不會唸兩次
+    if (it.name.startsWith(it.brand)) it.name = it.name.slice(it.brand.length).replace(/^[\s\-－–:：]+/, '') || it.name;
     it.type = uniq(it.list.map(p => String(p.itemType || '').trim().replace(/[\/\\]/g, '／')).filter(Boolean));
     it.months = uniq(it.list.map(month).filter(Boolean)).sort((x, y) => x - y);
     const prices = it.list.map(p => Number(p.price)); it.lo = Math.min(...prices); it.hi = Math.max(...prices);
@@ -137,7 +139,7 @@ function listPage({ url, h1, title, desc, list, sections, intro }) {
   const body = `${crumbs(up, [['全部商品', 'catalog/'], [h1]])}
 <h1>${esc(h1)}</h1>
 <p class="lead">${esc(intro)}</p>
-${sections.map(([n, l]) => (n ? `<h2>${esc(n)}</h2>\n` : '') + cards(l, up)).join('\n')}`;
+${(sections.length > list.length / 3 ? [['', list]] : sections).map(([n, l]) => (n ? `<h2>${esc(n)}</h2>\n` : '') + cards(l, up)).join('\n')}`;
   const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: h1, numberOfItems: list.length, itemListElement: list.map((it, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(it.url), name: it.name })) };
   return shell({ url, title, desc: cut(desc, 150), img: thumb((list.find(i => i.img && i.ok) || list[0]).img, 1000), body, up, data: [itemList, crumbLd([['全部商品', 'catalog/'], [h1, url]])] });
 }
