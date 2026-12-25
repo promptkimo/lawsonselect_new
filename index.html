@@ -2368,8 +2368,9 @@
             await liff.init({ liffId: LIFF_ID }); 
             const forceGuest = localStorage.getItem('force_guest') === 'true';
             if (liff.isLoggedIn() && !forceGuest) { 
-                userProfile = await liff.getProfile(); isLoggedIn = true; updateUserUI(true); loadMyCoupons();
-                favorites = JSON.parse(localStorage.getItem('pos_fav_' + userProfile.userId)) || [];
+                userProfile = await liff.getProfile(); isLoggedIn = true; updateUserUI(true);
+                try { favorites = JSON.parse(localStorage.getItem('pos_fav_' + userProfile.userId)) || []; } catch (e) { favorites = []; }
+                loadMemberInit();
             } else { isLoggedIn = false; updateUserUI(false); } 
             
             if (!sessionStorage.getItem('visit_logged')) {
@@ -2377,6 +2378,54 @@
                 sessionStorage.setItem('visit_logged', 'true');
             }
         } catch (e) { isLoggedIn = false; updateUserUI(false); } 
+    }
+
+    // ================= 會員資料：帶 LINE 登入憑證向後台拿，後台只認憑證、不認網頁說的身分 =================
+    function lineToken() { try { return liff.getAccessToken() || ''; } catch (e) { return ''; } }
+    function memberApi(what, extra) {
+        return fetch(GAS_URL, { method: 'POST', body: JSON.stringify(Object.assign({ action: 'member', what: what, at: lineToken() }, extra || {})) })
+            .then(function (r) { return r.json(); })
+            .then(function (r) {
+                if (!r || r.error) { var e = new Error((r && r.message) || '讀取失敗'); e.relogin = !!(r && r.relogin); throw e; }
+                return r;
+            });
+    }
+    function reloginLine() { try { liff.logout(); } catch (e) {} loginWithLine(); }
+    function memberError(e) {
+        return (e && e.relogin)
+            ? '<div class="text-center py-5"><div class="mb-3">LINE 登入過期了，重新登入就能看到</div><button class="btn btn-success rounded-pill px-4 fw-bold" onclick="reloginLine()">重新登入 LINE</button></div>'
+            : '<div class="text-danger text-center py-5">讀取失敗，請稍後再試一次</div>';
+    }
+
+    // 收藏存在後台：換手機、換網址都還在。本機也留一份，開頁就能先顯示
+    let favTimer = null;
+    function favKeys() { return { list: 'pos_fav_' + userProfile.userId, synced: 'pos_fav_synced_' + userProfile.userId }; }
+    function keepFavs() {
+        localStorage.setItem(favKeys().list, JSON.stringify(favorites));
+        clearTimeout(favTimer); favTimer = setTimeout(pushFavs, 1200);
+    }
+    function pushFavs() {
+        clearTimeout(favTimer); favTimer = null;
+        return memberApi('saveFavs', { favs: favorites }).then(function () { localStorage.setItem(favKeys().synced, '1'); }).catch(function () {});
+    }
+    window.addEventListener('pagehide', function () {
+        if (!favTimer) return;
+        clearTimeout(favTimer); favTimer = null;
+        try { fetch(GAS_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: JSON.stringify({ action: 'member', what: 'saveFavs', at: lineToken(), favs: favorites }) }); } catch (e) {}
+    });
+    function loadMemberInit() {
+        memberApi('init').then(function (r) {
+            applyCoupons(r.coupons);
+            if (favTimer) return;   // 客人剛點過愛心，以他剛點的為準
+            var had = JSON.stringify(favorites), synced = localStorage.getItem(favKeys().synced);
+            if (Array.isArray(r.favs)) {
+                if (synced) favorites = r.favs;
+                else { var add = favorites.filter(function (n) { return r.favs.indexOf(n) < 0; }); favorites = r.favs.concat(add); if (add.length) pushFavs(); }
+                localStorage.setItem(favKeys().synced, '1');
+            } else if (favorites.length) pushFavs();
+            localStorage.setItem(favKeys().list, JSON.stringify(favorites));
+            if (JSON.stringify(favorites) !== had && allData && allData.products) refreshCurrentView();
+        }).catch(function () {});
     }
 
     function updateUserUI(isLogin) {
@@ -2401,8 +2450,8 @@
     function viewMyRestocks() {
         memberModal.hide(); myRestockModal.show();
         document.getElementById('my-restock-list').innerHTML = '<div class="text-center py-5"><div class="spinner-border text-success"></div></div>';
-        fetch(GAS_URL + "?page=myRestocks&uid=" + userProfile.userId + "&t=" + Date.now())
-        .then(r=>r.json()).then(res => {
+        memberApi('restocks').then(r => {
+            const res = r.list || [];
             if(res.length === 0) { document.getElementById('my-restock-list').innerHTML = emptyState('目前沒有等待中的商品', '商品缺貨時點「到貨通知」，補貨後我們會用 LINE 通知你'); return; }
             let html = '<ul class="list-group list-group-flush">';
             res.forEach(item => { 
@@ -2413,14 +2462,14 @@
             });
             html += '</ul>';
             document.getElementById('my-restock-list').innerHTML = html;
-        }).catch(err => { document.getElementById('my-restock-list').innerHTML = '<div class="text-danger text-center py-5">讀取失敗</div>'; });
+        }).catch(err => { document.getElementById('my-restock-list').innerHTML = memberError(err); });
     }
 
     function cancelRestock(name) {
         if(!confirm(`確定要取消追蹤【${name}】的到貨通知嗎？`)) return;
         document.getElementById('my-restock-list').innerHTML = '<div class="text-center py-5"><div class="spinner-border text-danger"></div><div class="mt-2 small text-muted">取消中...</div></div>';
         fetch(GAS_URL, {
-            method: 'POST', body: JSON.stringify({ action: 'deleteRestock', payload: { userId: userProfile.userId, productName: name } }), mode: 'no-cors'
+            method: 'POST', body: JSON.stringify({ action: 'deleteRestock', at: lineToken(), payload: { userId: userProfile.userId, productName: name } }), mode: 'no-cors'
         }).then(() => { setTimeout(viewMyRestocks, 800); }).catch(e => { viewMyRestocks(); });
     }
 
@@ -2431,7 +2480,7 @@
         if(!p) return;
         const idx = favorites.indexOf(p.name);
         if (idx > -1) favorites.splice(idx, 1); else favorites.push(p.name);
-        localStorage.setItem('pos_fav_' + userProfile.userId, JSON.stringify(favorites));
+        keepFavs();
         renderMenu(); 
     }
 
@@ -3420,7 +3469,7 @@
         const any = g.items.some(function (p) { return favorites.includes(p.name); });
         if (any) favorites = favorites.filter(function (n) { return !g.items.some(function (p) { return p.name === n; }); });
         else g.items.forEach(function (p) { if (!favorites.includes(p.name)) favorites.push(p.name); });
-        localStorage.setItem('pos_fav_' + userProfile.userId, JSON.stringify(favorites));
+        keepFavs();
         refreshCurrentView();
     }
 
@@ -3551,7 +3600,7 @@
         if (!isLoggedIn) { alert('⚠️ 請先點擊下方的「LINE 登入」，才能收到專屬的到貨通知喔！'); return; }
         if (!confirm(`確定要訂閱【${p.name}】的到貨通知嗎？\n\n商品補貨完成時，系統會第一時間傳 LINE 給您！`)) return;
         document.getElementById('loader').style.display = 'flex'; document.getElementById('loader').style.opacity = '1'; setLoadProgress(60, '為您設定通知中...');
-        fetch(GAS_URL, { method: 'POST', body: JSON.stringify({ action: 'subscribeRestock', payload: { userId: userProfile.userId, displayName: userProfile.displayName, productName: p.name, cat: p.cat } }), mode: 'no-cors' })
+        fetch(GAS_URL, { method: 'POST', body: JSON.stringify({ action: 'subscribeRestock', at: lineToken(), payload: { userId: userProfile.userId, displayName: userProfile.displayName, productName: p.name, cat: p.cat } }), mode: 'no-cors' })
         .then(() => { document.getElementById('loader').style.display = 'none'; alert('✅ 設定成功！商品到貨時會立刻由 LINE 官方帳號通知您。'); })
         .catch(err => { document.getElementById('loader').style.display = 'none'; });
     }
@@ -3641,16 +3690,14 @@
     let myCoupons = []; let selectedCoupon = null; let couponOptOut = false;
     function loadMyCoupons() {
         if (!isLoggedIn || !userProfile || !userProfile.userId) return;
-        fetch(GAS_URL + '?page=myCoupons&uid=' + encodeURIComponent(userProfile.userId) + '&t=' + Date.now())
-            .then(r => r.json())
-            .then(list => {
-                myCoupons = Array.isArray(list) ? list.filter(c => Number(c.amount) > 0) : [];
-                if (selectedCoupon && !myCoupons.some(c => c.couponId === selectedCoupon.couponId)) selectedCoupon = null;
-                updateCouponHint();
-                const modal = document.getElementById('cartModal');
-                if (modal && modal.classList.contains('show')) { renderCouponSection(); updateCartUI(); }
-            })
-            .catch(() => {});
+        memberApi('coupons').then(r => applyCoupons(r.list)).catch(() => {});
+    }
+    function applyCoupons(list) {
+        myCoupons = Array.isArray(list) ? list.filter(c => Number(c.amount) > 0) : [];
+        if (selectedCoupon && !myCoupons.some(c => c.couponId === selectedCoupon.couponId)) selectedCoupon = null;
+        updateCouponHint();
+        const modal = document.getElementById('cartModal');
+        if (modal && modal.classList.contains('show')) { renderCouponSection(); updateCartUI(); }
     }
     // 打開購物車時：沒用優惠碼、也沒按過「不使用」，就自動選折最多的那張
     function autoPickCoupon() {
@@ -3903,7 +3950,7 @@
             couponClaimed = Math.min(Number(selectedCoupon.amount) || 0, Math.max(finalTotal, 0));
             if (couponClaimed > 0) { usedCoupon = selectedCoupon; finalTotal -= couponClaimed; }
         }
-        const orderData = { action: 'createOrder', order: { userId: userProfile.userId, displayName: userProfile.displayName, itemsStr: itemsText, total: finalTotal, cartItems: cart, contactName: cName, contactPhone: cPhone,
+        const orderData = { action: 'createOrder', at: isLoggedIn ? lineToken() : '', order: { userId: userProfile.userId, displayName: userProfile.displayName, itemsStr: itemsText, total: finalTotal, cartItems: cart, contactName: cName, contactPhone: cPhone,
                             couponId: usedCoupon ? usedCoupon.couponId : '', couponClaimed: couponClaimed } };
 
         const sentAt = Date.now();
@@ -3962,16 +4009,9 @@
         if(!isLoggedIn) { alert("請先登入 LINE 才能查詢訂單！"); return; }
         myOrdersModal.show(); document.getElementById('my-orders-list').innerHTML = '<div class="text-center py-5"><div class="spinner-border text-primary"></div></div>';
         
-        fetch(GAS_URL + "?page=myOrders&uid=" + userProfile.userId + "&t=" + Date.now())
-        .then(res => {
-            if (!res.ok) throw new Error("伺服器連線異常，請稍後再試。");
-            return res.json();
-        })
-        .then(orders => { 
-            if(orders.error) {
-                document.getElementById('my-orders-list').innerHTML = `<div class="text-center text-danger py-5"><i class="bi bi-exclamation-triangle fs-1 d-block mb-3"></i>系統錯誤：${orders.message}</div>`;
-                return;
-            }
+        memberApi('orders')
+        .then(r => { 
+            const orders = r.list || [];
             if(!orders || orders.length === 0) { 
                 document.getElementById('my-orders-list').innerHTML = '<div class="text-center py-5 text-muted"><i class="bi bi-clipboard-x fs-1 d-block mb-3"></i>尚無訂單紀錄</div>'; 
                 return; 
@@ -4028,7 +4068,7 @@
             document.getElementById('my-orders-list').innerHTML = html;
         }).catch(err => { 
             console.error(err);
-            document.getElementById('my-orders-list').innerHTML = `<div class="text-center text-danger py-5"><i class="bi bi-x-circle fs-1 d-block mb-3"></i>載入失敗<br><small class="text-muted">請確認您的網路連線，或重新整理網頁</small><br><small style="font-size:0.7rem; color:#aaa;">${err.message}</small></div>`; 
+            document.getElementById('my-orders-list').innerHTML = memberError(err);
         });
     }
 </script>
