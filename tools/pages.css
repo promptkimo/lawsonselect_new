@@ -1,0 +1,45 @@
+/* 商品頁、品牌頁共用樣式（跟良選首頁同一套奶油色） */
+:root{--ink:#1d2a44;--pink:#ff7fa8;--cream:#fff3e6;--red:#c81e2b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.7 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#fff;border-bottom:3px solid var(--ink)}
+.top .logo{font-weight:900;font-size:20px;text-decoration:none;white-space:nowrap}
+.top nav{display:flex;align-items:center;gap:14px;font-weight:700;font-size:15px;white-space:nowrap}
+.top nav a{text-decoration:none}
+.go,.buy{background:var(--pink);border:2.5px solid var(--ink);border-radius:999px;font-weight:900;text-decoration:none}
+.go{padding:4px 14px}
+main{max-width:1040px;margin:0 auto;padding:16px 16px 48px}
+.crumb{margin:0 0 14px;font-size:14px}
+h1{font-size:clamp(22px,5.4vw,32px);line-height:1.35;font-weight:900;margin:0 0 10px;text-wrap:balance}
+h2{font-size:20px;font-weight:900;margin:34px 0 12px}
+.lead{max-width:46em;margin:0}
+.item{display:grid;gap:20px}
+@media(min-width:760px){.item{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}}
+.hero{width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#fff;border:3px solid var(--ink);border-radius:20px}
+.brand{margin:0;font-weight:700}
+.price{margin:0 0 14px;font-size:28px;font-weight:900;color:var(--red)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 20px}
+dt{font-weight:700}dd{margin:0}
+.buy{display:block;text-align:center;font-size:19px;padding:12px 24px;box-shadow:4px 4px 0 var(--ink)}
+.buy:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+table{width:100%;border-collapse:collapse;background:#fff;border:2.5px solid var(--ink)}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid #d9d3ca;vertical-align:top}
+th{border-bottom:2px solid var(--ink);white-space:nowrap}
+td:nth-child(n+2){white-space:nowrap}
+@media(max-width:480px){th,td{padding:8px 6px;font-size:14px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;background:#fff;border:2.5px solid var(--ink);border-radius:16px;overflow:hidden;text-decoration:none}
+.card img,.card .noimg{width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#f4ece1;display:block}
+.card .nm{padding:8px 10px 0;font-weight:700;font-size:15px;line-height:1.45}
+.card .pr{margin-top:auto;padding:4px 10px 10px;font-weight:900;color:var(--red)}
+.card i{font-style:normal;font-weight:700;font-size:13px;color:var(--ink);margin-left:8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.chips a{background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:700;text-decoration:none}
+.chips small{margin-left:6px;font-size:13px;font-weight:500}
+.names{columns:2 300px;padding-left:20px;margin:0}
+.names li{break-inside:avoid;padding:3px 0}
+footer{background:var(--pink);border-top:3px solid var(--ink);padding:24px 16px 40px;text-align:center}
+footer p{margin:4px 0}.small{font-size:14px}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(hover:hover){.card:hover{box-shadow:4px 4px 0 var(--ink)}}
