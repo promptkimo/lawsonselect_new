@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://promptkimo.github.io/lawsonselect_new/sitemap.xml
+Sitemap: https://select.lawson-shop.com/sitemap.xml
