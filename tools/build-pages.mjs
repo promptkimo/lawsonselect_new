@@ -129,7 +129,7 @@ ${it.img ? `<img class="hero" src="${esc(thumb(it.img, 800))}" alt="${esc(it.bra
 </div>
 </article>
 ${it.multi ? `<h2>口味與價格</h2>
-<table><thead><tr><th>品名</th><th>適用月齡</th><th>售價</th><th>供貨</th></tr></thead><tbody>${it.list.map(p => `<tr><td>${esc(p.name.trim())}</td><td>${ageText(month(p)) || '－'}</td><td>NT$${Number(p.price)}</td><td>${inStock(p) ? '有現貨' : '補貨中'}</td></tr>`).join('')}</tbody></table>` : ''}
+<table><thead><tr><th>品名</th>${ages ? '<th>適用月齡</th>' : ''}<th>售價</th><th>供貨</th></tr></thead><tbody>${it.list.map(p => `<tr><td>${esc(p.name.trim())}</td>${ages ? `<td>${ageText(month(p)) || '－'}</td>` : ''}<td>NT$${Number(p.price)}</td><td>${inStock(p) ? '有現貨' : '補貨中'}</td></tr>`).join('')}</tbody></table>` : ''}
 ${more.length ? `<h2>${esc(it.brand)}的其他商品</h2>\n${cards(more, up)}` : ''}`;
   return shell({ url: it.url, title, desc, img, body, up, data: [product, crumbLd(trail)] });
 }
